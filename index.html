@@ -76,8 +76,8 @@ button { font-family: inherit; }
 .hero-title { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; text-align: center; padding-inline: 20px; padding-bottom: 14vh; }
 .hero-title h1 { position: relative; font: 800 clamp(64px, 14vw, 200px) var(--display); letter-spacing: .2em; margin-right: -.2em; color: #fff; text-shadow: 0 4px 0 rgba(90, 50, 120, .25), 0 10px 50px rgba(70, 30, 100, .45); line-height: 1; }
 .hero-title h1 span { display: inline-block; }
-.stamp { position: absolute; left: 50%; top: 50%; translate: -50% -64%; rotate: -8deg; font: 400 clamp(110px, 22vw, 320px) "Kaushan Script", cursive; color: #C73A52; opacity: .5; white-space: nowrap; pointer-events: none; mix-blend-mode: multiply; }
-.hero-title .tagline { position: relative; font: 600 clamp(12px, 1.4vw, 15px) var(--body); letter-spacing: .36em; text-transform: uppercase; color: #fff; margin-top: 16px; text-shadow: 0 2px 12px rgba(60, 30, 90, .55); }
+.stamp { position: absolute; left: 50%; top: 50%; translate: -50% -82%; rotate: -8deg; font: 400 clamp(110px, 22vw, 320px) "Kaushan Script", cursive; color: #C73A52; opacity: .42; white-space: nowrap; pointer-events: none; mix-blend-mode: multiply; }
+.hero-title .tagline { position: relative; z-index: 1; font: 600 clamp(12px, 1.4vw, 15px) var(--body); letter-spacing: .36em; text-transform: uppercase; color: #fff; margin-top: 16px; text-shadow: 0 2px 12px rgba(60, 30, 90, .55); }
 .hero-title .btn { position: relative; margin-top: 28px; font-size: 12px; padding: 11px 20px; }
 .petals { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
 .petal { position: absolute; top: -20px; width: 10px; height: 7px; border-radius: 60% 0 60% 0; background: #FFC3DA; opacity: .9; animation: fall linear infinite; }
@@ -846,7 +846,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
   /* ---------- Motion: entrance ---------- */
   if (anim) {
     M.animate('#hero-h span', { opacity: [0, 1], transform: ['translateY(40%) scale(.9)', 'translateY(0) scale(1)'], filter: ['blur(12px)', 'blur(0px)'] }, { delay: M.stagger(0.09, { startDelay: 0.2 }), duration: 1, ease: [0.2, 0.8, 0.2, 1] });
-    M.animate('.stamp', { opacity: [0, 0.5], transform: ['scale(1.3)', 'scale(1)'] }, { duration: 1.4, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] });
+    M.animate('.stamp', { opacity: [0, 0.42], transform: ['scale(1.3)', 'scale(1)'] }, { duration: 1.4, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] });
     M.animate('.hero-title .tagline, .hero-title .btn', { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0)'] }, { delay: M.stagger(0.15, { startDelay: 0.8 }), duration: 0.8 });
     if (M.inView) {
       M.inView('.stats', function () { all('[data-count]').forEach(function (b) { var end = +b.dataset.count; M.animate(0, end, { duration: 1.6, ease: 'easeOut', onUpdate: function (v) { b.textContent = Math.round(v).toLocaleString('en-US'); } }); }); });
