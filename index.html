@@ -316,6 +316,12 @@ button { font-family: inherit; }
 .board-title { display: flex; align-items: center; gap: 12px; }
 .board-logo { width: 40px; height: 40px; border-radius: 10px; }
 
+.ipad.portrait { width: min(380px, 50vh, 100%); aspect-ratio: 3 / 4; padding: 14px; }
+.ipad.portrait .scr { background: #0E1A24; }
+.ipad.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#tw-thumbs button { width: 58px; }
+#tw-thumbs button img { aspect-ratio: 3 / 4; }
+
 /* Pointe */
 .pointe { position: relative; width: min(620px, 100%); display: grid; gap: 18px; justify-items: center; }
 .phone-l { width: 100%; aspect-ratio: 19.5 / 9; border-radius: 40px; background: #050506; padding: 10px; box-shadow: 0 50px 100px -40px rgba(0,0,0,.85), inset 0 0 0 1.5px #3A3A40; }
@@ -524,10 +530,10 @@ button { font-family: inherit; }
       about: 'An educational Roblox game about the environment. Players sort trash into the right bins, finish eco-friendly quests, and earn in-game money for every correct sort.',
       work: ['Built it from idea to a complete, playable game.', 'Scripted all the game logic, UI and reward system in Lua.'],
       facts: [['29.8K', 'views on Roblox Topic Indonesia'], ['1.2K', 'likes on the feature']], lessons: ['Small rewards keep players learning.'], tools: ['Lua', 'Roblox Studio', 'Education'], link: ['Watch on Instagram ↗', 'https://www.instagram.com/reel/DMfWBVkPJBO/'], note: 'Real gameplay, featured by Roblox Topic Indonesia. Tap to play the video.' },
-    { id: 'twbp', name: 'The World Between Pieces', short: 'Pieces', kind: 'Game jam · Southeast Asia & Korea', role: 'Game Designer & Programmer · Team',
-      about: "A story-driven puzzle game for the biggest jam I've joined. At the showcase, players kept saying the puzzle mechanic was really fun, and we ran a tournament people kept coming back to.",
-      work: ['Led game design and wrote code.', 'Built the whole game with my team in the last 24 hours.'],
-      facts: [['24h', 'to build the final game'], ['1', 'showcase tournament']], lessons: ['Agree on one direction early.', "Let the best idea win, even when it isn't yours."], tools: ['Game design', 'Puzzle', 'Programming'], note: 'Try it: turn the pieces until the world is whole' },
+    { id: 'twbp', icon: 'img/twbp-icon.jpg', name: 'The World Between Pieces', short: 'Pieces', kind: 'Game jam · iPad · Southeast Asia & Korea', role: 'Coder · Team of 5',
+      about: "A cozy puzzle adventure for iPad: help Arthur find the edge of his world. Rotate and place tetromino map tiles, match the edges, and build up the village. “Move one piece. Change everything.” Made for the biggest jam I've joined, and showcased at a public playtest where people kept coming back to our tournament.",
+      work: ['Coded the game in SpriteKit with Alief and Daffa, with art by Hano and game design by Royyan.', 'Built tile rotation, edge matching and building placement.', 'Pushed through endless pivots and shipped the whole game in the final 24 hours.'],
+      facts: [['4 days', 'to build it'], ['5', 'people on the team']], lessons: ['Agree on one direction early.', "Let the best idea win, even when it isn't yours."], tools: ['Swift', 'SpriteKit', 'iPad'], note: 'Real screenshots from the game. Tap a screen to look around.' },
     { id: 'galoon', icon: 'img/galoon-appicon.jpg', name: 'Gal-ooN', short: 'Gal-ooN', kind: 'Apple Watch', role: 'Solo developer',
       about: "A water-refill game for Apple Watch. Turn the Digital Crown to pour water into a galon and stop at the line. The hero is based on Udin, who works at my family's water-refill shop and who I call my brother.",
       work: ['Designed and built the whole game around the Digital Crown.', 'Credited the Playdate game Root Bear, which inspired the crank idea.'],
@@ -550,12 +556,12 @@ button { font-family: inherit; }
       swatches: true, tools: ['Swift', 'Swift Playgrounds'], note: 'Try it: finish today\'s chores' }
   ];
 
-  var LOGOS = { 'Unity': 'unity', 'C#': 'csharp', 'Core Motion': 'apple', 'iPhone': 'apple', 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
+  var LOGOS = { 'iPad': 'apple', 'Unity': 'unity', 'C#': 'csharp', 'Core Motion': 'apple', 'iPhone': 'apple', 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
   function tagHtml(t) { var sl = LOGOS[t]; return '<span class="tag">' + (sl ? '<img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/' + sl + '.svg" alt="" loading="lazy">' : '') + esc(t) + '</span>'; }
   var SCREENS = {
     'pu-map': '<div class="stack"><div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Roblox — President University Official</span></div><img src="' + IMG1 + '" alt="President University map on Roblox, title screen" onerror="this.remove()"></div><div class="window back"><div class="titlebar"><i></i><i></i><i></i><span>In game</span></div><img src="' + IMG2 + '" alt="President University map on Roblox, in game" onerror="this.parentNode.remove()"></div></div>',
     ecoblox: '<div class="phone reel"><div class="scr"><iframe src="https://www.instagram.com/reel/DMfWBVkPJBO/embed" title="EcoBlox Adventure gameplay reel on Instagram" loading="lazy" allowfullscreen scrolling="no"></iframe></div></div>',
-    twbp: '<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>The World Between Pieces</span></div><div class="puzzle-box"><div class="puzzle" id="puzzle" aria-label="Rotation puzzle. Click a piece to turn it."></div><div class="pz-row"><p class="say" id="pz-say" aria-live="polite">Click a piece to turn it.</p><button class="btn small ghost" type="button" id="pz-new">Shuffle</button></div></div></div>',
+    twbp: '<div class="pointe"><div class="ipad portrait"><div class="scr"><img id="tw-shot" src="img/twbp-01-title.jpg" alt="TWBP title screen with Start Adventure"></div></div><div class="g-thumbs land" id="tw-thumbs" role="group" aria-label="The World Between Pieces screens"></div></div>',
     galoon: '<div class="watch-band"><div class="watch gal" id="watch" tabindex="0" data-lenis-prevent aria-label="Gal-ooN screenshots. Scroll on the watch to turn the crown and change screens."><img id="g-shot" src="img/galoon-1.jpg" alt="Gal-ooN opening screen: Udin with a galon, inspired by Root Bear"></div></div><div class="g-thumbs" role="group" aria-label="Gal-ooN screens"><button type="button" class="on" data-i="0"><img src="img/galoon-1.jpg" alt="Opening"></button><button type="button" data-i="1"><img src="img/galoon-2.jpg" alt="Pouring"></button><button type="button" data-i="2"><img src="img/galoon-3.jpg" alt="Filters filling"></button><button type="button" data-i="3"><img src="img/galoon-4.jpg" alt="Delivery map"></button></div>',
     pechevre: '<div class="console"><div class="scr"><div class="sea" style="background:url(img/pechevre-port.jpg) center/cover"><img class="start-img" id="pech-title" src="img/pechevre-icon.jpg" alt="Pechevre title screen: Fishing RPG"><span class="boat">Pechevre Port</span><p class="catch-msg" id="f-msg" aria-live="polite">Press A to start</p><div class="reel" id="reel" hidden><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div></div></div><div class="ctrl"><div class="dpad" aria-hidden="true"></div><button class="abtn" type="button" id="f-btn" aria-label="Cast">A</button></div><div class="brand">PECHEVRE · <span id="f-count">CAUGHT 0</span></div></div><div class="log" id="f-log" aria-label="Your catches"></div><div class="maps"><figure><img src="img/pechevre-map1.jpg" alt="Pechevre lake map 1" loading="lazy"><figcaption>Map 1</figcaption></figure><figure><img src="img/pechevre-map2.jpg" alt="Pechevre lake map 2" loading="lazy"><figcaption>Map 2</figcaption></figure></div>',
     bittersweet: '<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>BitterSweet — Godot</span></div><div class="stand"><div class="bs-grid"><img class="ditta" src="img/bittersweet-ditta.png" alt="Ditta, the main character of BitterSweet"><div class="bs-right"><p class="story" id="bs-story" aria-live="polite">A stranger wants Rp 100 from Ditta\'s candy stand. Click 2 or more touching candies of the same color.</p><div class="grid6" id="candies" aria-label="Candy grid"></div></div></div><div class="debt"><i id="debt"></i></div><div class="bs-row"><span class="score" id="bs-money">Rp 0 / 100</span><button class="btn small" type="button" id="bs-new">New board</button></div></div></div>',
@@ -720,32 +726,11 @@ button { font-family: inherit; }
     });
   })();
 
-  /* ---------- World Between Pieces ---------- */
+  /* ---------- World Between Pieces (real screenshots) ---------- */
   (function () {
-    var cv = document.createElement('canvas'); cv.width = cv.height = 600; var c = cv.getContext('2d');
-    function draw() {
-    c.fillStyle = '#84A98C'; c.fillRect(0, 0, 300, 600); c.fillStyle = '#0D0D0F'; c.fillRect(300, 0, 300, 600);
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '800 118px "Bricolage Grotesque", Arial Black, sans-serif';
-    [['THE', 110], ['WORLD', 230], ['BETWEEN', 350], ['PIECES', 470]].forEach(function (w) {
-      c.save(); c.beginPath(); c.rect(0, 0, 300, 600); c.clip(); c.fillStyle = '#0D0D0F'; c.fillText(w[0], 300, w[1]); c.restore();
-      c.save(); c.beginPath(); c.rect(300, 0, 300, 600); c.clip(); c.fillStyle = '#FAFAFA'; c.fillText(w[0], 300, w[1]); c.restore();
-    });
-    }
-    draw();
-    var url = cv.toDataURL(), rot = [], box = $('puzzle');
-    for (var i = 0; i < 9; i++) {
-      var b = document.createElement('button'); b.className = 'piece'; b.type = 'button'; b.setAttribute('aria-label', 'Piece ' + (i + 1));
-      b.style.backgroundImage = 'url(' + url + ')'; b.style.backgroundPosition = (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%';
-      (function (i, b) { b.addEventListener('click', function () { if (box.classList.contains('solved')) return; rot[i] += 90; apply(); check(); }); })(i, b);
-      box.appendChild(b);
-    }
-    var pieces = all('.piece', box);
-    function apply() { pieces.forEach(function (b, i) { b.style.transform = 'rotate(' + rot[i] + 'deg)'; }); }
-    function check() { if (rot.every(function (d) { return d % 360 === 0; })) { box.classList.add('solved'); $('pz-say').className = 'say good'; $('pz-say').textContent = 'Both worlds are whole again!'; } }
-    function shuffle() { box.classList.remove('solved'); for (var i = 0; i < 9; i++) rot[i] = (1 + rand(3)) * 90; apply(); $('pz-say').className = 'say'; $('pz-say').textContent = 'Click a piece to turn it.'; }
-    $('pz-new').addEventListener('click', shuffle); shuffle();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); var u = cv.toDataURL(); pieces.forEach(function (b) { b.style.backgroundImage = 'url(' + u + ')'; }); });
+    var shots = [['img/twbp-01-title.jpg', 'Title', 'Title screen: Start Adventure'], ['img/twbp-02-map-tutorial.jpg', 'Map', 'Map tutorial'], ['img/twbp-03-rotate-tile.jpg', 'Rotate', 'Rotating a tetromino tile'], ['img/twbp-04-edge-matching.jpg', 'Match', 'Matching the tile edges'], ['img/twbp-05-world-arthur.jpg', 'Arthur', "Arthur exploring his world"], ['img/twbp-06-building-placement.jpg', 'Build', 'Placing buildings in the village'], ['img/twbp-poster.jpg', 'Poster', 'Showcase poster: Help Arthur find the edge of his world']];
+    var img = $('tw-shot'), box = $('tw-thumbs');
+    shots.forEach(function (x, i) { var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '" loading="lazy"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
   })();
 
   /* ---------- Gal-ooN (real screenshots) ---------- */
