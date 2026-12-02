@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Game developer portfolio of Klery Johansen Silalahi: Roblox scripting, Swift Student Challenge games.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Klery's Games</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a "save file select" — intro card, then one wide slot per game (screen left, notes right), stacking on phones */
+:root {
+  --bg: #EDF2F7;
+  --surface: #FFFFFF;
+  --ink: #152033;
+  --muted: #56677D;
+  --line: #CDD8E4;
+  --accent: #D9472E;
+  --accent-soft: #FBE3DD;
+  --screen: #DCE5EF;
+  --screen-dot: #C3D0DE;
+  --display: "Pixelify Sans", "Courier New", monospace;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1520; --surface: #161F2E; --ink: #E5ECF4; --muted: #94A4B8; --line: #283649;
+    --accent: #FF7A5E; --accent-soft: #3A2220; --screen: #1C2738; --screen-dot: #26344A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1520; --surface: #161F2E; --ink: #E5ECF4; --muted: #94A4B8; --line: #283649;
+  --accent: #FF7A5E; --accent-soft: #3A2220; --screen: #1C2738; --screen-dot: #26344A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 48px 72px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Intro */
+.intro { display: grid; gap: 20px; max-width: 680px; }
+.label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.intro h1 { font-size: clamp(44px, 8vw, 76px); }
+.intro h1 span { color: var(--accent); }
+.intro .lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 15px; }
+.email { display: inline-flex; align-items: center; gap: 8px; }
+.email code { font-family: var(--mono); font-size: 14px; user-select: all; }
+.copy {
+  font: 600 13px var(--body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); }
+
+/* Game slots */
+.slots { display: grid; gap: 28px; }
+.slots-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.slots-head h2 { font-size: 28px; }
+.slot {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); overflow: hidden;
+}
+.screen {
+  background-color: var(--screen);
+  background-image: radial-gradient(var(--screen-dot) 1.5px, transparent 1.6px);
+  background-size: 14px 14px;
+  min-height: 280px; display: grid; place-items: center; padding: 24px; border-right: 1px solid var(--line);
+}
+.shot {
+  width: 100%; max-width: 100%; aspect-ratio: 4 / 3; border: 2px dashed var(--muted); border-radius: 10px;
+  display: grid; place-items: center; text-align: center; color: var(--muted); padding: 16px;
+  font-family: var(--mono); font-size: 13px;
+}
+.shot.wide { aspect-ratio: 16 / 9; }
+.notes { padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.badge {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 999px;
+}
+.date { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.notes h3 { font-size: 32px; }
+.role { font-weight: 600; color: var(--muted); margin-top: -8px; }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; }
+
+/* Subject details */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+.swatches { display: flex; flex-wrap: wrap; gap: 14px; }
+.sw { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.sw i { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--line); display: block; }
+.levels { display: flex; flex-wrap: wrap; gap: 8px; }
+.level { font-family: var(--display); font-size: 15px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 6px; }
+
+.slot.empty { border-style: dashed; background: transparent; }
+.slot.empty .screen { background-image: none; background-color: transparent; }
+
+/* Skills */
+.kit { display: grid; gap: 16px; }
+.kit h2 { font-size: 28px; }
+.kit-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.kit-col { border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.kit-col h3 { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+@media (max-width: 760px) {
+  .slot { grid-template-columns: minmax(0, 1fr); }
+  .screen { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+  .notes { padding: 22px; }
+  .kit-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="label">Game developer · Bekasi, Indonesia</span>
+    <h1>Klery Johansen <span>Silalahi</span></h1>
+    <p class="lede">I make small games with a lot of heart. I script Roblox games in Lua at Onblox, I've built two Swift Student Challenge entries in Swift, and I'm in the Apple Developer Academy Indonesia 2026 cohort.</p>
+    <div class="contact">
+      <span class="email"><code id="email">kleryjohansen09@gmail.com</code><button class="copy" id="copy" type="button">Copy</button></span>
+      <a href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section class="slots" aria-labelledby="games-h">
+    <div class="slots-head">
+      <h2 id="games-h">Games</h2>
+      <span class="label">3 games</span>
+    </div>
+
+    <article class="slot">
+      <div class="screen"><div class="shot wide">Screenshot coming soon</div></div>
+      <div class="notes">
+        <div class="meta"><span class="badge">Roblox</span><span class="date">Jul 2025 – Present</span></div>
+        <h3>Onblox</h3>
+        <p class="role">Game Scripter</p>
+        <ul>
+          <li>Scripted player character mechanics and interactive objects in Lua.</li>
+          <li>Built the in-game UI.</li>
+          <li>Worked with 3 game designers to turn their ideas into playable features.</li>
+          <li>Debugged and optimized existing scripts to make games run smoother and crash less.</li>
+        </ul>
+        <div class="tags"><span class="tag">Lua</span><span class="tag">Roblox Studio</span></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="screen"><div class="shot">Screenshot coming soon</div></div>
+      <div class="notes">
+        <div class="meta"><span class="badge">Swift Student Challenge</span><span class="date">2026</span></div>
+        <h3>EmotiPet</h3>
+        <p class="role">Solo developer</p>
+        <p>A virtual pet that reacts to how you feel. The camera reads your face, and your emotions turn into treats you use to feed and care for the pet. The pet copies your mood with its ears, tail and lip-synced voice, and the background changes color to match. Mini-games help you work through bad moods.</p>
+        <div class="chips" aria-label="Some of the 7 emotions it detects">
+          <span class="chip">Happy</span><span class="chip">Sad</span><span class="chip">Angry</span><span class="chip">Surprised</span><span class="chip">+3 more</span>
+        </div>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">Vision</span><span class="tag">Swift Playgrounds</span></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="screen"><div class="shot">Screenshot coming soon</div></div>
+      <div class="notes">
+        <div class="meta"><span class="badge">Swift Student Challenge</span><span class="date">2025</span></div>
+        <h3>Mom Said So</h3>
+        <p class="role">Solo developer</p>
+        <p>A game made for my mother, based on the chores she gave me as a kid. Each level is one chore.</p>
+        <div class="levels"><span class="level">Mopping</span><span class="level">Washing dishes</span><span class="level">Watering plants</span></div>
+        <p>The colors come from a photo of the two of us: her favorite green, with my black and white.</p>
+        <div class="swatches">
+          <span class="sw"><i style="background:#3F8F55"></i>Mom's green</span>
+          <span class="sw"><i style="background:#111111"></i>My black</span>
+          <span class="sw"><i style="background:#FFFFFF"></i>My white</span>
+        </div>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">Swift Playgrounds</span></div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h">Toolkit</h2>
+    <div class="kit-row">
+      <div class="kit-col"><h3>Languages</h3><span>Swift</span><span>Lua</span></div>
+      <div class="kit-col"><h3>Engines & frameworks</h3><span>Roblox Studio</span><span>SwiftUI</span><span>Vision</span></div>
+      <div class="kit-col"><h3>Design</h3><span>Figma</span><span>Pixel art</span></div>
+    </div>
+  </section>
+
+  <footer>Information Systems student at President University · Apple Developer Academy Indonesia 2026</footer>
+</div>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('email').textContent;
+  function selectIt() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = 'Selected';
+  }
+  try {
+    navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; }, selectIt);
+  } catch (e) { selectIt(); }
+  setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+});
+</script>
+
+</body>
+</html>
