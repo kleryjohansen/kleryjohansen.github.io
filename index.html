@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Game developer portfolio of Klery Johansen Silalahi: Roblox, game jams and Apple platform games.">
+<meta name="description" content="Game developer portfolio of Klery Johansen Silalahi: Unity, Roblox, game jams and Apple platform games.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Klery's Games</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -272,6 +272,20 @@ button { font-family: inherit; }
 .pet-face .bubble { position: absolute; right: 14%; top: 14%; font-size: 30px; background: #fff; border-radius: 50%; width: 52px; height: 52px; display: grid; place-items: center; box-shadow: 0 8px 18px -6px rgba(0,0,0,.25); }
 .pet-face .bubble::after { content: ""; position: absolute; left: 6px; bottom: -2px; width: 14px; height: 14px; background: #fff; rotate: 45deg; border-radius: 3px; z-index: -1; }
 
+/* Pointe */
+.pointe { position: relative; width: min(620px, 100%); display: grid; gap: 18px; justify-items: center; }
+.phone-l { width: 100%; aspect-ratio: 19.5 / 9; border-radius: 40px; background: #050506; padding: 10px; box-shadow: 0 50px 100px -40px rgba(0,0,0,.85), inset 0 0 0 1.5px #3A3A40; }
+.phone-l .scr { position: relative; height: 100%; border-radius: 31px; overflow: hidden; background: #2A1E19; }
+.phone-l img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pt-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.polas { position: absolute; right: -4%; bottom: 30px; width: 46%; height: 60%; pointer-events: none; }
+.pola { position: absolute; right: 0; bottom: 0; width: 46%; background: #FAFAF7; padding: 6px 6px 20px; border-radius: 2px; box-shadow: 0 16px 30px -10px rgba(0,0,0,.6); }
+.pola img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.pt-row { display: flex; align-items: center; gap: 14px; justify-self: start; }
+.pt-snap { font: 700 15px var(--body); border: 0; border-radius: 999px; padding: 12px 22px; background: var(--sage); color: var(--bg); cursor: pointer; }
+.pt-snap:hover { background: #9DBFA4; }
+.pt-count { font: 500 13px var(--mono); color: var(--muted); }
+
 /* Toolkit + contact */
 .kit { padding-block: 140px; border-top: 1px solid var(--line); }
 .kit h2, .contact h2 { font-size: clamp(42px, 5.6vw, 80px); margin-top: 16px; }
@@ -358,11 +372,11 @@ button { font-family: inherit; }
       <p>The games I'm proudest of start with people and places close to me. My Roblox campus map has been visited almost 24,000 times. My Apple Watch game is a tribute to someone who works at my family's shop.</p>
       <p>I'm an Information Systems student at President University, a scripter at OnBlox Studios, and part of the Apple Developer Academy Indonesia 2026 cohort.</p>
       <div class="stats">
-        <div class="stat"><b data-count="8">8</b><span>games</span></div>
+        <div class="stat"><b data-count="9">9</b><span>games</span></div>
         <div class="stat"><b data-count="23968">23,968</b><span>visits on my Roblox campus</span></div>
         <div class="stat"><b data-count="3">3</b><span>game jams</span></div>
       </div>
-      <div class="made"><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/roblox.svg" alt="" loading="lazy">Roblox</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="" loading="lazy">Apple Watch & iPhone</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="" loading="lazy">Swift</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="" loading="lazy">Lua</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/godotengine.svg" alt="" loading="lazy">Godot</span></div>
+      <div class="made"><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/unity.svg" alt="" loading="lazy">Unity</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/roblox.svg" alt="" loading="lazy">Roblox</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="" loading="lazy">Apple Watch & iPhone</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="" loading="lazy">Swift</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="" loading="lazy">Lua</span><span><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/godotengine.svg" alt="" loading="lazy">Godot</span></div>
     </div>
     <div class="photo"><div class="mask"><img id="about-img" src="https://tr.rbxcdn.com/180DAY-180345da81f4bf2fcb4440a1653ca35a/768/432/Image/Png/noFilter" alt="My President University campus on Roblox" onerror="this.remove()"></div><span class="tag">My Roblox campus · 23,968 visits</span></div>
   </div>
@@ -373,9 +387,9 @@ button { font-family: inherit; }
     <div class="slide intro-slide gutter">
       <div class="slide-in">
         <div>
-          <span class="eyebrow">Selected work · 8 games</span>
-          <h2 style="margin-top:18px">Eight games,<br>one <em>scroll</em> away.</h2>
-          <p>Roblox worlds, game jam entries and Apple games. Every one has a small demo you can play right on the device screen.</p>
+          <span class="eyebrow">Selected work · 9 games</span>
+          <h2 style="margin-top:18px">Nine games,<br>one <em>scroll</em> away.</h2>
+          <p>A Unity photography game, Roblox worlds, game jam entries and Apple games. Every one has a small demo you can play right on the device screen.</p>
           <span class="arrow">Keep scrolling <i></i></span>
         </div>
       </div>
@@ -390,18 +404,18 @@ button { font-family: inherit; }
     <h2 class="split">My <em>toolkit</em></h2>
     <div class="kit-grid">
       <div class="kit-col"><h3>Languages</h3><div class="items">
-        <button class="item" type="button" data-used="pu-map,ecoblox"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="" loading="lazy">Lua</button>
-        <button class="item" type="button" data-used="galoon,pechevre,emotipet,momsaidso"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="" loading="lazy">Swift</button>
+        <button class="item" type="button" data-used="pointe"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/csharp.svg" alt="" loading="lazy">C#</button><button class="item" type="button" data-used="pu-map,ecoblox"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="" loading="lazy">Lua</button>
+        <button class="item" type="button" data-used="pointe,galoon,pechevre,emotipet,momsaidso"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="" loading="lazy">Swift</button>
       </div></div>
       <div class="kit-col"><h3>Engines & frameworks</h3><div class="items">
-        <button class="item" type="button" data-used="pu-map,ecoblox"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/robloxstudio.svg" alt="" loading="lazy">Roblox Studio</button>
+        <button class="item" type="button" data-used="pointe"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/unity.svg" alt="" loading="lazy">Unity</button><button class="item" type="button" data-used="pu-map,ecoblox"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/robloxstudio.svg" alt="" loading="lazy">Roblox Studio</button>
         <button class="item" type="button" data-used="bittersweet"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/godotengine.svg" alt="" loading="lazy">Godot</button>
         <button class="item" type="button" data-used="pechevre"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="" loading="lazy">SpriteKit</button>
         <button class="item" type="button" data-used="emotipet"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="" loading="lazy">Vision</button>
         <button class="item" type="button" data-used="galoon"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="" loading="lazy">watchOS</button>
       </div></div>
       <div class="kit-col"><h3>Design</h3><div class="items">
-        <button class="item" type="button" data-used="twbp,bittersweet,galoon">Game design</button>
+        <button class="item" type="button" data-used="pointe,twbp,bittersweet,galoon">Game design</button>
         <button class="item" type="button" data-used="bittersweet">Pixel art</button>
         <button class="item" type="button" data-used="bittersweet">Story writing</button>
       </div></div>
@@ -444,6 +458,10 @@ button { font-family: inherit; }
   var IMG2 = 'https://tr.rbxcdn.com/180DAY-180345da81f4bf2fcb4440a1653ca35a/768/432/Image/Png/noFilter';
 
   var GAMES = [
+    { id: 'pointe', name: 'Pointe', short: 'Pointe', kind: 'Unity · iPhone · 2026', role: 'Developer · TeamSwing',
+      about: 'A 3D photography puzzle game for iPhone, made in Unity. You explore with a Polaroid camera, photograph clues around the world, then piece the prints together in your photo bag to rebuild a ballet pointe shoe and open the next stage. “Till we meet again.”',
+      work: ['Built the camera: framing, capturing the real in-game picture, and storing prints in a photo bag.', 'Made the assembly puzzle: drag, rotate and join Polaroids until they form the shoe.', 'Added iPhone tilt controls with Core Motion, plus the tutorial, album and stage transitions.'],
+      facts: [['238', 'commits by me'], ['Unity 6', 'iPhone build']], tools: ['Unity', 'C#', 'Core Motion', 'iPhone'], note: 'Real screenshots from the game. Tap Snap to print the next one.' },
     { id: 'pu-map', name: 'President University Roblox Map', short: 'PU Map', kind: 'Roblox · 2025', role: 'Roblox Developer & Scripter · OnBlox Studios',
       about: "The official virtual campus of President University on Roblox, built with OnBlox Studios. Students and visitors walk around a campus based on the real buildings.",
       work: ['Scripted player movement, world interactions and event systems in Lua.', 'Turned architectural plans into a playable campus with the project leads.', 'Presented it to the Rector before the official release.'],
@@ -478,7 +496,7 @@ button { font-family: inherit; }
       swatches: true, tools: ['Swift', 'Swift Playgrounds'], note: 'Try it: finish today\'s chores' }
   ];
 
-  var LOGOS = { 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
+  var LOGOS = { 'Unity': 'unity', 'C#': 'csharp', 'Core Motion': 'apple', 'iPhone': 'apple', 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
   function tagHtml(t) { var sl = LOGOS[t]; return '<span class="tag">' + (sl ? '<img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/' + sl + '.svg" alt="" loading="lazy">' : '') + esc(t) + '</span>'; }
   var SCREENS = {
     'pu-map': '<div class="stack"><div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Roblox — President University Official</span></div><img src="' + IMG1 + '" alt="President University map on Roblox, title screen" onerror="this.remove()"></div><div class="window back"><div class="titlebar"><i></i><i></i><i></i><span>In game</span></div><img src="' + IMG2 + '" alt="President University map on Roblox, in game" onerror="this.parentNode.remove()"></div></div>',
@@ -491,6 +509,8 @@ button { font-family: inherit; }
     momsaidso: '<div class="ipad"><div class="scr"><div class="board"><span class="board-title">Today\'s chores</span><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Mop the floor</span><span class="lvl">LV 1</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Wash the dishes</span><span class="lvl">LV 2</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Water the plants</span><span class="lvl">LV 3</span></button><div class="meter" role="progressbar" aria-label="Chores done" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meter"></i></div><p class="say" id="mom-says" aria-live="polite">Mom is waiting…</p></div></div></div>'
   };
 
+  SCREENS.pointe = '<div class="pointe"><div class="phone-l"><div class="scr"><img id="pt-shot" src="img/pointe-menu-none.jpg" alt="Pointe title screen: Tap to Play, by TeamSwing"><div class="pt-flash" id="pt-flash"></div></div></div><div class="polas" id="polas" aria-hidden="true"></div><div class="pt-row"><button class="pt-snap" type="button" id="pt-snap">📸 Snap</button><span class="pt-count" id="pt-count">1 / 4</span></div></div>';
+
   /* ---------- Build slides ---------- */
   var track = $('track'), names = $('hnames');
   GAMES.forEach(function (g, i) {
@@ -499,7 +519,7 @@ button { font-family: inherit; }
     var lessons = g.lessons ? '<h4>What I learned</h4><div class="lessons">' + g.lessons.map(function (l) { return '<p>“' + esc(l) + '”</p>'; }).join('') + '</div>' : '';
     var sw = g.swatches ? '<div class="swatches"><span class="sw"><i style="background:#3F8F55"></i>Mom\'s green</span><span class="sw"><i style="background:#0B0D10"></i>My black</span><span class="sw"><i style="background:#fff"></i>My white</span></div>' : '';
     s.innerHTML = '<span class="bignum" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div class="slide-in"><div class="copy">' +
-      '<span class="num">' + String(i + 1).padStart(2, '0') + ' / 08 · ' + esc(g.kind) + '</span>' +
+      '<span class="num">' + String(i + 1).padStart(2, '0') + ' / ' + String(GAMES.length).padStart(2, '0') + ' · ' + esc(g.kind) + '</span>' +
       '<h2>' + esc(g.name) + '</h2><p class="role">' + esc(g.role) + '</p>' + facts +
       '<p class="about-g">' + esc(g.about) + '</p>' +
       '<h4>What I did</h4><ul>' + g.work.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' + lessons + sw +
@@ -615,6 +635,21 @@ button { font-family: inherit; }
     try { navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = 'Copied'; }, selectIt); } catch (e) { selectIt(); }
     setTimeout(function () { btn.textContent = 'Copy email'; }, 1800);
   });
+
+  /* ---------- Pointe ---------- */
+  (function () {
+    var shots = [['img/pointe-menu-none.jpg', 'Pointe title screen: Tap to Play'], ['img/pointe-menu-good.jpg', 'Pointe ending screen: Till we meet again'], ['img/pointe-stage-2-completed.jpg', 'Photo album with collected Polaroids'], ['img/pointe-stage-0-completed.jpg', 'Photo album, first stage complete']];
+    shots.forEach(function (x) { var im = new Image(); im.src = x[0]; });
+    var i = 0, img = $('pt-shot'), polas = $('polas');
+    $('pt-snap').addEventListener('click', function () {
+      var p = document.createElement('div'); p.className = 'pola'; p.innerHTML = '<img src="' + shots[i][0] + '" alt="">';
+      var r = (Math.random() * 16 - 8).toFixed(1), x = (Math.random() * 40 - 20).toFixed(0); polas.appendChild(p);
+      if (polas.children.length > 4) polas.firstChild.remove();
+      if (anim) { M.animate('#pt-flash', { opacity: [0.95, 0] }, { duration: 0.5 }); M.animate(p, { transform: ['translate(-40%, -60%) rotate(0deg) scale(.6)', 'translate(' + x + 'px, 0) rotate(' + r + 'deg) scale(1)'], opacity: [0, 1] }, { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }); }
+      else p.style.transform = 'translate(' + x + 'px, 0) rotate(' + r + 'deg)';
+      i = (i + 1) % shots.length; img.src = shots[i][0]; img.alt = shots[i][1]; $('pt-count').textContent = (i + 1) + ' / ' + shots.length;
+    });
+  })();
 
   /* ---------- EcoBlox ---------- */
   (function () {
