@@ -243,7 +243,8 @@ canvas.game { display: block; width: 100%; height: auto; image-rendering: pixela
   .kit-grid { grid-template-columns: minmax(0, 1fr); }
   .chapter, .kit, .contact { padding-block: 80px; }
 }
-@media (max-width: 560px) { .nav a:not(:last-child) { display: none; } .hero { padding-block: 110px 90px; } }
+@media (max-width: 560px) { .nav a:not(:last-child) { display: none; } .hero { padding-block: 110px 90px; } .sprites { opacity: .3; } }
+@media (max-width: 1100px) and (min-width: 561px) { .sprites { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -632,7 +633,7 @@ canvas.game { display: block; width: 100%; height: auto; image-rendering: pixela
   }
 
   /* Hero sprites */
-  var spots = [['star', 8, 18], ['galon', 82, 16], ['fish', 90, 56], ['candy', 70, 78], ['heart', 14, 76], ['coin', 54, 10], ['piece', 34, 88], ['pet', 92, 34], ['leaf', 4, 46]];
+  var spots = [['star', 64, 16], ['galon', 86, 14], ['fish', 91, 50], ['candy', 76, 66], ['heart', 68, 42], ['coin', 79, 30], ['piece', 88, 82], ['pet', 72, 86], ['leaf', 95, 32]];
   var holder = $('sprites'), heroSprites = [];
   spots.forEach(function (s, i) {
     var d = document.createElement('div'); d.className = 'sprite'; d.style.left = s[1] + '%'; d.style.top = s[2] + '%';
