@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Game developer portfolio of Klery Johansen Silalahi: Roblox scripting, Swift Student Challenge games.">
+<meta name="description" content="Game developer portfolio of Klery Johansen Silalahi: Roblox, game jams and Apple platform games.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Klery's Games</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: a game "level select" — sticky menu bar, hero with a how-to-play card, then one playable cartridge per game */
+/* Layout: a game "level select" — sticky menu bar, hero with how-to-play card, filter chips, then one playable cartridge per game */
 :root {
   --bg: #E8EEF6;
   --surface: #FFFFFF;
@@ -21,12 +21,10 @@
   --shadow: #131B2B;
   --soft: #D3DDE9;
   --accent: #E2412F;
-  --g1: #E2412F;
-  --g2: #7B5CE0;
-  --g3: #3F8F55;
-  --g1-soft: #FCE2DE;
-  --g2-soft: #EAE4FC;
-  --g3-soft: #DDEFE2;
+  --roblox: #E2412F; --roblox-soft: #FCE2DE;
+  --jam: #E08A1E; --jam-soft: #FCEBD3;
+  --apple: #7B5CE0; --apple-soft: #EAE4FC;
+  --good: #2E9E5B; --bad: #D33C2C;
   --display: "Pixelify Sans", "Courier New", monospace;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -34,15 +32,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0D131D; --surface: #151E2C; --ink: #E8EEF6; --muted: #97A7BB; --edge: #3A4A63; --shadow: #04070C;
-    --soft: #243146; --accent: #FF6B57; --g1: #FF6B57; --g2: #A28BFF; --g3: #62B67A;
-    --g1-soft: #3A1E1B; --g2-soft: #261F42; --g3-soft: #1A3324;
+    --soft: #1D293B; --accent: #FF6B57;
+    --roblox: #FF6B57; --roblox-soft: #3A1E1B; --jam: #F3A445; --jam-soft: #3A2A14; --apple: #A28BFF; --apple-soft: #261F42;
+    --good: #4CC27A; --bad: #FF6B57;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0D131D; --surface: #151E2C; --ink: #E8EEF6; --muted: #97A7BB; --edge: #3A4A63; --shadow: #04070C;
-  --soft: #243146; --accent: #FF6B57; --g1: #FF6B57; --g2: #A28BFF; --g3: #62B67A;
-  --g1-soft: #3A1E1B; --g2-soft: #261F42; --g3-soft: #1A3324;
+  --soft: #1D293B; --accent: #FF6B57;
+  --roblox: #FF6B57; --roblox-soft: #3A1E1B; --jam: #F3A445; --jam-soft: #3A2A14; --apple: #A28BFF; --apple-soft: #261F42;
+  --good: #4CC27A; --bad: #FF6B57;
   color-scheme: dark;
 }
 
@@ -52,151 +52,197 @@ body {
   background: var(--bg);
   background-image: linear-gradient(var(--soft) 1px, transparent 1px), linear-gradient(90deg, var(--soft) 1px, transparent 1px);
   background-size: 32px 32px;
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.6;
+  color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
 .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 1080px; margin: 0 auto; }
+.wrap { max-width: 1120px; margin: 0 auto; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.05; }
 p { margin: 0; }
 a { color: inherit; }
+button { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* Buttons: hard pixel shadow that presses in */
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; font: 700 15px var(--body); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 15px var(--body); text-decoration: none;
   color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 8px;
-  padding: 10px 16px; box-shadow: 4px 4px 0 var(--shadow); cursor: pointer;
-  transition: transform .12s, box-shadow .12s;
+  padding: 10px 16px; box-shadow: 4px 4px 0 var(--shadow); cursor: pointer; transition: transform .12s, box-shadow .12s;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
 }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow); }
-.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn:active, .btn.down { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
 .btn.primary { background: var(--accent); color: #fff; border-color: var(--shadow); }
-.btn.small { font-size: 13px; padding: 5px 10px; box-shadow: 3px 3px 0 var(--shadow); }
+.btn.small { font-size: 13px; padding: 6px 11px; box-shadow: 3px 3px 0 var(--shadow); }
+.btn:disabled { opacity: .5; cursor: default; }
 
 /* Menu bar */
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 2px solid var(--edge); }
 .bar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
 .logo { font-family: var(--display); font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-.logo i { width: 14px; height: 14px; background: var(--accent); display: block; box-shadow: 4px 4px 0 var(--g2); }
+.logo i { width: 14px; height: 14px; background: var(--accent); display: block; box-shadow: 4px 4px 0 var(--apple); }
 .nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .nav a { font: 600 14px var(--body); text-decoration: none; padding: 6px 10px; border-radius: 6px; }
 .nav a:hover { background: var(--bg); }
 .nav a.on { background: var(--ink); color: var(--surface); }
-.theme { width: 38px; height: 38px; padding: 0; justify-content: center; font-family: var(--mono); box-shadow: 3px 3px 0 var(--shadow); }
+.theme { width: 38px; height: 38px; padding: 0; font-family: var(--mono); box-shadow: 3px 3px 0 var(--shadow); }
 
 /* Hero */
-.hero { padding-block: 64px 40px; }
+.hero { padding-block: 64px 36px; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px; align-items: center; }
-.eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font: 700 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .hero h1 { font-size: clamp(48px, 8.5vw, 92px); margin-block: 14px 18px; }
 .hero h1 span { color: var(--accent); text-shadow: 4px 4px 0 var(--shadow); }
-.lede { font-size: 19px; color: var(--muted); max-width: 54ch; }
+.lede { font-size: 19px; color: var(--muted); max-width: 56ch; }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
 .blink { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .stats { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 34px; }
-.stat b { font-family: var(--display); font-size: 30px; display: block; line-height: 1; }
+.stat b { font-family: var(--display); font-size: 32px; display: block; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 13px; color: var(--muted); }
-
 .howto { background: var(--surface); border: 2px solid var(--edge); border-radius: 12px; box-shadow: 6px 6px 0 var(--shadow); padding: 20px; display: grid; gap: 12px; }
 .howto h2 { font-size: 22px; }
 .howto ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .howto li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; }
 .key { font: 700 12px var(--mono); border: 2px solid var(--edge); border-bottom-width: 4px; border-radius: 6px; padding: 1px 7px; background: var(--bg); white-space: nowrap; }
 
-/* Games */
+/* Games list */
 .games { padding-block: 24px 40px; }
-.games .wrap { display: grid; gap: 40px; }
+.games .wrap { display: grid; gap: 36px; }
 .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
 .sec-head h2 { font-size: clamp(32px, 5vw, 44px); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { font: 700 14px var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.filter span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 4px; }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.filter[aria-pressed="true"] span { color: inherit; opacity: .7; }
 
 .cart {
-  --g: var(--g1); --gs: var(--g1-soft);
+  --g: var(--roblox); --gs: var(--roblox-soft);
   background: var(--surface); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 8px 8px 0 var(--shadow);
   display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); overflow: hidden; scroll-margin-top: 80px;
 }
-.cart.emoti { --g: var(--g2); --gs: var(--g2-soft); }
-.cart.mom { --g: var(--g3); --gs: var(--g3-soft); }
+.cart[data-cat="jam"] { --g: var(--jam); --gs: var(--jam-soft); }
+.cart[data-cat="apple"] { --g: var(--apple); --gs: var(--apple-soft); }
 .stage { background: var(--gs); border-right: 2px solid var(--edge); padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
-.stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .tagline { font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g); }
 .screen { border: 2px solid var(--edge); border-radius: 10px; overflow: hidden; background: #0b1020; position: relative; }
-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
 .pad { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.pad .btn { touch-action: none; user-select: none; -webkit-user-select: none; }
-.score { margin-left: auto; font: 700 14px var(--mono); }
+.score { margin-left: auto; font: 700 14px var(--mono); font-variant-numeric: tabular-nums; }
+.say { font-size: 14px; color: var(--muted); min-height: 1.6em; }
+.say.good { color: var(--good); font-weight: 700; }
+.say.bad { color: var(--bad); font-weight: 700; }
 
-.info { padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.info { padding: 26px 28px 28px; display: grid; gap: 14px; align-content: start; min-width: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .badge { font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--g); color: #fff; padding: 4px 10px; border-radius: 6px; }
-.date { font: 500 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.info h3 { font-size: clamp(32px, 4vw, 42px); }
-.role { font-weight: 700; color: var(--muted); margin-top: -8px; }
-.info ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-.info li::marker { color: var(--g); }
+.date { font: 500 13px var(--mono); color: var(--muted); }
+.info h3 { font-size: clamp(30px, 4vw, 40px); }
+.role { font-weight: 700; color: var(--muted); margin-top: -6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: 13px; font-weight: 700; border: 2px solid var(--edge); border-radius: 6px; padding: 1px 9px; }
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--edge); flex-wrap: wrap; }
+.tab { font: 700 14px var(--body); color: var(--muted); background: none; border: 2px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; padding: 6px 12px; margin-bottom: -2px; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--surface); border-color: var(--edge); box-shadow: inset 0 -2px 0 var(--surface); }
+.panel { display: grid; gap: 10px; }
+.panel ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.panel li::marker { color: var(--g); }
 
-/* EmotiPet moods */
+/* EcoBlox */
+.eco { background: #9ED7F0; padding: 18px; display: grid; gap: 14px; justify-items: center; }
+.trash { font-size: 48px; line-height: 1; background: #fff; border: 2px solid var(--edge); border-radius: 12px; width: 84px; height: 84px; display: grid; place-items: center; transition: transform .15s; }
+.trash.pop { transform: scale(1.12) rotate(-6deg); }
+.trash-name { font: 700 14px var(--mono); color: #131B2B; }
+.bins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.bin { font: 700 14px var(--body); color: #fff; border: 2px solid #131B2B; border-radius: 8px 8px 14px 14px; padding: 18px 6px 12px; cursor: pointer; box-shadow: 0 4px 0 #131B2B; }
+.bin:active { transform: translateY(3px); box-shadow: 0 1px 0 #131B2B; }
+.bin.organic { background: #3F8F55; } .bin.plastic { background: #E0A21E; } .bin.paper { background: #2F6FDE; }
+
+/* World Between Pieces */
+.puzzle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #131B2B; aspect-ratio: 1; max-width: 300px; margin: 0 auto; width: 100%; }
+.piece { border: 0; padding: 0; cursor: pointer; background-size: 300% 300%; transition: transform .2s; border-radius: 3px; }
+.puzzle.solved .piece { cursor: default; }
+.puzzle-wrap { background: #1B2438; padding: 16px; }
+
+/* Gal-ooN */
+.watch-wrap { background: #1B2438; padding: 18px; display: grid; place-items: center; }
+.watch { position: relative; width: 190px; max-width: 100%; aspect-ratio: 41 / 50; background: #000; border: 8px solid #3A3F4B; border-radius: 42px; padding: 14px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; color: #fff; outline-offset: 6px; }
+.watch::after { content: ""; position: absolute; right: -16px; top: 30%; width: 10px; height: 34px; background: #8A8F9C; border-radius: 4px; border: 2px solid #3A3F4B; }
+.watch.spin::after { background: repeating-linear-gradient(#8A8F9C 0 3px, #5D626E 3px 5px); }
+.w-top { display: flex; justify-content: space-between; font: 700 11px var(--mono); }
+.galon { position: relative; margin: 0 auto; width: 70px; height: 100%; min-height: 110px; border: 3px solid #9FD4FF; border-radius: 12px 12px 16px 16px; overflow: hidden; background: #0E1A2C; }
+.galon::before { content: ""; position: absolute; top: -9px; left: 50%; translate: -50% 0; width: 24px; height: 9px; background: #9FD4FF; }
+.water { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#5AB8FF, #2F7FE0); }
+.line { position: absolute; left: -2px; right: -2px; height: 0; border-top: 3px dashed #FFD24A; }
+.w-msg { font: 700 11px var(--mono); text-align: center; min-height: 2.6em; }
+
+/* Pechevre */
+.sea { background: linear-gradient(#7CC8F2 0 35%, #2E78B7 35%); padding: 18px; display: grid; gap: 12px; min-height: 220px; align-content: end; position: relative; }
+.boat { position: absolute; top: 14px; left: 18px; font: 700 13px var(--mono); color: #0E2A44; }
+.reel { height: 22px; border: 2px solid #131B2B; border-radius: 6px; background: #E8EEF6; position: relative; overflow: hidden; }
+.zone { position: absolute; top: 0; bottom: 0; background: #4CC27A; }
+.marker { position: absolute; top: -2px; bottom: -2px; width: 6px; background: #131B2B; }
+.catch-msg { font: 700 15px var(--display); color: #fff; text-shadow: 2px 2px 0 #0E2A44; min-height: 1.4em; }
+.log { display: flex; flex-wrap: wrap; gap: 6px; }
+.fish { font: 700 12px var(--mono); background: var(--surface); border: 2px solid var(--edge); border-radius: 999px; padding: 2px 9px; }
+.fish.legend { background: #FFD24A; color: #131B2B; }
+
+/* BitterSweet */
+.stand { background: #2A1B2E; padding: 16px; display: grid; gap: 12px; }
+.story { font: 500 13px var(--mono); color: #F6D9E6; min-height: 2.8em; }
+.grid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; max-width: 300px; width: 100%; margin: 0 auto; }
+.candy { aspect-ratio: 1; border: 2px solid #131B2B; border-radius: 8px; cursor: pointer; padding: 0; box-shadow: inset -3px -3px 0 rgba(0,0,0,.25), inset 3px 3px 0 rgba(255,255,255,.35); transition: transform .1s; }
+.candy:hover { transform: scale(1.06); }
+.candy.c0 { background: #FF6FA3; } .candy.c1 { background: #FFD24A; } .candy.c2 { background: #5AD1A0; } .candy.c3 { background: #8C7BFF; }
+.debt { height: 14px; border: 2px solid #131B2B; border-radius: 4px; background: #4A3550; overflow: hidden; }
+.debt i { display: block; height: 100%; width: 0; background: #FFD24A; transition: width .25s; }
+
+/* EmotiPet */
 .moods { display: flex; flex-wrap: wrap; gap: 8px; }
 .mood { font: 700 13px var(--body); border: 2px solid var(--edge); border-radius: 999px; padding: 4px 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .mood[aria-pressed="true"] { background: var(--g); color: #fff; border-color: var(--shadow); }
-.mood-note { font-size: 14px; color: var(--muted); min-height: 1.6em; }
 
-/* Mom Said So chores */
+/* Mom Said So */
 .board { background: var(--surface); border: 2px solid var(--edge); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
 .board-title { font-family: var(--display); font-size: 22px; }
-.chore {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: 600 15px var(--body); color: var(--ink);
-  background: var(--bg); border: 2px solid var(--edge); border-radius: 8px; padding: 10px 12px; cursor: pointer;
-}
+.chore { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: 600 15px var(--body); color: var(--ink); background: var(--bg); border: 2px solid var(--edge); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
 .chore .box { width: 20px; height: 20px; border: 2px solid var(--edge); border-radius: 4px; display: grid; place-items: center; font: 700 13px var(--mono); flex: none; }
 .chore[aria-pressed="true"] { background: var(--gs); }
-.chore[aria-pressed="true"] .box { background: var(--g); color: #fff; }
+.chore[aria-pressed="true"] .box { background: #3F8F55; color: #fff; }
 .chore[aria-pressed="true"] .name { text-decoration: line-through; color: var(--muted); }
 .lvl { margin-left: auto; font: 500 12px var(--mono); color: var(--muted); }
 .meter { height: 14px; border: 2px solid var(--edge); border-radius: 4px; background: var(--bg); overflow: hidden; }
-.meter i { display: block; height: 100%; width: 0; background: var(--g); transition: width .3s steps(6); }
-.mom-says { font-family: var(--display); font-size: 18px; min-height: 1.4em; color: var(--g); }
+.meter i { display: block; height: 100%; width: 0; background: #3F8F55; transition: width .3s steps(6); }
 .swatches { display: flex; flex-wrap: wrap; gap: 14px; }
 .sw { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.sw i { width: 24px; height: 24px; border-radius: 5px; border: 2px solid var(--edge); display: block; }
+.sw i { width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--edge); display: block; }
 
-/* Toolkit + footer */
+/* Toolkit + contact */
 .kit { padding-block: 40px; }
 .kit .wrap { display: grid; gap: 20px; }
 .kit-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .slot { background: var(--surface); border: 2px solid var(--edge); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
 .slot h3 { font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .items { display: flex; flex-wrap: wrap; gap: 8px; }
-.item { font-weight: 700; background: var(--bg); border: 2px solid var(--edge); border-radius: 6px; padding: 3px 10px; }
-
+.item { font: 700 14px var(--body); color: var(--ink); background: var(--bg); border: 2px solid var(--edge); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.item[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.kit-hint { font-size: 14px; color: var(--muted); min-height: 1.6em; }
 .contact { padding-block: 40px 72px; }
 .end { background: var(--ink); color: var(--surface); border-radius: 14px; padding: 32px; display: grid; gap: 16px; box-shadow: 8px 8px 0 var(--accent); }
 .end h2 { font-size: clamp(30px, 5vw, 44px); }
-.end p { color: var(--surface); opacity: .8; max-width: 56ch; }
+.end p { opacity: .8; max-width: 56ch; }
 .end .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.end code { font: 700 15px var(--mono); user-select: all; background: rgba(127,127,127,.2); padding: 6px 10px; border-radius: 6px; overflow-wrap: anywhere; }
-.end .btn { color: var(--ink); }
+.end code { font: 700 15px var(--mono); user-select: all; background: rgba(127,127,127,.25); padding: 6px 10px; border-radius: 6px; overflow-wrap: anywhere; }
 .foot { margin-top: 28px; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 860px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .cart { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .cart { grid-template-columns: minmax(0, 1fr); }
   .stage { border-right: 0; border-bottom: 2px solid var(--edge); }
   .info { padding: 22px; }
   .kit-row { grid-template-columns: minmax(0, 1fr); }
-  .nav a { padding: 6px 7px; font-size: 13px; }
 }
 @media (max-width: 520px) { .nav { display: none; } .theme { margin-left: auto; } .cart { box-shadow: 5px 5px 0 var(--shadow); } }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -205,9 +251,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   <div class="wrap">
     <a class="logo" href="#top"><i></i>KJS</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#onblox">Onblox</a>
-      <a href="#emotipet">EmotiPet</a>
-      <a href="#momsaidso">Mom Said So</a>
+      <a href="#games">Games</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -220,23 +264,24 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     <div>
       <span class="eyebrow">Game developer · Bekasi, Indonesia</span>
       <h1>Klery Johansen <span>Silalahi</span></h1>
-      <p class="lede">I make small games with a lot of heart. I script Roblox games in Lua at Onblox, I've built two Swift Student Challenge entries, and I'm in the Apple Developer Academy Indonesia 2026 cohort.</p>
+      <p class="lede">I make games about the people and places close to me: my campus, my mom, my family's water-refill shop. I script Roblox games in Lua, build Apple games in Swift, and join game jams to try new engines. Apple Developer Academy Indonesia 2026.</p>
       <div class="cta">
-        <a class="btn primary" href="#onblox">Press start <span class="blink">▸</span></a>
+        <a class="btn primary" href="#games">Press start <span class="blink">▸</span></a>
         <a class="btn" href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>3</b><span>games on this page</span></div>
+        <div class="stat"><b>8</b><span>games</span></div>
+        <div class="stat"><b>3</b><span>game jams</span></div>
         <div class="stat"><b>2</b><span>Swift Student Challenge entries</span></div>
-        <div class="stat"><b>2025</b><span>scripting Roblox since</span></div>
+        <div class="stat"><b>3</b><span>engines: Roblox, Godot, SpriteKit</span></div>
       </div>
     </div>
     <aside class="howto" aria-labelledby="howto-h">
       <h2 id="howto-h">How to play this page</h2>
       <ol>
-        <li><span class="key">← → ↑</span><span>Click the Onblox screen, then move and jump to grab coins.</span></li>
-        <li><span class="key">Click</span><span>Pick a mood for the EmotiPet pet and watch it react.</span></li>
-        <li><span class="key">Tap</span><span>Finish Mom's chores in Mom Said So.</span></li>
+        <li><span class="key">Filter</span><span>Pick Roblox, Game jams or Apple to see one kind of game.</span></li>
+        <li><span class="key">Play</span><span>Every game has a small demo on the left. Try them all.</span></li>
+        <li><span class="key">Tabs</span><span>Switch between About, My work and Lessons on each game.</span></li>
       </ol>
     </aside>
   </div>
@@ -246,39 +291,245 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   <div class="wrap">
     <div class="sec-head">
       <h2 id="games-h">Level select</h2>
-      <span class="eyebrow">3 games · mini demos made for this page</span>
+      <div class="filters" role="group" aria-label="Filter games">
+        <button class="filter" type="button" data-f="all" aria-pressed="true">All<span>8</span></button>
+        <button class="filter" type="button" data-f="roblox" aria-pressed="false">Roblox<span>2</span></button>
+        <button class="filter" type="button" data-f="jam" aria-pressed="false">Game jams<span>3</span></button>
+        <button class="filter" type="button" data-f="apple" aria-pressed="false">Apple<span>3</span></button>
+      </div>
     </div>
 
-    <!-- Onblox -->
-    <article class="cart" id="onblox">
+    <!-- 1. President University Roblox Map -->
+    <article class="cart" data-cat="roblox" id="pu-map">
       <div class="stage">
-        <div class="stage-top"><span class="tagline">Demo · character movement</span></div>
-        <div class="screen"><canvas id="sandbox" width="320" height="180" tabindex="0" aria-label="Mini platformer demo. Use arrow keys or A, D and W to move and jump."></canvas></div>
+        <span class="tagline">Demo · walk the campus</span>
+        <div class="screen"><canvas id="sandbox" width="320" height="180" tabindex="0" aria-label="Mini platformer demo. Click it, then use arrow keys or A, D and W to move and jump."></canvas></div>
         <div class="pad" aria-label="Touch controls">
           <button class="btn small" type="button" data-key="left" aria-label="Move left">◀</button>
           <button class="btn small" type="button" data-key="right" aria-label="Move right">▶</button>
-          <button class="btn small" type="button" data-key="jump" aria-label="Jump">Jump</button>
-          <span class="score" id="coins" aria-live="polite">Coins 0/4</span>
+          <button class="btn small" type="button" data-key="jump">Jump</button>
+          <span class="score" id="coins" aria-live="polite">Stars 0/4</span>
         </div>
       </div>
       <div class="info">
-        <div class="meta"><span class="badge">Roblox</span><span class="date">Jul 2025 – Present</span></div>
-        <h3>Onblox</h3>
-        <p class="role">Game Scripter</p>
-        <ul>
-          <li>Scripted player character mechanics and interactive objects in Lua.</li>
-          <li>Built the in-game UI.</li>
-          <li>Worked with 3 game designers to turn their ideas into playable features.</li>
-          <li>Debugged and optimized existing scripts so games run smoother and crash less.</li>
-        </ul>
+        <div class="meta"><span class="badge">Roblox</span><span class="date">2025</span></div>
+        <h3>President University Roblox Map</h3>
+        <p class="role">Roblox Developer & Scripter · Onblox Studio</p>
         <div class="tags"><span class="tag">Lua</span><span class="tag">Roblox Studio</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>The official virtual campus of President University on Roblox, built by the university's Roblox development team with Onblox Studio. Students and visitors can walk around a campus based on the real buildings.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Scripted the core gameplay in Lua: player movement, interactions with the world and event systems.</li>
+            <li>Worked with the project leads to turn architectural plans and concept ideas into a campus you can play in.</li>
+            <li>Took features from first script to release with my team, including debugging and performance work.</li>
+            <li>Presented the finished campus to the Rector of President University before the official release.</li>
+          </ul>
+        </div>
       </div>
     </article>
 
-    <!-- EmotiPet -->
-    <article class="cart emoti" id="emotipet">
+    <!-- 2. EcoBlox -->
+    <article class="cart" data-cat="roblox" id="ecoblox">
       <div class="stage">
-        <div class="stage-top"><span class="tagline">Demo · mood reactions</span></div>
+        <span class="tagline">Demo · sort the trash</span>
+        <div class="screen eco">
+          <div class="trash" id="trash" aria-hidden="true">🍌</div>
+          <span class="trash-name" id="trash-name">Banana peel</span>
+          <div class="bins">
+            <button class="bin organic" type="button" data-bin="organic">Organic</button>
+            <button class="bin plastic" type="button" data-bin="plastic">Plastic</button>
+            <button class="bin paper" type="button" data-bin="paper">Paper</button>
+          </div>
+        </div>
+        <div class="pad"><p class="say" id="eco-say" aria-live="polite">Which bin does it go in?</p><span class="score" id="eco-coins">🪙 0</span></div>
+      </div>
+      <div class="info">
+        <div class="meta"><span class="badge">Roblox</span><span class="date">2025 · 3rd-semester final project</span></div>
+        <h3>EcoBlox Adventure</h3>
+        <p class="role">Developer</p>
+        <div class="tags"><span class="tag">Lua</span><span class="tag">Roblox Studio</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>An educational Roblox game about the environment, set on a virtual campus. Players learn to sort trash into the right bins, finish eco-friendly quests, and earn in-game money for every correct sort.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Built it as my third-semester final project, from idea to a complete, playable game.</li>
+            <li>Scripted all the game logic in Lua, including the trash-sorting system.</li>
+            <li>Built the UI and the reward system that pays out in-game money.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. The World Between Pieces -->
+    <article class="cart" data-cat="jam" id="twbp">
+      <div class="stage">
+        <span class="tagline">Demo · put the world back together</span>
+        <div class="screen puzzle-wrap"><div class="puzzle" id="puzzle" aria-label="Rotation puzzle. Click a piece to turn it."></div></div>
+        <div class="pad"><p class="say" id="pz-say" aria-live="polite">Click a piece to turn it.</p><button class="btn small" type="button" id="pz-new">Shuffle</button></div>
+      </div>
+      <div class="info">
+        <div class="meta"><span class="badge">Game jam</span><span class="date">Southeast Asia & Korea jam</span></div>
+        <h3>The World Between Pieces</h3>
+        <p class="role">Game Designer & Programmer · Team</p>
+        <div class="tags"><span class="tag">Game design</span><span class="tag">Puzzle</span><span class="tag">Programming</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+          <button class="tab" role="tab" aria-selected="false">Lessons</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>A story-driven puzzle game made for the biggest game jam I've joined, with teams and alumni from across Southeast Asia and Korea. We aimed for first place and didn't get it. At the showcase, players kept saying the puzzle mechanic was really fun, and we ran a tournament that people kept coming back to.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Led game design and wrote code for the game.</li>
+            <li>After many pivots and restarts, built the whole game with my team in the last 24 hours before the showcase.</li>
+            <li>When I got stuck on the design, a teammate built a full design framework, and we went with his version.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Agree on one direction early. Our endless pivots cost us most of the jam.</li>
+            <li>Let the best idea win, even when it isn't yours.</li>
+            <li>Players forgive bugs and a confusing tutorial when the core mechanic is fun.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Gal-ooN -->
+    <article class="cart" data-cat="apple" id="galoon">
+      <div class="stage">
+        <span class="tagline">Demo · fill the galon</span>
+        <div class="screen watch-wrap">
+          <div class="watch" id="watch" tabindex="0" aria-label="Apple Watch demo. Scroll on the watch or hold Pour to fill the galon. Stop at the yellow line.">
+            <div class="w-top"><span id="g-count">Galon 0/5</span><span>9:41</span></div>
+            <div class="galon"><div class="water" id="water"></div><div class="line" id="line"></div></div>
+            <div class="w-msg" id="g-msg" aria-live="polite">Turn the crown to pour</div>
+          </div>
+        </div>
+        <div class="pad"><button class="btn small" type="button" id="pour">Hold to pour</button><p class="say">Or scroll on the watch, like turning the Digital Crown.</p></div>
+      </div>
+      <div class="info">
+        <div class="meta"><span class="badge">Apple Watch</span><span class="date">Solo game</span></div>
+        <h3>Gal-ooN</h3>
+        <p class="role">Solo developer</p>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">watchOS</span><span class="tag">Digital Crown</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+          <button class="tab" role="tab" aria-selected="false">Lessons</button>
+        </div>
+        <div class="panel" role="tabpanel">
+          <p>A water-refill game for Apple Watch. You turn the Digital Crown to pour water into a galon and stop right at the line without spilling. Every five galons, you ride a motorcycle to deliver them through an Indonesian kampung.</p>
+          <p>My family runs a water-refill business. The main character is based on Udin, who works with us and who I call my brother. The game is a tribute to him.</p>
+        </div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Came up with the idea on long rides home, wanting a game I could play anywhere on my wrist.</li>
+            <li>Designed and built the whole game around the Digital Crown.</li>
+            <li>Took the crank idea from the Playdate game Root Bear and credited its developer on the opening screen.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Limits spark ideas. A tiny screen and one crown forced me to find what was actually fun.</li>
+            <li>A good mechanic can move to a completely different device.</li>
+            <li>The best stories are close to home.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Pechevre -->
+    <article class="cart" data-cat="jam" id="pechevre">
+      <div class="stage">
+        <span class="tagline">Demo · go fishing</span>
+        <div class="screen sea">
+          <span class="boat">⛵ Pechevre Bay</span>
+          <p class="catch-msg" id="f-msg" aria-live="polite">Cast your line!</p>
+          <div class="reel" id="reel" hidden><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div>
+        </div>
+        <div class="pad"><button class="btn small" type="button" id="f-btn">Cast</button><span class="score" id="f-count">Caught 0</span></div>
+        <div class="log" id="f-log" aria-label="Your catches"></div>
+      </div>
+      <div class="info">
+        <div class="meta"><span class="badge">Game jam</span><span class="date">Theme: “CAP”</span></div>
+        <h3>Pechevre</h3>
+        <p class="role">Programmer · Team</p>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">SpriteKit</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+          <button class="tab" role="tab" aria-selected="false">Lessons</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>A fishing RPG for a game jam with the theme “CAP”. We played on “capture” and “capek” (Indonesian for tired), and that pointed us to fishing. It's inspired by classic Pokémon games and the Roblox game Fisch, and it's full of jokes, like the Messi fish, the Ronaldo fish and a character based on the Academy's cleaning staff. We came last, and we still laugh about it.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Programmed the game in SpriteKit, my first time using it.</li>
+            <li>Added features and jokes with the team whenever an idea felt fun.</li>
+            <li>Worked through a lot of errors in a codebase that grew without a plan.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Plan the app architecture first. It saves hours of debugging.</li>
+            <li>Filter ideas. Putting every idea in makes the game feel crowded.</li>
+            <li>When the team is having fun, it shows in the game.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. BitterSweet -->
+    <article class="cart" data-cat="jam" id="bittersweet">
+      <div class="stage">
+        <span class="tagline">Demo · chain the candies</span>
+        <div class="screen stand">
+          <p class="story" id="bs-story" aria-live="polite">A stranger wants Rp 100 from Ditta's candy stand. Click 2 or more touching candies of the same color.</p>
+          <div class="grid6" id="candies" aria-label="Candy grid"></div>
+          <div class="debt"><i id="debt"></i></div>
+        </div>
+        <div class="pad"><span class="score" id="bs-money" style="margin-left:0">Rp 0 / 100</span><button class="btn small" type="button" id="bs-new" style="margin-left:auto">New board</button></div>
+      </div>
+      <div class="info">
+        <div class="meta"><span class="badge">Game jam</span><span class="date">My first jam · Theme: “chain”</span></div>
+        <h3>BitterSweet</h3>
+        <p class="role">Programmer, Game Designer, Writer & Artist · Team of 2</p>
+        <div class="tags"><span class="tag">Godot</span><span class="tag">Pixel art</span><span class="tag">Story</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+          <button class="tab" role="tab" aria-selected="false">Lessons</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>A 2D pixel-art puzzle game with a story. Ditta runs a small candy stand, and a grim stranger shows up demanding money she doesn't have. You match candies in chains to earn it. The puzzle is inspired by Puyo Puyo and Candy Crush, and it's built to feel like scrambling to keep your head above water.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Made it with my teammate Muhammad Alief Rahman Fardillah. We split the coding and the art.</li>
+            <li>Handled game design, the story and the art, and wrote code.</li>
+            <li>Learned Godot from zero during the jam.</li>
+            <li>When the project started falling apart, cut it back to a simple core game so we could finish.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Simplify when things get messy. Cutting features is what got us to the finish line.</li>
+            <li>Don't build too much at once.</li>
+            <li>A new engine is scary, but you can learn it under pressure.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7. EmotiPet -->
+    <article class="cart" data-cat="apple" id="emotipet">
+      <div class="stage">
+        <span class="tagline">Demo · mood reactions</span>
         <div class="screen"><canvas id="pet" width="96" height="64" aria-label="Pixel pet that changes with the selected mood"></canvas></div>
         <div class="moods" role="group" aria-label="Pick a mood">
           <button class="mood" type="button" data-mood="happy" aria-pressed="true">Happy</button>
@@ -286,42 +537,62 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
           <button class="mood" type="button" data-mood="angry" aria-pressed="false">Angry</button>
           <button class="mood" type="button" data-mood="surprised" aria-pressed="false">Surprised</button>
         </div>
-        <p class="mood-note" id="mood-note" aria-live="polite">Happy: ears up, tail wagging.</p>
+        <p class="say" id="mood-note" aria-live="polite">Happy: ears up, tail wagging.</p>
       </div>
       <div class="info">
         <div class="meta"><span class="badge">Swift Student Challenge</span><span class="date">2026</span></div>
         <h3>EmotiPet</h3>
         <p class="role">Solo developer</p>
-        <p>A virtual pet that reacts to how you feel. The camera reads your face and detects 7 emotions, which turn into treats you use to feed and care for the pet. The pet copies your mood with its ears, tail and lip-synced voice, and the background changes color to match. Mini-games help you work through bad moods.</p>
         <div class="tags"><span class="tag">Swift</span><span class="tag">Vision</span><span class="tag">Swift Playgrounds</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>A virtual pet that reacts to how you feel, made to help people notice and look after their emotions. The pet copies your mood, the background changes color to match, and mini-games help you work through bad moods.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Used the Vision framework to track facial landmarks in real time and detect 7 emotions.</li>
+            <li>Turned the detected emotions into treats that players use to feed and care for the pet.</li>
+            <li>Animated the pet's ears and tail, and added lip-synced voice lines.</li>
+          </ul>
+        </div>
       </div>
     </article>
 
-    <!-- Mom Said So -->
-    <article class="cart mom" id="momsaidso">
+    <!-- 8. Mom Said So -->
+    <article class="cart" data-cat="apple" id="momsaidso">
       <div class="stage">
-        <div class="stage-top"><span class="tagline">Demo · chore levels</span></div>
+        <span class="tagline">Demo · chore levels</span>
         <div class="board">
           <span class="board-title">Today's chores</span>
           <button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Mop the floor</span><span class="lvl">LV 1</span></button>
           <button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Wash the dishes</span><span class="lvl">LV 2</span></button>
           <button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Water the plants</span><span class="lvl">LV 3</span></button>
           <div class="meter" role="progressbar" aria-label="Chores done" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meter"></i></div>
-          <p class="mom-says" id="mom-says" aria-live="polite">Mom is waiting…</p>
+          <p class="say" id="mom-says" aria-live="polite">Mom is waiting…</p>
         </div>
       </div>
       <div class="info">
         <div class="meta"><span class="badge">Swift Student Challenge</span><span class="date">2025</span></div>
         <h3>Mom Said So</h3>
         <p class="role">Solo developer</p>
-        <p>A game made for my mother, based on the chores she gave me as a kid. Each level is one chore: mopping, washing dishes and watering plants.</p>
-        <p>The colors come from a photo of the two of us: her favorite green, with my black and white.</p>
-        <div class="swatches">
-          <span class="sw"><i style="background:#3F8F55"></i>Mom's green</span>
-          <span class="sw"><i style="background:#111111"></i>My black</span>
-          <span class="sw"><i style="background:#FFFFFF"></i>My white</span>
-        </div>
         <div class="tags"><span class="tag">Swift</span><span class="tag">Swift Playgrounds</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">About</button>
+          <button class="tab" role="tab" aria-selected="false">My work</button>
+        </div>
+        <div class="panel" role="tabpanel"><p>A game made for my mother, based on the chores she gave me as a kid. Each level is one chore: mopping, washing dishes and watering plants.</p></div>
+        <div class="panel" role="tabpanel" hidden>
+          <ul>
+            <li>Designed and built every level in Swift Playgrounds.</li>
+            <li>Picked the colors from a photo of the two of us: her favorite green, with my black and white.</li>
+          </ul>
+          <div class="swatches">
+            <span class="sw"><i style="background:#3F8F55"></i>Mom's green</span>
+            <span class="sw"><i style="background:#111111"></i>My black</span>
+            <span class="sw"><i style="background:#FFFFFF"></i>My white</span>
+          </div>
+        </div>
       </div>
     </article>
   </div>
@@ -329,12 +600,26 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 
 <section class="kit gutter" id="toolkit" aria-labelledby="kit-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="kit-h">Toolkit</h2></div>
+    <div class="sec-head"><h2 id="kit-h">Toolkit</h2><span class="eyebrow">Click a tool to see where I used it</span></div>
     <div class="kit-row">
-      <div class="slot"><h3>Languages</h3><div class="items"><span class="item">Swift</span><span class="item">Lua</span></div></div>
-      <div class="slot"><h3>Engines & frameworks</h3><div class="items"><span class="item">Roblox Studio</span><span class="item">SwiftUI</span><span class="item">Vision</span></div></div>
-      <div class="slot"><h3>Design</h3><div class="items"><span class="item">Figma</span><span class="item">Pixel art</span></div></div>
+      <div class="slot"><h3>Languages</h3><div class="items">
+        <button class="item" type="button" data-used="pu-map,ecoblox">Lua</button>
+        <button class="item" type="button" data-used="galoon,pechevre,emotipet,momsaidso">Swift</button>
+      </div></div>
+      <div class="slot"><h3>Engines & frameworks</h3><div class="items">
+        <button class="item" type="button" data-used="pu-map,ecoblox">Roblox Studio</button>
+        <button class="item" type="button" data-used="bittersweet">Godot</button>
+        <button class="item" type="button" data-used="pechevre">SpriteKit</button>
+        <button class="item" type="button" data-used="emotipet">Vision</button>
+        <button class="item" type="button" data-used="galoon">watchOS</button>
+      </div></div>
+      <div class="slot"><h3>Design</h3><div class="items">
+        <button class="item" type="button" data-used="twbp,bittersweet,galoon">Game design</button>
+        <button class="item" type="button" data-used="bittersweet">Pixel art</button>
+        <button class="item" type="button" data-used="bittersweet">Story writing</button>
+      </div></div>
     </div>
+    <p class="kit-hint" id="kit-hint" aria-live="polite"></p>
   </div>
 </section>
 
@@ -356,158 +641,286 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 <script>
 (function () {
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function rand(n) { return Math.floor(Math.random() * n); }
 
-  /* Theme toggle */
+  /* Theme */
   try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  document.getElementById('theme').addEventListener('click', function () {
+  $('theme').addEventListener('click', function () {
     var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var next = cur === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  /* Active nav link */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  /* Nav highlight */
+  var links = all('.nav a');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
   }
 
+  /* Filters */
+  all('.filter').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      all('.filter').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      all('.cart').forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+
+  /* Tabs */
+  all('.info').forEach(function (info) {
+    var tabs = all('.tab', info), panels = all('.panel', info);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (o, j) { o.setAttribute('aria-selected', String(j === i)); });
+        panels.forEach(function (p, j) { p.hidden = j !== i; });
+      });
+    });
+  });
+
+  /* Toolkit */
+  all('.item').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      all('.item').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+      if (!on) { $('kit-hint').textContent = ''; return; }
+      b.setAttribute('aria-pressed', 'true');
+      var names = b.getAttribute('data-used').split(',').map(function (id) { return document.querySelector('#' + id + ' h3').textContent; });
+      $('kit-hint').textContent = b.textContent + ' → ' + names.join(', ');
+    });
+  });
+
   /* Copy email */
-  document.getElementById('copy').addEventListener('click', function () {
-    var btn = this, el = document.getElementById('email');
+  $('copy').addEventListener('click', function () {
+    var btn = this, el = $('email');
     function selectIt() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
     try { navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = 'Copied'; }, selectIt); } catch (e) { selectIt(); }
     setTimeout(function () { btn.textContent = 'Copy email'; }, 1800);
   });
 
-  /* ---------- Onblox: mini platformer ---------- */
-  var cv = document.getElementById('sandbox'), c = cv.getContext('2d');
-  var W = 320, H = 180, GROUND = 150;
-  var plats = [{ x: 46, y: 118, w: 56 }, { x: 134, y: 90, w: 52 }, { x: 222, y: 118, w: 56 }];
-  var coinSpots = [[74, 104], [160, 76], [250, 104], [300, 136]];
-  var coins, got, p, keys = { left: false, right: false, jump: false }, focused = false, msgT = 0;
-  function reset() { p = { x: 14, y: GROUND - 20, w: 12, h: 20, vx: 0, vy: 0, ground: true, face: 1 }; coins = coinSpots.map(function (s) { return { x: s[0], y: s[1], on: true }; }); got = 0; updCoins(); }
-  function updCoins() { document.getElementById('coins').textContent = 'Coins ' + got + '/4'; }
-  function step() {
-    var sp = 1.9;
-    p.vx = (keys.right ? sp : 0) - (keys.left ? sp : 0);
-    if (p.vx) p.face = p.vx > 0 ? 1 : -1;
-    if (keys.jump && p.ground) { p.vy = -6.2; p.ground = false; }
-    p.vy = Math.min(p.vy + 0.34, 7);
-    p.x = Math.max(0, Math.min(W - p.w, p.x + p.vx));
-    var prevBottom = p.y + p.h;
-    p.y += p.vy; p.ground = false;
-    if (p.y + p.h >= GROUND) { p.y = GROUND - p.h; p.vy = 0; p.ground = true; }
-    plats.forEach(function (pl) {
-      if (p.vy >= 0 && prevBottom <= pl.y && p.y + p.h >= pl.y && p.x + p.w > pl.x && p.x < pl.x + pl.w) { p.y = pl.y - p.h; p.vy = 0; p.ground = true; }
-    });
-    coins.forEach(function (k) {
-      if (k.on && Math.abs(p.x + p.w / 2 - k.x) < 10 && Math.abs(p.y + p.h / 2 - k.y) < 14) { k.on = false; got++; updCoins(); if (got === 4) msgT = 120; }
-    });
-    if (msgT > 0 && --msgT === 0) reset();
-  }
-  function r(x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); }
-  var t = 0;
-  function draw() {
-    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#7FC4FF'); g.addColorStop(1, '#CFEAFF'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    r(30, 26, 28, 8, '#fff'); r(36, 20, 16, 6, '#fff'); r(210, 40, 34, 8, '#fff'); r(218, 34, 18, 6, '#fff');
-    r(0, GROUND, W, H - GROUND, '#5C9E4A'); r(0, GROUND, W, 3, '#78BD62');
-    for (var i = 0; i < W; i += 16) r(i + 6, GROUND + 9, 4, 2, '#4C8A3C');
-    plats.forEach(function (pl) { r(pl.x, pl.y, pl.w, 10, '#8A5A3C'); r(pl.x, pl.y, pl.w, 3, '#B37A52'); });
-    coins.forEach(function (k, i) { if (!k.on) return; var b = reduce ? 0 : Math.round(Math.sin((t + i * 20) / 12) * 2); r(k.x - 4, k.y - 5 + b, 8, 10, '#F6C33B'); r(k.x - 1, k.y - 3 + b, 2, 6, '#FFE58A'); });
-    var x = p.x, y = p.y, walk = p.vx && p.ground && !reduce ? (Math.floor(t / 6) % 2) : 0;
-    r(x + 2, y, 8, 7, '#F7D046'); r(x + (p.face > 0 ? 6 : 3), y + 2, 2, 2, '#1B1B1B');
-    r(x, y + 7, 12, 7, '#2F6FDE');
-    r(x + 1, y + 14, 4, 6 - walk, '#2E9E5B'); r(x + 7, y + 14, 4, 5 + walk, '#2E9E5B');
-    if (!focused) {
-      r(0, 0, W, H, 'rgba(10,16,32,.45)');
-      c.fillStyle = '#fff'; c.font = '700 14px "Pixelify Sans", monospace'; c.textAlign = 'center';
-      c.fillText('CLICK TO PLAY', W / 2, H / 2 - 2); c.font = '500 9px "JetBrains Mono", monospace'; c.fillText('arrow keys or A / D / W', W / 2, H / 2 + 14);
-    } else if (msgT > 0) {
-      c.fillStyle = '#131B2B'; c.font = '700 16px "Pixelify Sans", monospace'; c.textAlign = 'center'; c.fillText('ALL COINS!', W / 2, 60);
+  /* ---------- 1. PU campus platformer ---------- */
+  (function () {
+    var cv = $('sandbox'), c = cv.getContext('2d'), W = 320, H = 180, GROUND = 150;
+    var plats = [{ x: 46, y: 118, w: 56 }, { x: 134, y: 90, w: 52 }, { x: 222, y: 118, w: 56 }];
+    var spots = [[74, 104], [160, 76], [250, 104], [300, 136]];
+    var stars, got, p, keys = { left: false, right: false, jump: false }, active = false, msgT = 0, t = 0;
+    function reset() { p = { x: 14, y: GROUND - 20, w: 12, h: 20, vx: 0, vy: 0, ground: true, face: 1 }; stars = spots.map(function (s) { return { x: s[0], y: s[1], on: true }; }); got = 0; $('coins').textContent = 'Stars 0/4'; }
+    function step() {
+      p.vx = (keys.right ? 1.9 : 0) - (keys.left ? 1.9 : 0);
+      if (p.vx) p.face = p.vx > 0 ? 1 : -1;
+      if (keys.jump && p.ground) { p.vy = -6.2; p.ground = false; }
+      p.vy = Math.min(p.vy + 0.34, 7);
+      p.x = Math.max(0, Math.min(W - p.w, p.x + p.vx));
+      var prev = p.y + p.h; p.y += p.vy; p.ground = false;
+      if (p.y + p.h >= GROUND) { p.y = GROUND - p.h; p.vy = 0; p.ground = true; }
+      plats.forEach(function (pl) { if (p.vy >= 0 && prev <= pl.y && p.y + p.h >= pl.y && p.x + p.w > pl.x && p.x < pl.x + pl.w) { p.y = pl.y - p.h; p.vy = 0; p.ground = true; } });
+      stars.forEach(function (k) { if (k.on && Math.abs(p.x + 6 - k.x) < 10 && Math.abs(p.y + 10 - k.y) < 14) { k.on = false; got++; $('coins').textContent = 'Stars ' + got + '/4'; if (got === 4) msgT = 120; } });
+      if (msgT > 0 && --msgT === 0) reset();
     }
-  }
-  function loop() { t++; if (focused) step(); draw(); requestAnimationFrame(loop); }
-  var map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump' };
-  cv.addEventListener('keydown', function (e) { var k = map[e.code]; if (k) { keys[k] = true; e.preventDefault(); } });
-  cv.addEventListener('keyup', function (e) { var k = map[e.code]; if (k) { keys[k] = false; e.preventDefault(); } });
-  cv.addEventListener('focus', function () { focused = true; });
-  cv.addEventListener('blur', function () { focused = false; keys.left = keys.right = keys.jump = false; });
-  cv.addEventListener('click', function () { cv.focus({ preventScroll: true }); });
-  document.querySelectorAll('.pad [data-key]').forEach(function (b) {
-    var k = b.getAttribute('data-key');
-    function on(e) { e.preventDefault(); keys[k] = true; focused = true; }
-    function off() { keys[k] = false; }
-    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
-  });
-  reset();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-  loop();
-
-  /* ---------- EmotiPet: pixel pet ---------- */
-  var pv = document.getElementById('pet'), pc = pv.getContext('2d');
-  var moods = {
-    happy: { bg: '#FFE38F', note: 'Happy: ears up, tail wagging.', wag: 6 },
-    sad: { bg: '#A8C3F2', note: 'Sad: ears down, a small tear, slow tail.', wag: 30 },
-    angry: { bg: '#F59C8C', note: 'Angry: frowning brows, tail stiff.', wag: 0 },
-    surprised: { bg: '#CDBBFF', note: 'Surprised: wide eyes, open mouth.', wag: 12 }
-  };
-  var mood = 'happy', pt = 0;
-  function q(x, y, w, h, col) { pc.fillStyle = col; pc.fillRect(x, y, w, h); }
-  function drawPet() {
-    var m = moods[mood], FUR = '#F2A65A', DARK = '#C77A33', INK = '#1E1A2B', BELLY = '#FBD7A8';
-    q(0, 0, 96, 64, m.bg);
-    for (var i = 0; i < 96; i += 8) q(i, 54, 4, 10, 'rgba(255,255,255,.25)');
-    q(30, 56, 36, 3, 'rgba(0,0,0,.15)');
-    var wag = (m.wag && !reduce) ? Math.round(Math.sin(pt / m.wag) * 3) : 0;
-    q(62, 38 + wag, 10, 4, FUR); q(70, 34 + wag, 4, 6, FUR);
-    q(30, 30, 36, 26, FUR); q(38, 40, 20, 14, BELLY);
-    q(32, 54, 8, 3, DARK); q(56, 54, 8, 3, DARK);
-    q(32, 14, 32, 20, FUR);
-    if (mood === 'sad') { q(26, 18, 6, 10, DARK); q(64, 18, 6, 10, DARK); }
-    else { q(33, 6, 7, 8, FUR); q(56, 6, 7, 8, FUR); q(35, 8, 3, 5, '#F7C3C3'); q(58, 8, 3, 5, '#F7C3C3'); }
-    var blink = !reduce && (pt % 180) < 6;
-    if (mood === 'surprised') { q(38, 18, 5, 7, INK); q(53, 18, 5, 7, INK); q(39, 19, 2, 2, '#fff'); q(54, 19, 2, 2, '#fff'); }
-    else if (blink) { q(38, 22, 5, 1, INK); q(53, 22, 5, 1, INK); }
-    else if (mood === 'sad') { q(38, 22, 5, 3, INK); q(53, 22, 5, 3, INK); q(39, 26, 2, 4, '#5AA6FF'); }
-    else { q(38, 20, 5, 5, INK); q(53, 20, 5, 5, INK); q(39, 21, 2, 2, '#fff'); q(54, 21, 2, 2, '#fff'); }
-    if (mood === 'angry') { q(36, 16, 3, 2, INK); q(39, 17, 3, 2, INK); q(42, 18, 2, 2, INK); q(57, 16, 3, 2, INK); q(54, 17, 3, 2, INK); q(52, 18, 2, 2, INK); }
-    q(46, 26, 4, 2, DARK);
-    if (mood === 'happy') { q(43, 29, 10, 2, INK); q(42, 28, 1, 1, INK); q(53, 28, 1, 1, INK); q(34, 26, 4, 2, '#F59AA0'); q(58, 26, 4, 2, '#F59AA0'); }
-    else if (mood === 'sad') { q(43, 30, 10, 2, INK); q(42, 32, 1, 1, INK); q(53, 32, 1, 1, INK); }
-    else if (mood === 'angry') { q(43, 30, 10, 2, INK); }
-    else { q(45, 28, 6, 5, INK); q(46, 29, 4, 3, '#B4445A'); }
-  }
-  function petLoop() { pt++; drawPet(); requestAnimationFrame(petLoop); }
-  document.querySelectorAll('.mood').forEach(function (b) {
-    b.addEventListener('click', function () {
-      mood = b.getAttribute('data-mood');
-      document.querySelectorAll('.mood').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      document.getElementById('mood-note').textContent = moods[mood].note;
+    function r(x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); }
+    function draw() {
+      var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#7FC4FF'); g.addColorStop(1, '#CFEAFF'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      r(30, 22, 28, 8, '#fff'); r(36, 16, 16, 6, '#fff');
+      r(110, 40, 130, 110, '#C9CED8'); r(110, 40, 130, 8, '#9AA2B1'); r(160, 24, 30, 18, '#9AA2B1');
+      for (var wy = 56; wy < 140; wy += 18) for (var wx = 118; wx < 236; wx += 16) r(wx, wy, 8, 10, '#6E8FB8');
+      r(150, 120, 50, 30, '#8A929F'); c.fillStyle = '#fff'; c.font = '700 7px "JetBrains Mono", monospace'; c.textAlign = 'center'; c.fillText('PRESIDENT UNIV', 175, 36);
+      r(0, GROUND, W, H - GROUND, '#5C9E4A'); r(0, GROUND, W, 3, '#78BD62');
+      plats.forEach(function (pl) { r(pl.x, pl.y, pl.w, 10, '#8A5A3C'); r(pl.x, pl.y, pl.w, 3, '#B37A52'); });
+      stars.forEach(function (k, i) { if (!k.on) return; var b = reduce ? 0 : Math.round(Math.sin((t + i * 20) / 12) * 2); r(k.x - 4, k.y - 4 + b, 8, 8, '#F6C33B'); r(k.x - 1, k.y - 7 + b, 2, 14, '#F6C33B'); r(k.x - 7, k.y - 1 + b, 14, 2, '#F6C33B'); });
+      var x = p.x, y = p.y, walk = p.vx && p.ground && !reduce ? (Math.floor(t / 6) % 2) : 0;
+      r(x + 2, y, 8, 7, '#F7D046'); r(x + (p.face > 0 ? 6 : 3), y + 2, 2, 2, '#1B1B1B');
+      r(x, y + 7, 12, 7, '#2F6FDE'); r(x + 1, y + 14, 4, 6 - walk, '#2E9E5B'); r(x + 7, y + 14, 4, 5 + walk, '#2E9E5B');
+      c.textAlign = 'center';
+      if (!active) {
+        r(0, 0, W, H, 'rgba(10,16,32,.45)'); c.fillStyle = '#fff'; c.font = '700 14px "Pixelify Sans", monospace'; c.fillText('CLICK TO PLAY', W / 2, H / 2 - 2);
+        c.font = '500 9px "JetBrains Mono", monospace'; c.fillText('arrow keys or A / D / W', W / 2, H / 2 + 14);
+      } else if (msgT > 0) { c.fillStyle = '#131B2B'; c.font = '700 16px "Pixelify Sans", monospace'; c.fillText('CAMPUS EXPLORED!', W / 2, 20); }
+    }
+    function loop() { t++; if (active) step(); draw(); requestAnimationFrame(loop); }
+    var map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump' };
+    cv.addEventListener('keydown', function (e) { var k = map[e.code]; if (k) { keys[k] = true; active = true; e.preventDefault(); } });
+    cv.addEventListener('keyup', function (e) { var k = map[e.code]; if (k) { keys[k] = false; e.preventDefault(); } });
+    cv.addEventListener('focus', function () { active = true; });
+    cv.addEventListener('blur', function () { keys.left = keys.right = keys.jump = false; });
+    cv.addEventListener('click', function () { active = true; cv.focus({ preventScroll: true }); });
+    all('.pad [data-key]').forEach(function (b) {
+      var k = b.getAttribute('data-key');
+      function on(e) { e.preventDefault(); keys[k] = true; active = true; b.classList.add('down'); }
+      function off() { keys[k] = false; b.classList.remove('down'); }
+      b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
     });
-  });
-  petLoop();
+    reset(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); loop();
+  })();
 
-  /* ---------- Mom Said So: chores ---------- */
-  var chores = Array.prototype.slice.call(document.querySelectorAll('.chore'));
-  var says = ['Mom is waiting…', 'Good start. Keep going!', 'Almost there…', 'Mom said: good job! ♥'];
-  chores.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', String(on));
-      b.querySelector('.box').textContent = on ? '✓' : '';
-      var done = chores.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).length;
-      document.getElementById('meter').style.width = (done / 3 * 100) + '%';
-      document.querySelector('.meter').setAttribute('aria-valuenow', String(done));
-      document.getElementById('mom-says').textContent = says[done];
+  /* ---------- 2. EcoBlox sorting ---------- */
+  (function () {
+    var items = [['🍌', 'Banana peel', 'organic'], ['🍎', 'Apple core', 'organic'], ['🍂', 'Dry leaves', 'organic'], ['🧴', 'Plastic bottle', 'plastic'], ['🥤', 'Plastic cup', 'plastic'], ['🛍️', 'Plastic bag', 'plastic'], ['📰', 'Newspaper', 'paper'], ['📦', 'Cardboard box', 'paper'], ['📄', 'Old homework', 'paper']];
+    var cur = items[0], coins = 0, last = 0;
+    function next() { var i; do { i = rand(items.length); } while (i === last); last = i; cur = items[i]; $('trash').textContent = cur[0]; $('trash-name').textContent = cur[1]; var el = $('trash'); el.classList.add('pop'); setTimeout(function () { el.classList.remove('pop'); }, 150); }
+    all('.bin').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = $('eco-say');
+        if (b.getAttribute('data-bin') === cur[2]) { coins += 5; s.className = 'say good'; s.textContent = 'Correct! +5 coins'; next(); }
+        else { s.className = 'say bad'; s.textContent = 'Wrong bin. ' + cur[1] + ' goes in ' + cur[2] + '.'; }
+        $('eco-coins').textContent = '🪙 ' + coins;
+      });
     });
-  });
+  })();
+
+  /* ---------- 3. World Between Pieces rotation puzzle ---------- */
+  (function () {
+    var cv = document.createElement('canvas'); cv.width = cv.height = 96; var c = cv.getContext('2d');
+    function r(x, y, w, h, col) { c.fillStyle = col; c.fillRect(x, y, w, h); }
+    r(0, 0, 48, 96, '#8ED3FF'); r(48, 0, 48, 96, '#1E2350');
+    r(12, 10, 14, 14, '#FFD24A'); r(66, 12, 10, 10, '#F0F0FF'); r(70, 12, 6, 6, '#1E2350');
+    [[60, 30], [84, 20], [56, 52], [88, 44]].forEach(function (s) { r(s[0], s[1], 2, 2, '#fff'); });
+    r(0, 66, 48, 30, '#5CB85C'); r(48, 66, 48, 30, '#3B2F6B');
+    r(8, 48, 18, 18, '#E2412F'); r(6, 44, 22, 6, '#8A2A1E'); r(14, 56, 6, 10, '#5A3A22');
+    r(70, 46, 16, 20, '#7B5CE0'); r(74, 52, 4, 4, '#FFD24A');
+    r(30, 72, 36, 6, '#C08A50'); r(30, 70, 36, 2, '#E0B070');
+    var url = cv.toDataURL(), rot = [], box = $('puzzle');
+    for (var i = 0; i < 9; i++) {
+      var b = document.createElement('button'); b.className = 'piece'; b.type = 'button'; b.setAttribute('aria-label', 'Piece ' + (i + 1));
+      b.style.backgroundImage = 'url(' + url + ')'; b.style.backgroundPosition = (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%'; b.style.imageRendering = 'pixelated';
+      (function (i, b) { b.addEventListener('click', function () { if (box.classList.contains('solved')) return; rot[i] += 90; apply(); check(); }); })(i, b);
+      box.appendChild(b);
+    }
+    var pieces = all('.piece', box);
+    function apply() { pieces.forEach(function (b, i) { b.style.transform = 'rotate(' + rot[i] + 'deg)'; }); }
+    function check() { if (rot.every(function (d) { return d % 360 === 0; })) { box.classList.add('solved'); $('pz-say').className = 'say good'; $('pz-say').textContent = 'Both worlds are back in one piece!'; } }
+    function shuffle() { box.classList.remove('solved'); for (var i = 0; i < 9; i++) rot[i] = (1 + rand(3)) * 90; if (rand(2)) rot[rand(9)] = 0; apply(); $('pz-say').className = 'say'; $('pz-say').textContent = 'Click a piece to turn it.'; }
+    $('pz-new').addEventListener('click', shuffle); shuffle();
+  })();
+
+  /* ---------- 4. Gal-ooN pour ---------- */
+  (function () {
+    var level = 0, target = 75, count = 0, pouring = false, idle = null, locked = false, watch = $('watch');
+    function newGalon() { level = 0; target = 62 + rand(25); $('line').style.bottom = target + '%'; draw(); locked = false; }
+    function draw() { $('water').style.height = Math.min(level, 100) + '%'; $('g-count').textContent = 'Galon ' + count + '/5'; }
+    function msg(t) { $('g-msg').textContent = t; }
+    function add(n) {
+      if (locked) return; level += n; draw(); watch.classList.add('spin');
+      if (level >= 100) { locked = true; msg('Spilled! Try again'); setTimeout(newGalon, 900); return; }
+      clearTimeout(idle); idle = setTimeout(judge, 450);
+    }
+    function judge() {
+      watch.classList.remove('spin'); if (locked || level === 0) return;
+      var d = level - target;
+      if (Math.abs(d) <= 4) { locked = true; count++; draw(); if (count === 5) { msg('5 galons! 🛵 Delivering to the kampung…'); count = 0; setTimeout(function () { draw(); msg('Delivered! Next round'); newGalon(); }, 1600); } else { msg('Perfect!'); setTimeout(function () { msg('Turn the crown to pour'); newGalon(); }, 700); } }
+      else if (d > 4) { locked = true; msg('Too much! Spilled over the line'); setTimeout(newGalon, 900); }
+      else msg('Keep pouring…');
+    }
+    watch.addEventListener('wheel', function (e) { e.preventDefault(); add(Math.min(Math.abs(e.deltaY) / 40, 3)); }, { passive: false });
+    watch.addEventListener('keydown', function (e) { if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); add(2); } });
+    var pb = $('pour'), timer = null;
+    function start(e) { e.preventDefault(); if (timer) return; pb.classList.add('down'); timer = setInterval(function () { add(1.2); }, 40); }
+    function stop() { pb.classList.remove('down'); clearInterval(timer); timer = null; }
+    pb.addEventListener('pointerdown', start); pb.addEventListener('pointerup', stop); pb.addEventListener('pointerleave', stop); pb.addEventListener('pointercancel', stop);
+    newGalon();
+  })();
+
+  /* ---------- 5. Pechevre fishing ---------- */
+  (function () {
+    var fish = [['Sardine', 30], ['Lele', 25], ['Goldfish', 20], ['Old boot', 12], ['Messi fish', 7, 1], ['Ronaldo fish', 6, 1]];
+    var state = 'idle', pos = 0, dir = 1, zoneL = 0, zoneW = 22, raf = null, wait = null, caught = 0, btn = $('f-btn');
+    function pick() { var tot = fish.reduce(function (a, f) { return a + f[1]; }, 0), n = Math.random() * tot; for (var i = 0; i < fish.length; i++) { n -= fish[i][1]; if (n < 0) return fish[i]; } return fish[0]; }
+    function tick() { pos += dir * (reduce ? 1.2 : 1.8); if (pos >= 98 || pos <= 0) dir *= -1; $('marker').style.left = pos + '%'; raf = requestAnimationFrame(tick); }
+    btn.addEventListener('click', function () {
+      if (state === 'idle') {
+        state = 'wait'; btn.textContent = 'Waiting…'; btn.disabled = true; $('f-msg').textContent = 'Line is in the water…';
+        wait = setTimeout(function () {
+          state = 'reel'; btn.disabled = false; btn.textContent = 'Reel!'; $('f-msg').textContent = 'Bite! Reel when the marker is in the green';
+          zoneL = 10 + rand(60); $('zone').style.left = zoneL + '%'; $('zone').style.width = zoneW + '%'; $('reel').hidden = false; pos = 0; dir = 1; tick();
+        }, 900 + rand(1600));
+      } else if (state === 'reel') {
+        cancelAnimationFrame(raf); $('reel').hidden = true; state = 'idle'; btn.textContent = 'Cast';
+        if (pos >= zoneL - 2 && pos <= zoneL + zoneW) {
+          var f = pick(); caught++; $('f-count').textContent = 'Caught ' + caught;
+          $('f-msg').textContent = f[2] ? 'LEGENDARY! You caught the ' + f[0] + '!' : 'You caught a ' + f[0] + '!';
+          var chip = document.createElement('span'); chip.className = 'fish' + (f[2] ? ' legend' : ''); chip.textContent = f[0]; $('f-log').prepend(chip);
+          var chips = all('.fish', $('f-log')); if (chips.length > 8) chips[chips.length - 1].remove();
+        } else $('f-msg').textContent = 'It got away… capek.';
+      }
+    });
+  })();
+
+  /* ---------- 6. BitterSweet chain puzzle ---------- */
+  (function () {
+    var N = 6, grid = [], money = 0, box = $('candies');
+    for (var i = 0; i < N * N; i++) { var b = document.createElement('button'); b.type = 'button'; b.className = 'candy'; b.setAttribute('data-i', i); box.appendChild(b); }
+    var cells = all('.candy', box);
+    function render() { cells.forEach(function (b, i) { b.className = 'candy c' + grid[i]; b.setAttribute('aria-label', ['Pink', 'Yellow', 'Mint', 'Grape'][grid[i]] + ' candy'); }); $('debt').style.width = Math.min(money, 100) + '%'; $('bs-money').textContent = 'Rp ' + Math.min(money, 100) + ' / 100'; }
+    function fresh() { for (var i = 0; i < N * N; i++) grid[i] = rand(4); }
+    function group(i) {
+      var col = grid[i], seen = {}, stack = [i], out = [];
+      while (stack.length) { var k = stack.pop(); if (seen[k]) continue; seen[k] = 1; if (grid[k] !== col) continue; out.push(k); var x = k % N, y = Math.floor(k / N); if (x > 0) stack.push(k - 1); if (x < N - 1) stack.push(k + 1); if (y > 0) stack.push(k - N); if (y < N - 1) stack.push(k + N); }
+      return out;
+    }
+    function collapse(gone) {
+      for (var x = 0; x < N; x++) {
+        var col = []; for (var y = N - 1; y >= 0; y--) { var k = y * N + x; if (gone.indexOf(k) < 0) col.push(grid[k]); }
+        while (col.length < N) col.push(rand(4));
+        for (var y2 = N - 1, j = 0; y2 >= 0; y2--, j++) grid[y2 * N + x] = col[j];
+      }
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.candy'); if (!b || money >= 100) return;
+      var g = group(+b.getAttribute('data-i')), s = $('bs-story');
+      if (g.length < 2) { s.textContent = 'That candy has no match next to it. Find a chain of 2 or more.'; return; }
+      money += g.length * g.length; collapse(g); render();
+      if (money >= 100) s.textContent = 'Ditta pays the stranger. The stand is safe… for today.';
+      else s.textContent = 'Chain of ' + g.length + '! +Rp ' + (g.length * g.length) + '. The stranger is still waiting.';
+    });
+    $('bs-new').addEventListener('click', function () { money = 0; fresh(); render(); $('bs-story').textContent = 'A stranger wants Rp 100 from Ditta\'s candy stand. Click 2 or more touching candies of the same color.'; });
+    fresh(); render();
+  })();
+
+  /* ---------- 7. EmotiPet ---------- */
+  (function () {
+    var pc = $('pet').getContext('2d');
+    var moods = { happy: ['#FFE38F', 'Happy: ears up, tail wagging.', 6], sad: ['#A8C3F2', 'Sad: ears down, a small tear, slow tail.', 30], angry: ['#F59C8C', 'Angry: frowning brows, stiff tail.', 0], surprised: ['#CDBBFF', 'Surprised: wide eyes, open mouth.', 12] };
+    var mood = 'happy', pt = 0;
+    function q(x, y, w, h, col) { pc.fillStyle = col; pc.fillRect(x, y, w, h); }
+    function drawPet() {
+      var m = moods[mood], FUR = '#F2A65A', DARK = '#C77A33', INK = '#1E1A2B';
+      q(0, 0, 96, 64, m[0]); q(30, 56, 36, 3, 'rgba(0,0,0,.15)');
+      var wag = (m[2] && !reduce) ? Math.round(Math.sin(pt / m[2]) * 3) : 0;
+      q(62, 38 + wag, 10, 4, FUR); q(70, 34 + wag, 4, 6, FUR);
+      q(30, 30, 36, 26, FUR); q(38, 40, 20, 14, '#FBD7A8'); q(32, 54, 8, 3, DARK); q(56, 54, 8, 3, DARK); q(32, 14, 32, 20, FUR);
+      if (mood === 'sad') { q(26, 18, 6, 10, DARK); q(64, 18, 6, 10, DARK); } else { q(33, 6, 7, 8, FUR); q(56, 6, 7, 8, FUR); q(35, 8, 3, 5, '#F7C3C3'); q(58, 8, 3, 5, '#F7C3C3'); }
+      var blink = !reduce && (pt % 180) < 6;
+      if (mood === 'surprised') { q(38, 18, 5, 7, INK); q(53, 18, 5, 7, INK); q(39, 19, 2, 2, '#fff'); q(54, 19, 2, 2, '#fff'); }
+      else if (blink) { q(38, 22, 5, 1, INK); q(53, 22, 5, 1, INK); }
+      else if (mood === 'sad') { q(38, 22, 5, 3, INK); q(53, 22, 5, 3, INK); q(39, 26, 2, 4, '#5AA6FF'); }
+      else { q(38, 20, 5, 5, INK); q(53, 20, 5, 5, INK); q(39, 21, 2, 2, '#fff'); q(54, 21, 2, 2, '#fff'); }
+      if (mood === 'angry') { q(36, 16, 3, 2, INK); q(39, 17, 3, 2, INK); q(42, 18, 2, 2, INK); q(57, 16, 3, 2, INK); q(54, 17, 3, 2, INK); q(52, 18, 2, 2, INK); }
+      q(46, 26, 4, 2, DARK);
+      if (mood === 'happy') { q(43, 29, 10, 2, INK); q(42, 28, 1, 1, INK); q(53, 28, 1, 1, INK); q(34, 26, 4, 2, '#F59AA0'); q(58, 26, 4, 2, '#F59AA0'); }
+      else if (mood === 'sad') { q(43, 30, 10, 2, INK); q(42, 32, 1, 1, INK); q(53, 32, 1, 1, INK); }
+      else if (mood === 'angry') q(43, 30, 10, 2, INK);
+      else { q(45, 28, 6, 5, INK); q(46, 29, 4, 3, '#B4445A'); }
+    }
+    function loop() { pt++; drawPet(); requestAnimationFrame(loop); }
+    all('.mood').forEach(function (b) { b.addEventListener('click', function () { mood = b.getAttribute('data-mood'); all('.mood').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); $('mood-note').textContent = moods[mood][1]; }); });
+    loop();
+  })();
+
+  /* ---------- 8. Mom Said So ---------- */
+  (function () {
+    var chores = all('.chore'), says = ['Mom is waiting…', 'Good start. Keep going!', 'Almost there…', 'Mom said: good job! ♥'];
+    chores.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.querySelector('.box').textContent = on ? '✓' : '';
+        var done = chores.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).length;
+        $('meter').style.width = (done / 3 * 100) + '%'; document.querySelector('.meter').setAttribute('aria-valuenow', String(done));
+        $('mom-says').textContent = says[done]; $('mom-says').className = done === 3 ? 'say good' : 'say';
+      });
+    });
+  })();
 })();
 </script>
 
