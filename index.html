@@ -272,6 +272,26 @@ button { font-family: inherit; }
 .pet-face .bubble { position: absolute; right: 14%; top: 14%; font-size: 30px; background: #fff; border-radius: 50%; width: 52px; height: 52px; display: grid; place-items: center; box-shadow: 0 8px 18px -6px rgba(0,0,0,.25); }
 .pet-face .bubble::after { content: ""; position: absolute; left: 6px; bottom: -2px; width: 14px; height: 14px; background: #fff; rotate: 45deg; border-radius: 3px; z-index: -1; }
 
+/* PhotoBuddy */
+.pb-app { flex: 1; display: grid; grid-template-rows: auto 1fr auto auto auto; gap: 9px; padding: 6px 14px 16px; min-height: 0; }
+.pb-app h5 { margin: 0; font: 800 22px var(--display); letter-spacing: -.02em; }
+.pb-view { position: relative; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, #DCE8DE, #F3EEE4); min-height: 0; touch-action: none; }
+.pb-view video, .pb-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.pb-family { position: absolute; left: 50%; top: 52%; translate: -50% -50%; font-size: clamp(48px, 8vh, 72px); opacity: .85; }
+.pb-layer { position: absolute; inset: 0; }
+.pb-sticker { position: absolute; font-size: 34px; line-height: 1; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.pb-sticker:active { cursor: grabbing; }
+.pb-ch { position: absolute; left: 10px; right: 10px; top: 10px; background: rgba(13,13,15,.78); color: #fff; font: 700 12px var(--body); padding: 7px 10px; border-radius: 10px; text-align: center; }
+.pb-count { position: absolute; inset: 0; display: grid; place-items: center; font: 800 86px var(--display); color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.35); pointer-events: none; }
+.pb-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.pb-tray { display: flex; justify-content: space-between; gap: 4px; }
+.pb-tray button { flex: 1; font-size: 20px; padding: 6px 0; border: 1px solid #E2E8F0; background: #F6F7F8; border-radius: 10px; cursor: pointer; }
+.pb-tray button:disabled { opacity: .35; cursor: default; }
+.pb-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px; }
+.pb-btn { font: 700 12px var(--body); border: 1px solid #E2E8F0; background: #fff; color: #0B0D10; border-radius: 12px; padding: 9px 6px; cursor: pointer; }
+.pb-btn.dark { background: #0D0D0F; color: #fff; border-color: #0D0D0F; }
+.pb-app .say { font-size: 12px; text-align: center; min-height: 1.4em; }
+
 /* Toolkit + contact */
 .kit { padding-block: 140px; border-top: 1px solid var(--line); }
 .kit h2, .contact h2 { font-size: clamp(42px, 5.6vw, 80px); margin-top: 16px; }
@@ -358,7 +378,7 @@ button { font-family: inherit; }
       <p>The games I'm proudest of start with people and places close to me. My Roblox campus map has been visited almost 24,000 times. My Apple Watch game is a tribute to someone who works at my family's shop.</p>
       <p>I'm an Information Systems student at President University, a scripter at OnBlox Studios, and part of the Apple Developer Academy Indonesia 2026 cohort.</p>
       <div class="stats">
-        <div class="stat"><b data-count="8">8</b><span>games</span></div>
+        <div class="stat"><b data-count="9">9</b><span>games &amp; apps</span></div>
         <div class="stat"><b data-count="23968">23,968</b><span>visits on my Roblox campus</span></div>
         <div class="stat"><b data-count="3">3</b><span>game jams</span></div>
       </div>
@@ -373,9 +393,9 @@ button { font-family: inherit; }
     <div class="slide intro-slide gutter">
       <div class="slide-in">
         <div>
-          <span class="eyebrow">Selected work · 8 games</span>
-          <h2 style="margin-top:18px">Eight games,<br>one <em>scroll</em> away.</h2>
-          <p>Roblox worlds, game jam entries and Apple games. Every one has a small demo you can play right on the device screen.</p>
+          <span class="eyebrow">Selected work · 9 projects</span>
+          <h2 style="margin-top:18px">Nine projects,<br>one <em>scroll</em> away.</h2>
+          <p>Roblox worlds, game jam entries and Apple games and apps. Every one has a small demo you can play right on the device screen.</p>
           <span class="arrow">Keep scrolling <i></i></span>
         </div>
       </div>
@@ -391,7 +411,7 @@ button { font-family: inherit; }
     <div class="kit-grid">
       <div class="kit-col"><h3>Languages</h3><div class="items">
         <button class="item" type="button" data-used="pu-map,ecoblox"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="" loading="lazy">Lua</button>
-        <button class="item" type="button" data-used="galoon,pechevre,emotipet,momsaidso"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="" loading="lazy">Swift</button>
+        <button class="item" type="button" data-used="galoon,pechevre,emotipet,momsaidso,photobuddy"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="" loading="lazy">Swift</button>
       </div></div>
       <div class="kit-col"><h3>Engines & frameworks</h3><div class="items">
         <button class="item" type="button" data-used="pu-map,ecoblox"><img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/robloxstudio.svg" alt="" loading="lazy">Roblox Studio</button>
@@ -475,10 +495,14 @@ button { font-family: inherit; }
     { id: 'momsaidso', name: 'Mom Said So', short: 'Mom Said So', kind: 'Swift Student Challenge · 2025', role: 'Solo developer',
       about: "A game for my mother, based on the chores she gave me as a kid: mopping, washing dishes and watering plants. The colors come from a photo of us: her favorite green, with my black and white.",
       work: ['Designed and built every level in Swift Playgrounds.'],
-      swatches: true, tools: ['Swift', 'Swift Playgrounds'], note: 'Try it: finish today\'s chores' }
+      swatches: true, tools: ['Swift', 'Swift Playgrounds'], note: 'Try it: finish today\'s chores' },
+    { id: 'photobuddy', name: 'PhotoBuddy', short: 'PhotoBuddy', kind: 'Apple Developer Academy · 2026', role: 'iOS app · Team of 5',
+      about: 'An iOS app that brings two generations closer. Families follow movement challenges together, take photos, decorate them with playful stickers, and send them to relatives who couldn\'t be there.',
+      work: ['Built it with my Academy team at Apple Developer Academy @ UC Jakarta.', 'Turned movement challenges, sticker decorating and photo sharing into one simple family app.'],
+      lessons: ['The most meaningful thing we can build is an experience that brings people closer.'], tools: ['Swift', 'iOS', 'Team project'], note: 'Try it: take the challenge photo, then add stickers' }
   ];
 
-  var LOGOS = { 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
+  var LOGOS = { 'iOS': 'apple', 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
   function tagHtml(t) { var sl = LOGOS[t]; return '<span class="tag">' + (sl ? '<img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/' + sl + '.svg" alt="" loading="lazy">' : '') + esc(t) + '</span>'; }
   var SCREENS = {
     'pu-map': '<div class="stack"><div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Roblox — President University Official</span></div><img src="' + IMG1 + '" alt="President University map on Roblox, title screen" onerror="this.remove()"></div><div class="window back"><div class="titlebar"><i></i><i></i><i></i><span>In game</span></div><img src="' + IMG2 + '" alt="President University map on Roblox, in game" onerror="this.parentNode.remove()"></div></div>',
@@ -491,6 +515,8 @@ button { font-family: inherit; }
     momsaidso: '<div class="ipad"><div class="scr"><div class="board"><span class="board-title">Today\'s chores</span><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Mop the floor</span><span class="lvl">LV 1</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Wash the dishes</span><span class="lvl">LV 2</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Water the plants</span><span class="lvl">LV 3</span></button><div class="meter" role="progressbar" aria-label="Chores done" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meter"></i></div><p class="say" id="mom-says" aria-live="polite">Mom is waiting…</p></div></div></div>'
   };
 
+  SCREENS.photobuddy = '<div class="phone"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><div class="pb-app"><h5>PhotoBuddy</h5><div class="pb-view" id="pb-view"><video id="pb-video" playsinline muted hidden></video><canvas id="pb-shot" hidden></canvas><span class="pb-family" id="pb-family" aria-hidden="true">👵🧒</span><div class="pb-layer" id="pb-layer"></div><div class="pb-ch" id="pb-ch">Strike a superhero pose together!</div><div class="pb-count" id="pb-count" aria-live="polite"></div><div class="pb-flash" id="pb-flash"></div></div><div class="pb-tray" id="pb-tray" role="group" aria-label="Stickers"><button type="button">⭐</button><button type="button">🎉</button><button type="button">❤️</button><button type="button">😎</button><button type="button">🌈</button><button type="button">👑</button></div><div class="pb-row"><button class="pb-btn dark" type="button" id="pb-snap">📸 Take photo</button><button class="pb-btn" type="button" id="pb-cam">Use camera</button></div><p class="say" id="pb-say" aria-live="polite">Take the challenge photo first.</p></div></div></div>';
+
   /* ---------- Build slides ---------- */
   var track = $('track'), names = $('hnames');
   GAMES.forEach(function (g, i) {
@@ -499,7 +525,7 @@ button { font-family: inherit; }
     var lessons = g.lessons ? '<h4>What I learned</h4><div class="lessons">' + g.lessons.map(function (l) { return '<p>“' + esc(l) + '”</p>'; }).join('') + '</div>' : '';
     var sw = g.swatches ? '<div class="swatches"><span class="sw"><i style="background:#3F8F55"></i>Mom\'s green</span><span class="sw"><i style="background:#0B0D10"></i>My black</span><span class="sw"><i style="background:#fff"></i>My white</span></div>' : '';
     s.innerHTML = '<span class="bignum" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div class="slide-in"><div class="copy">' +
-      '<span class="num">' + String(i + 1).padStart(2, '0') + ' / 08 · ' + esc(g.kind) + '</span>' +
+      '<span class="num">' + String(i + 1).padStart(2, '0') + ' / ' + String(GAMES.length).padStart(2, '0') + ' · ' + esc(g.kind) + '</span>' +
       '<h2>' + esc(g.name) + '</h2><p class="role">' + esc(g.role) + '</p>' + facts +
       '<p class="about-g">' + esc(g.about) + '</p>' +
       '<h4>What I did</h4><ul>' + g.work.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' + lessons + sw +
@@ -729,6 +755,49 @@ button { font-family: inherit; }
     all('.mood').forEach(function (b) { b.addEventListener('click', function () { all('.mood').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); set(b.dataset.mood); }); });
     set('happy');
     if (G && !reduce) G.to(animal, { y: -6, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  })();
+
+  /* ---------- PhotoBuddy ---------- */
+  (function () {
+    var challenges = ['Strike a superhero pose together!', 'Both of you, make the silliest face!', 'Jump at the same time!', 'Do a big family hug!', 'Copy grandma\'s favorite dance move!'];
+    var ci = 0, stream = null, taken = false, busy = false;
+    var view = $('pb-view'), video = $('pb-video'), shot = $('pb-shot'), layer = $('pb-layer'), say = $('pb-say'), snap = $('pb-snap'), tray = all('#pb-tray button');
+    function setTray(on) { tray.forEach(function (b) { b.disabled = !on; }); }
+    setTray(false);
+    function reset() { taken = false; layer.innerHTML = ''; shot.hidden = true; if (stream) video.hidden = false; $('pb-family').hidden = !!stream; ci = (ci + 1) % challenges.length; $('pb-ch').textContent = challenges[ci]; snap.textContent = '📸 Take photo'; say.textContent = 'Take the challenge photo first.'; setTray(false); }
+    $('pb-cam').addEventListener('click', function () {
+      if (stream) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say.textContent = 'No camera here. The demo works without it.'; return; }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(function (s) {
+        stream = s; video.srcObject = s; video.hidden = false; video.play(); $('pb-family').hidden = true; $('pb-cam').textContent = 'Camera on'; say.textContent = 'Camera on. Your photo stays on this device.';
+      }).catch(function () { say.textContent = 'Camera not allowed. The demo works without it.'; });
+    });
+    snap.addEventListener('click', function () {
+      if (busy) return;
+      if (taken) { reset(); return; }
+      busy = true; var n = 3, cnt = $('pb-count');
+      (function tick() {
+        if (n > 0) { cnt.textContent = n; if (anim) M.animate(cnt, { transform: ['scale(1.6)', 'scale(1)'], opacity: [0, 1] }, { duration: 0.4 }); n--; setTimeout(tick, 700); return; }
+        cnt.textContent = '';
+        if (stream && video.videoWidth) { shot.width = video.videoWidth; shot.height = video.videoHeight; shot.getContext('2d').drawImage(video, 0, 0); shot.hidden = false; video.hidden = true; }
+        if (anim) M.animate('#pb-flash', { opacity: [1, 0] }, { duration: 0.6 }); else { $('pb-flash').style.opacity = 0; }
+        taken = true; busy = false; setTray(true); snap.textContent = '↻ New challenge'; say.textContent = 'Nice! Now tap stickers and drag them around.';
+      })();
+    });
+    tray.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!taken) return;
+        var st = document.createElement('span'); st.className = 'pb-sticker'; st.textContent = b.textContent;
+        st.style.left = (12 + Math.random() * 60) + '%'; st.style.top = (22 + Math.random() * 55) + '%'; layer.appendChild(st);
+        if (anim) M.animate(st, { transform: ['scale(0) rotate(-30deg)', 'scale(1) rotate(0)'] }, { duration: 0.4, ease: [0.3, 1.6, 0.5, 1] });
+        say.textContent = 'Drag stickers to move them. Then send it to the family!';
+      });
+    });
+    var drag = null;
+    layer.addEventListener('pointerdown', function (e) { var t = e.target.closest('.pb-sticker'); if (!t) return; e.preventDefault(); drag = t; t.setPointerCapture(e.pointerId); });
+    layer.addEventListener('pointermove', function (e) { if (!drag) return; var r = view.getBoundingClientRect(); drag.style.left = Math.max(0, Math.min(88, (e.clientX - r.left) / r.width * 100 - 6)) + '%'; drag.style.top = Math.max(0, Math.min(88, (e.clientY - r.top) / r.height * 100 - 4)) + '%'; });
+    layer.addEventListener('pointerup', function () { drag = null; });
+    layer.addEventListener('pointercancel', function () { drag = null; });
   })();
 
   /* ---------- Mom Said So ---------- */
