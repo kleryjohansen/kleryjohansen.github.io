@@ -88,7 +88,7 @@ button { font-family: inherit; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 
 /* Fireflies */
-#fireflies { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#fireflies { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 main, .after { position: relative; z-index: 1; }
 
 /* Intro */
@@ -246,6 +246,70 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
 .meter i { display: block; height: 100%; width: 0; background: #3F8F55; transition: width .3s; }
 .board .say { color: #4A5A50; } .board .say.good { color: #2E7D45; }
 
+/* Loader */
+#loader { position: fixed; inset: 0; z-index: 400; background: var(--night); display: none; place-items: center; }
+.motion-on #loader { display: grid; }
+#loader .lw { display: grid; gap: 20px; justify-items: center; }
+#loader .ln { font: 800 clamp(44px, 9vw, 96px) var(--display); letter-spacing: .3em; margin-right: -.3em; display: flex; overflow: hidden; line-height: 1.1; }
+#loader .ln span { display: inline-block; }
+#loader .lb { width: 200px; height: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
+#loader .lb i { display: block; height: 100%; width: 0; background: var(--gold); }
+#loader .lt { font: 600 11px var(--body); letter-spacing: .32em; color: var(--muted); text-transform: uppercase; }
+/* Cursor */
+.cursor, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 350; pointer-events: none; border-radius: 50%; display: none; }
+.has-cursor .cursor, .has-cursor .cursor-ring { display: block; }
+.no-cursor .cursor, .no-cursor .cursor-ring { display: none; }
+.cursor { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.cursor-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1px solid rgba(255,200,114,.7); transition: width .25s, height .25s, margin .25s, background .25s; }
+.cursor-ring.big { width: 72px; height: 72px; margin: -36px 0 0 -36px; background: rgba(255,200,114,.1); }
+/* Side dots + counter */
+.dots { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; translate: 0 -50%; z-index: 25; display: grid; gap: 12px; }
+.dots a { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); position: relative; display: block; transition: background .3s, transform .3s, border-color .3s; }
+.dots a.on { background: var(--gold); border-color: var(--gold); transform: scale(1.35); }
+.dots a span { position: absolute; right: 22px; top: 50%; translate: 0 -50%; white-space: nowrap; font: 600 11px var(--body); letter-spacing: .14em; text-transform: uppercase; background: rgba(18,14,34,.9); border: 1px solid var(--line); padding: 4px 9px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.dots a:hover span, .dots a:focus-visible span { opacity: 1; }
+.counter { position: fixed; left: max(20px, env(safe-area-inset-left, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 25; font: 600 11px var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; gap: 14px; align-items: baseline; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.counter.show { opacity: 1; }
+.counter b { font: 700 18px var(--display); color: var(--gold); letter-spacing: .06em; }
+/* Motion switch */
+.bar-r { justify-self: end; display: flex; gap: 14px; align-items: center; }
+.motion-btn { font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 6px 0; }
+.motion-btn:hover { color: var(--gold); }
+/* Full-screen sections, one at a time */
+.panel { position: relative; min-height: 100svh; display: grid; align-content: center; background: var(--pbg, #120E22); box-shadow: 0 -40px 90px rgba(0,0,0,.55); overflow: hidden; }
+.panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,200,114,.6), transparent); }
+.intro.panel { --pbg: radial-gradient(60% 60% at 80% 40%, rgba(201,182,255,.18), transparent 70%), #130E26; }
+.deck-sec.panel { --pbg: radial-gradient(60% 50% at 50% 85%, rgba(255,200,114,.16), transparent 70%), #110C20; }
+.game.panel { --pbg: radial-gradient(60% 70% at 76% 50%, color-mix(in srgb, var(--a) 26%, transparent), transparent 70%), linear-gradient(#171030, #0E0A1E); }
+.game.flip.panel { --pbg: radial-gradient(60% 70% at 24% 50%, color-mix(in srgb, var(--a) 26%, transparent), transparent 70%), linear-gradient(#171030, #0E0A1E); }
+.kit.panel { --pbg: radial-gradient(60% 60% at 20% 30%, rgba(201,182,255,.16), transparent 70%), #140F28; }
+.contact.panel { --pbg: linear-gradient(#120E22 0%, #2A1F52 45%, #6A4C9E 78%, #B985C0 100%); }
+/* Hero night + stars */
+.night { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(#08061A 0%, #160F33 55%, rgba(18,14,34,.7) 100%); }
+.hero-stars { position: absolute; inset: 0 0 45% 0; z-index: 3; opacity: 0; pointer-events: none; }
+.hero-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .25; } }
+/* Living scene */
+.clouds { animation: drift 46s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(-160px); } }
+.birds { animation: fly 28s linear infinite; }
+@keyframes fly { from { transform: translate(-760px, 40px); } to { transform: translate(820px, -40px); } }
+.shimmer path { animation: shim 2.6s ease-in-out infinite alternate; }
+.shimmer path:nth-child(2) { animation-delay: -.8s; } .shimmer path:nth-child(3) { animation-delay: -1.6s; } .shimmer path:nth-child(4) { animation-delay: -.4s; } .shimmer path:nth-child(5) { animation-delay: -2s; }
+@keyframes shim { from { opacity: .15; transform: translateX(-14px); } to { opacity: 1; transform: translateX(14px); } }
+.flicker { transform-box: fill-box; transform-origin: center; animation: flick 2.2s ease-in-out infinite; }
+@keyframes flick { 0%, 100% { opacity: 1; transform: scale(1); } 40% { opacity: .6; transform: scale(.88); } 60% { opacity: .95; } }
+.tree { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite alternate; }
+.tree:nth-child(2) { animation-delay: -1.5s; } .tree:nth-child(3) { animation-delay: -3s; } .tree:nth-child(4) { animation-delay: -.7s; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+/* Word-by-word headings */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.wi { display: inline-block; }
+/* Card glow */
+.tcard-wrap { position: relative; isolation: isolate; }
+.tcard-wrap::before { content: ""; position: absolute; left: 50%; top: 44%; width: 130%; max-width: 560px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--a, #C9B6FF) 42%, transparent), transparent 62%); z-index: -1; animation: pulse 5s ease-in-out infinite; pointer-events: none; }
+@keyframes pulse { 50% { transform: scale(1.14); opacity: .65; } }
+
 @media (max-width: 900px) {
   .intro .wrap, .game .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .game.flip .wrap > .copy { order: 0; }
@@ -257,11 +321,17 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
 }
 @media (max-width: 760px) { .nav { display: none; } .bar .wrap { grid-template-columns: 1fr auto; } }
 @media (max-width: 560px) { .hero { min-height: 560px; } }
+@media (max-width: 760px) { .dots, .counter { display: none; } .motion-btn { display: none; } }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 
+<script>try{var __off=localStorage.getItem('motion')==='off'||/[?&]motion=off/.test(location.search);}catch(e){var __off=/[?&]motion=off/.test(location.search);}if(!__off)document.documentElement.classList.add('motion-on');</script>
+<div id="loader" aria-hidden="true"><div class="lw"><div class="ln"><span>K</span><span>L</span><span>E</span><span>R</span><span>Y</span></div><div class="lb"><i></i></div><div class="lt">Loading the games</div></div></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-label="Jump to section"></nav>
+<div class="counter" id="counter" aria-hidden="true"><b id="cnum">01</b><span id="cname">About</span></div>
 <header class="bar gutter" id="bar">
   <div class="wrap">
     <a class="logo" href="#top" data-scroll>KLERY</a>
@@ -271,7 +341,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
       <a href="#toolkit" data-scroll>Toolkit</a>
       <a href="#contact" data-scroll>Contact</a>
     </nav>
-    <a class="nav-btn" href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <div class="bar-r"><button class="motion-btn" id="motion-btn" type="button">Motion: On</button><a class="nav-btn" href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   </div>
 </header>
 
@@ -280,12 +350,12 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
   <div class="layer sky-layer" data-depth="0.9" aria-hidden="true">
     <svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMin slice">
       <defs><filter id="fCloud" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
-      <g filter="url(#fCloud)" fill="#FFE9F0" opacity=".55">
+      <g class="clouds" filter="url(#fCloud)" fill="#FFE9F0" opacity=".55">
         <ellipse cx="260" cy="170" rx="210" ry="34"/><ellipse cx="360" cy="150" rx="120" ry="30"/>
         <ellipse cx="1240" cy="120" rx="240" ry="30"/><ellipse cx="1330" cy="100" rx="120" ry="26"/>
         <ellipse cx="820" cy="240" rx="300" ry="22" opacity=".6"/>
       </g>
-      <g fill="none" stroke="#3E2C66" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <g class="birds" fill="none" stroke="#3E2C66" stroke-width="3" stroke-linecap="round" opacity=".55">
         <path d="M1030 190 q10 -10 20 0 q10 -10 20 0"/><path d="M1090 160 q8 -8 16 0 q8 -8 16 0"/><path d="M990 150 q7 -7 14 0 q7 -7 14 0"/>
       </g>
     </svg>
@@ -332,7 +402,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
         <rect x="586" y="486" width="10" height="12"/><rect x="662" y="492" width="10" height="12"/><rect x="736" y="488" width="10" height="12"/>
       </g>
       <g fill="#FFD9A0" opacity=".85" id="campusWin"></g>
-      <g><circle cx="140" cy="470" r="26" fill="url(#gLamp)"/><circle cx="360" cy="470" r="26" fill="url(#gLamp)"/><circle cx="140" cy="470" r="4" fill="#FFE7BE"/><circle cx="360" cy="470" r="4" fill="#FFE7BE"/></g>
+      <g><circle class="flicker" cx="140" cy="470" r="26" fill="url(#gLamp)"/><circle class="flicker" cx="360" cy="470" r="26" fill="url(#gLamp)"/><circle cx="140" cy="470" r="4" fill="#FFE7BE"/><circle cx="360" cy="470" r="4" fill="#FFE7BE"/></g>
     </svg>
   </div>
   <div class="layer" data-depth="0.1" aria-hidden="true">
@@ -343,17 +413,19 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
         <radialGradient id="gLamp2"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFB36B" stop-opacity="0"/></radialGradient>
       </defs>
       <rect x="0" y="530" width="1600" height="70" fill="url(#gWater)"/>
-      <g stroke="#FFE7F0" stroke-linecap="round" opacity=".45"><path d="M620 556 h70 M760 566 h120 M920 552 h60 M700 580 h50 M860 588 h90"/></g>
+      <g class="shimmer" stroke="#FFE7F0" stroke-linecap="round" opacity=".55"><path d="M620 556 h70"/><path d="M760 566 h120"/><path d="M920 552 h60"/><path d="M700 580 h50"/><path d="M860 588 h90"/></g>
       <path fill="url(#gFront)" d="M0 512 Q200 496 420 522 L590 540 L590 600 H0Z"/>
       <path fill="url(#gFront)" d="M1010 540 L1180 520 Q1400 494 1600 508 V600 H1010Z"/>
       <path d="M590 540 Q800 450 1010 540" stroke="#2A1F4D" stroke-width="12" fill="none"/>
       <path d="M590 524 Q800 436 1010 524" stroke="#2A1F4D" stroke-width="4" fill="none"/>
       <g stroke="#2A1F4D" stroke-width="4"><path d="M640 518 v14 M700 494 v16 M760 480 v15 M820 476 v14 M880 482 v15 M940 496 v16 M980 512 v14"/></g>
-      <circle cx="600" cy="510" r="34" fill="url(#gLamp2)"/><circle cx="1000" cy="510" r="34" fill="url(#gLamp2)"/>
+      <circle class="flicker" cx="600" cy="510" r="34" fill="url(#gLamp2)"/><circle class="flicker" cx="1000" cy="510" r="34" fill="url(#gLamp2)"/>
       <rect x="596" y="500" width="8" height="12" rx="2" fill="#FFE7BE"/><rect x="996" y="500" width="8" height="12" rx="2" fill="#FFE7BE"/>
       <g id="trees"></g>
     </svg>
   </div>
+  <div class="night" aria-hidden="true"></div>
+  <div class="hero-stars" id="hero-stars" aria-hidden="true"></div>
   <div class="hero-fade" aria-hidden="true"></div>
   <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="hero-title">
@@ -368,7 +440,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
 <canvas id="fireflies" aria-hidden="true"></canvas>
 
 <main>
-  <section class="intro gutter" id="about">
+  <section class="intro gutter panel" id="about" data-label="About me">
     <div class="wrap">
       <div class="reveal">
         <span class="eyebrow">Klery Johansen Silalahi</span>
@@ -388,7 +460,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
     </div>
   </section>
 
-  <section class="deck-sec gutter" id="deck" aria-labelledby="deck-h">
+  <section class="deck-sec gutter panel" id="deck" data-label="Choose a card" aria-labelledby="deck-h">
     <span class="eyebrow">8 cards</span>
     <h2 id="deck-h">Choose your card</h2>
     <p>Each card is a game I made. Pick one to read its story.</p>
@@ -399,7 +471,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
 </main>
 
 <div class="after">
-  <section class="kit gutter" id="toolkit" aria-labelledby="kit-h">
+  <section class="kit gutter panel" id="toolkit" data-label="Toolkit" aria-labelledby="kit-h">
     <div class="wrap">
       <span class="eyebrow">What I build with</span>
       <h2 id="kit-h">Toolkit</h2>
@@ -425,7 +497,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
     </div>
   </section>
 
-  <section class="contact gutter" id="contact" aria-labelledby="contact-h">
+  <section class="contact gutter panel" id="contact" data-label="Contact" aria-labelledby="contact-h">
     <div class="wrap">
       <span class="eyebrow">Player 2</span>
       <h2 id="contact-h">Let's make a game</h2>
@@ -515,8 +587,9 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=on/.test(location.search);
-  if (!reduce) document.documentElement.classList.add('motion-on');
+  var reduce = !document.documentElement.classList.contains('motion-on');
+  (function () { var mb = document.getElementById('motion-btn'); mb.textContent = reduce ? 'Motion: Off' : 'Motion: On';
+    mb.addEventListener('click', function () { try { localStorage.setItem('motion', reduce ? 'on' : 'off'); } catch (e) {} location.href = location.pathname + (reduce ? '' : '?motion=off'); }); })();
   function $(id) { return document.getElementById(id); }
   function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function rand(n) { return Math.floor(Math.random() * n); }
@@ -591,7 +664,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
     function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
     function tree(x, y, s) {
-      var g = el('g', {}, trees);
+      var g = el('g', { 'class': 'tree' }, trees);
       el('path', { d: 'M' + x + ' ' + y + ' C' + (x - 6 * s) + ' ' + (y - 60 * s) + ' ' + (x + 10 * s) + ' ' + (y - 90 * s) + ' ' + (x + 2 * s) + ' ' + (y - 140 * s), stroke: '#2A1F4D', 'stroke-width': 10 * s, fill: 'none', 'stroke-linecap': 'round' }, g);
       el('path', { d: 'M' + (x + 2 * s) + ' ' + (y - 100 * s) + ' q' + (30 * s) + ' ' + (-10 * s) + ' ' + (50 * s) + ' ' + (-40 * s), stroke: '#2A1F4D', 'stroke-width': 5 * s, fill: 'none', 'stroke-linecap': 'round' }, g);
       el('path', { d: 'M' + x + ' ' + (y - 80 * s) + ' q' + (-30 * s) + ' ' + (-8 * s) + ' ' + (-46 * s) + ' ' + (-36 * s), stroke: '#2A1F4D', 'stroke-width': 5 * s, fill: 'none', 'stroke-linecap': 'round' }, g);
@@ -602,6 +675,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
       }
     }
     tree(120, 560, 1.15); tree(290, 540, 0.8); tree(1470, 545, 1.2); tree(1320, 530, 0.75);
+    var hs = $('hero-stars'); for (var si = 0; si < 80; si++) { var st = document.createElement('i'); st.style.left = (rnd() * 100) + '%'; st.style.top = (rnd() * 100) + '%'; st.style.animationDelay = (-rnd() * 3) + 's'; if (rnd() > 0.8) { st.style.width = st.style.height = '3px'; } hs.appendChild(st); }
     var w = $('campusWin');
     for (var yy = 386; yy < 500; yy += 22) for (var xx = 1024; xx < 1280; xx += 22) if (rnd() > 0.35) el('rect', { x: xx, y: yy, width: 10, height: 12 }, w);
   })();
@@ -762,7 +836,7 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
     mini.addEventListener('pointerleave', function () { if (innerWidth > 900) mini.style.transform = 'rotate(' + mini.dataset.rot + 'deg) translateY(' + mini.dataset.y + 'px)'; });
     deck.appendChild(mini);
 
-    var sec = document.createElement('section'); sec.className = 'game gutter' + (i % 2 ? ' flip' : ''); sec.id = g.id; sec.style.setProperty('--a', g.a);
+    var sec = document.createElement('section'); sec.className = 'game gutter panel' + (i % 2 ? ' flip' : ''); sec.id = g.id; sec.dataset.label = g.name; sec.style.setProperty('--a', g.a);
     var facts = g.facts ? '<div class="fact-row">' + g.facts.map(function (f) { return '<div><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'; }).join('') + '</div>' : '';
     sec.innerHTML = '<div class="wrap"><div class="copy">' +
       '<span class="eyebrow">' + String(i + 1).padStart(2, '0') + ' · ' + esc(g.kind) + '</span>' +
@@ -786,11 +860,12 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
     current = pane; body.appendChild(pane);
     $('play-title').textContent = GAMES.filter(function (g) { return g.id === id; })[0].short;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.documentElement.classList.add('no-cursor');
     if (lenis) lenis.stop();
     if (anim) M.animate(dlg, { opacity: [0, 1], transform: ['translateY(30px) scale(.96)', 'translateY(0) scale(1)'] }, { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] });
   }
   function closeDemo() { if (dlg.open) dlg.close(); }
-  dlg.addEventListener('close', function () { if (current) store.appendChild(current); current = null; if (lenis) lenis.start(); });
+  dlg.addEventListener('close', function () { document.documentElement.classList.remove('no-cursor'); if (current) store.appendChild(current); current = null; if (lenis) lenis.start(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDemo(); });
   $('play-close').addEventListener('click', closeDemo);
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-play]'); if (b) openDemo(b.getAttribute('data-play')); });
@@ -845,9 +920,11 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
 
   /* ---------- Motion: entrance ---------- */
   if (anim) {
+    window.__heroIntro = function () {
     M.animate('#hero-h span', { opacity: [0, 1], transform: ['translateY(40%) scale(.9)', 'translateY(0) scale(1)'], filter: ['blur(12px)', 'blur(0px)'] }, { delay: M.stagger(0.09, { startDelay: 0.2 }), duration: 1, ease: [0.2, 0.8, 0.2, 1] });
     M.animate('.stamp', { opacity: [0, 0.42], transform: ['scale(1.3)', 'scale(1)'] }, { duration: 1.4, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] });
     M.animate('.hero-title .tagline, .hero-title .btn', { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0)'] }, { delay: M.stagger(0.15, { startDelay: 0.8 }), duration: 0.8 });
+    };
     if (M.inView) {
       M.inView('.stats', function () { all('[data-count]').forEach(function (b) { var end = +b.dataset.count; M.animate(0, end, { duration: 1.6, ease: 'easeOut', onUpdate: function (v) { b.textContent = Math.round(v).toLocaleString('en-US'); } }); }); });
     }
@@ -864,9 +941,15 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
   /* ---------- GSAP ScrollTrigger ---------- */
   if (G && ST && !reduce) {
     G.registerPlugin(ST);
-    all('.layer').forEach(function (l) { G.to(l, { y: function () { return innerHeight * 0.5 * +l.dataset.depth; }, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }); });
-    G.to('.sun', { y: 260, scale: 0.8, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
-    G.to('.hero-title', { y: 260, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: '80% top', scrub: true } });
+    var htl = G.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: '+=110%', scrub: 0.8, pin: true, anticipatePin: 1 } });
+    var DS = { '0.9': [0, 1.02], '0.72': [30, 1.06], '0.5': [70, 1.12], '0.3': [120, 1.24], '0.1': [210, 1.45] };
+    all('.layer').forEach(function (l) { var d = DS[l.dataset.depth] || [0, 1]; htl.to(l, { y: d[0], scale: d[1], transformOrigin: '50% 100%', ease: 'none' }, 0); });
+    htl.to('.sun', { y: 220, scale: 0.7, opacity: 0.3, ease: 'none' }, 0)
+       .to('.hero-title', { y: -170, opacity: 0, ease: 'none' }, 0)
+       .to('.night', { opacity: 0.8, ease: 'none' }, 0.12)
+       .to('.hero-stars', { opacity: 1, ease: 'none' }, 0.35)
+       .to('.petals', { opacity: 0, ease: 'none' }, 0.3)
+       .to('.scroll-cue', { opacity: 0, ease: 'none' }, 0);
     G.from('.intro .reveal > *', { y: 50, opacity: 0.1, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.intro', start: 'top 75%' } });
     G.from('#intro-card', { y: 120, rotate: 8, opacity: 0.1, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.intro', start: 'top 70%' } });
     G.from('.deck-sec > *:not(.deck)', { y: 40, opacity: 0.1, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.deck-sec', start: 'top 75%' } });
@@ -877,12 +960,63 @@ canvas.game-cv { display: block; width: 100%; height: auto; image-rendering: pix
     all('.game').forEach(function (sec) {
       var card = sec.querySelector('.tcard-wrap'), dir = sec.classList.contains('flip') ? -1 : 1;
       G.from(sec.querySelectorAll('.copy > *'), { y: 50, opacity: 0.1, stagger: 0.07, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 72%' } });
-      G.from(card, { y: 140, x: 60 * dir, rotate: 10 * dir, opacity: 0.1, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 72%' } });
+      G.from(card, { rotationY: -75 * dir, y: 120, opacity: 0.1, transformPerspective: 1100, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 70%' }, onComplete: function () { G.to(card, { y: -14, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }); } });
     });
     G.from('.kit-col', { y: 50, opacity: 0.1, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.kit', start: 'top 75%' } });
     G.from('.contact .wrap > *', { y: 40, opacity: 0.1, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
+    // section-by-section: each full-screen section stays pinned while the next one slides over it
+    var panels = all('.panel');
+    function label(p) { return p.dataset.label || ((p.querySelector('h2') || {}).textContent || ''); }
+    mm.add('(min-width: 900px) and (min-height: 560px)', function () {
+      panels.forEach(function (p, i) {
+        if (i === panels.length - 1) return;
+        ST.create({ trigger: p, start: function () { return p.offsetHeight <= innerHeight ? 'top top' : 'bottom bottom'; }, end: function () { return '+=' + innerHeight; }, pin: true, pinSpacing: false });
+        G.to(p.querySelector(':scope > .wrap') || p.querySelector(':scope > h2') || p, { scale: 0.9, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: panels[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
+      });
+    });
+    // side dots + section counter
+    var dots = $('dots');
+    panels.forEach(function (p, i) {
+      var name = label(p), d = document.createElement('a'); d.href = '#' + p.id; d.setAttribute('data-scroll', ''); d.setAttribute('aria-label', name); d.innerHTML = '<span>' + esc(name) + '</span>'; dots.appendChild(d);
+      ST.create({ trigger: p, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (!self.isActive) return; all('a', dots).forEach(function (o, j) { o.classList.toggle('on', j === i); }); $('cnum').textContent = String(i + 1).padStart(2, '0') + ' / ' + panels.length; $('cname').textContent = name; $('counter').classList.add('show'); } });
+    });
+    ST.create({ trigger: '#top', start: 'top top', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) { $('counter').classList.remove('show'); all('a', dots).forEach(function (o) { o.classList.remove('on'); }); } } });
+    // headings reveal word by word
+    all('.panel h2').forEach(function (h) {
+      h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w"><span class="wi">' + esc(w) + '</span></span>'; }).join(' ');
+      G.from(h.querySelectorAll('.wi'), { yPercent: 115, rotate: 5, duration: 1.1, stagger: 0.07, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+    });
+    // glowing cursor + magnetic buttons (mouse only)
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.documentElement.classList.add('has-cursor');
+      var cd = document.querySelector('.cursor'), cr = document.querySelector('.cursor-ring');
+      var xd = G.quickTo(cd, 'x', { duration: 0.08 }), yd = G.quickTo(cd, 'y', { duration: 0.08 }), xr = G.quickTo(cr, 'x', { duration: 0.45, ease: 'power3' }), yr = G.quickTo(cr, 'y', { duration: 0.45, ease: 'power3' });
+      addEventListener('pointermove', function (e) { xd(e.clientX); yd(e.clientY); xr(e.clientX); yr(e.clientY); });
+      document.addEventListener('pointerover', function (e) { cr.classList.toggle('big', !!e.target.closest('a, button')); });
+      all('.btn, .nav-btn').forEach(function (b) {
+        b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); G.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.3, y: (e.clientY - r.top - r.height / 2) * 0.4, duration: 0.4, ease: 'power3.out' }); });
+        b.addEventListener('pointerleave', function () { G.to(b, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, .4)' }); });
+      });
+    }
     addEventListener('load', function () { ST.refresh(); });
   }
+
+  /* ---------- Loader ---------- */
+  (function () {
+    var loader = $('loader');
+    function heroGo() { if (window.__heroIntro) window.__heroIntro(); }
+    function done() { if (loader && loader.parentNode) loader.remove(); if (lenis) lenis.start(); }
+    if (!reduce && G && loader) {
+      if (lenis) lenis.stop();
+      var tl = G.timeline({ onComplete: done });
+      tl.from('#loader .ln span', { yPercent: 110, duration: 0.7, stagger: 0.07, ease: 'power4.out' })
+        .to('#loader .lb i', { width: '100%', duration: 0.9, ease: 'power2.inOut' }, '-=0.3')
+        .to('#loader .ln span', { yPercent: -110, duration: 0.5, stagger: 0.04, ease: 'power3.in' })
+        .to(loader, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '-=0.15')
+        .add(heroGo, '-=0.55');
+      setTimeout(function () { if (loader.parentNode) { done(); heroGo(); } }, 6000);
+    } else { done(); heroGo(); }
+  })();
 
   /* ---------- Toolkit + email ---------- */
   all('.item').forEach(function (b) {
