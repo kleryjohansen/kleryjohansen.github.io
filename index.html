@@ -118,7 +118,10 @@ button { font-family: inherit; }
 .titlebar span { margin-left: 8px; }
 .window img { display: block; width: 100%; height: auto; }
 .stack { position: relative; width: min(580px, 100%); }
-.stack .window.back { position: absolute; width: 64%; right: -8%; bottom: -22%; rotate: 4deg; }
+.stack { padding: 0 8% 18% 0; }
+.stack .window { position: relative; z-index: 2; }
+.stack .window.back { position: absolute; z-index: 1; width: 62%; right: 0; bottom: 0; rotate: 4deg; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); }
+.stack .window:not(.back) { rotate: -2deg; }
 .console { width: min(330px, 100%); border-radius: 28px 28px 56px 28px; background: var(--surface); border: 1px solid var(--line); padding: 20px 20px 26px; box-shadow: 0 50px 100px -40px rgba(0,0,0,.85); display: grid; gap: 20px; }
 .console .scr { border-radius: 10px; overflow: hidden; border: 6px solid #050506; }
 .console .ctrl { display: flex; justify-content: space-between; align-items: center; padding-inline: 6px; }
@@ -191,7 +194,8 @@ button { font-family: inherit; }
 .h-bar { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .h-bar i { display: block; height: 100%; width: 0; background: var(--sage); }
 .h-names { display: flex; justify-content: space-between; gap: 10px; }
-.h-names button { font: 500 12px var(--mono); color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap; transition: color .25s; }
+.h-names button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 500 12px var(--mono); color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap; transition: color .25s; text-align: center; }
+.h-names button:first-child { text-align: left; } .h-names button:last-child { text-align: right; }
 .h-names button:hover { color: var(--text); }
 .h-names button.on { color: var(--sage); }
 
@@ -324,6 +328,28 @@ button { font-family: inherit; }
 #tw-thumbs button span { display: none; }
 #tw-thumbs button img { aspect-ratio: 3 / 4; }
 
+.device > :first-child { animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.slide-in { transform-origin: 50% 45%; }
+
+/* Intro icon collage */
+.intro-slide .slide-in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.collage { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); width: min(460px, 100%); justify-self: center; }
+.collage a { position: relative; display: block; aspect-ratio: 1; border-radius: 24%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 50px -24px rgba(0,0,0,.9); transition: transform .35s cubic-bezier(.3,1.5,.5,1), box-shadow .3s; }
+.collage a:nth-child(odd) { rotate: -4deg; } .collage a:nth-child(even) { rotate: 3deg; } .collage a:nth-child(3n) { translate: 0 18px; }
+.collage a:hover, .collage a:focus-visible { transform: scale(1.1) rotate(0deg); box-shadow: 0 30px 60px -20px rgba(132,169,140,.5); z-index: 2; }
+.collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collage a.round img { border-radius: 50%; } .collage a.contain img { object-fit: contain; padding: 8%; }
+.collage span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 6px; font: 600 11px var(--body); text-align: center; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: 0; transition: opacity .25s; }
+.collage a:hover span, .collage a:focus-visible span { opacity: 1; }
+
+/* Tool logo marquee */
+.marquee { margin-top: 70px; overflow: hidden; border-block: 1px solid var(--line); padding-block: 22px; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.mq-track { display: flex; gap: 56px; width: max-content; animation: mq 32s linear infinite; }
+.mq-track span { display: inline-flex; align-items: center; gap: 12px; font: 800 clamp(22px, 3vw, 36px) var(--display); letter-spacing: -.02em; color: var(--muted); white-space: nowrap; }
+.mq-track span img { width: 30px; height: 30px; filter: invert(1); opacity: .75; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
 /* Pointe */
 .pointe { position: relative; width: min(620px, 100%); display: grid; gap: 18px; justify-items: center; }
 .phone-l { width: 100%; aspect-ratio: 19.5 / 9; border-radius: 40px; background: #050506; padding: 10px; box-shadow: 0 50px 100px -40px rgba(0,0,0,.85), inset 0 0 0 1.5px #3A3A40; }
@@ -375,6 +401,9 @@ button { font-family: inherit; }
   .bignum { font-size: 200px; top: 60px; translate: 0 0; }
   .h-ui { display: none; }
   .stack .window.back { display: none; }
+  .stack { padding: 0; }
+  .intro-slide .slide-in { grid-template-columns: minmax(0, 1fr); }
+  .collage { width: min(340px, 100%); }
   .phone { width: min(260px, 70vw); }
   .phone.reel { height: auto; width: min(280px, 78vw); }
 }
@@ -454,6 +483,7 @@ button { font-family: inherit; }
           <p>A Unity photography game, Roblox worlds, game jam entries and Apple games. Every one has a small demo you can play right on the device screen.</p>
           <span class="arrow">Keep scrolling <i></i></span>
         </div>
+        <div class="collage" id="collage" aria-label="Jump to a game"></div>
       </div>
     </div>
   </div>
@@ -483,6 +513,7 @@ button { font-family: inherit; }
       </div></div>
     </div>
     <p class="kit-hint" id="kit-hint" aria-live="polite">Click a tool to see which games I used it in.</p>
+    <div class="marquee" aria-hidden="true"><div class="mq-track"><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/unity.svg" alt="">Unity</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/roblox.svg" alt="">Roblox</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="">Swift</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="">Lua</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/godotengine.svg" alt="">Godot</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="">watchOS</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/csharp.svg" alt="">C#</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/xcode.svg" alt="">Xcode</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/figma.svg" alt="">Figma</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/unity.svg" alt="">Unity</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/roblox.svg" alt="">Roblox</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/swift.svg" alt="">Swift</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/lua.svg" alt="">Lua</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/godotengine.svg" alt="">Godot</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg" alt="">watchOS</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/csharp.svg" alt="">C#</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/xcode.svg" alt="">Xcode</span><span><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/figma.svg" alt="">Figma</span></div></div>
   </div>
 </section>
 
@@ -506,6 +537,7 @@ button { font-family: inherit; }
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
 (function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
   var reduce = !document.documentElement.classList.contains('motion-on');
   function $(id) { return document.getElementById(id); }
   function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
@@ -592,6 +624,13 @@ button { font-family: inherit; }
     var b = document.createElement('button'); b.type = 'button'; b.textContent = g.short; b.dataset.i = i + 1; names.appendChild(b);
   });
 
+  /* Intro collage: the real icon of every game */
+  (function () {
+    var tiles = [['pointe', 'img/pointe-menu-none.jpg', 'Pointe'], ['pu-map', IMG1, 'PU Map'], ['ecoblox', 'img/ecoblox-logo.jpg', 'EcoBlox', 'round'], ['twbp', 'img/twbp-icon.jpg', 'Pieces'], ['galoon', 'img/galoon-appicon.jpg', 'Gal-ooN'], ['pechevre', 'img/pechevre-icon.jpg', 'Pechevre'], ['bittersweet', 'img/bittersweet-ditta.png', 'BitterSweet', 'contain'], ['emotipet', 'img/emotipet-logo.svg', 'EmotiPet'], ['momsaidso', 'img/momsaidso-logo.svg', 'Mom Said So']];
+    var box = $('collage');
+    tiles.forEach(function (t, i) { var a = document.createElement('a'); a.href = '#' + t[0]; a.dataset.slide = i + 1; if (t[3]) a.className = t[3]; a.innerHTML = '<img src="' + t[1] + '" alt="' + t[2] + '" loading="lazy"><span>' + t[2] + '</span>'; box.appendChild(a); });
+  })();
+
   /* ---------- Lenis ---------- */
   var lenis = null;
   if (window.Lenis && !reduce) {
@@ -643,13 +682,24 @@ button { font-family: inherit; }
       var hz = G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '#games', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
         onUpdate: function (self) { $('hbar').style.width = (self.progress * 100) + '%'; var idx = Math.round(self.progress * (slides.length - 1)); btns.forEach(function (b) { b.classList.toggle('on', +b.dataset.i === idx); }); } } });
       btns.forEach(function (b) { b.addEventListener('click', function () { var st = hz.scrollTrigger, p = +b.dataset.i / (slides.length - 1); goTo(st.start + p * (st.end - st.start)); }); });
+      all('#collage a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var st = hz.scrollTrigger, p = +a.dataset.slide / (slides.length - 1); goTo(st.start + p * (st.end - st.start)); }); });
+      G.from('#collage a', { y: 80, opacity: 0, scale: 0.6, stagger: { each: 0.06, from: 'random' }, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: '#games', start: 'top 70%' } });
+      all('#collage a').forEach(function (a, i) { G.to(a.querySelector('img'), { y: (i % 2 ? 8 : -8), duration: 2.4 + (i % 3) * 0.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * 0.15 }); });
       slides.forEach(function (s, i) {
         var dev = s.querySelector('.device'), gh = s.querySelector('.bignum'), copy = s.querySelectorAll('.copy > *, .intro-slide .slide-in > div > *');
-        if (dev) G.fromTo(dev, { x: 260, rotate: 4 }, { x: -260, rotate: -4, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
+        if (dev) G.fromTo(dev, { x: 110, rotate: 2 }, { x: -110, rotate: -2, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
         if (gh) G.fromTo(gh, { xPercent: 60 }, { xPercent: -60, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
         if (i > 0) G.from(copy, { y: 50, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left 65%', toggleActions: 'play none none reverse' } });
       });
     });
+    // keep every slide inside the screen: scale down any slide that is taller than the space above the progress bar
+    function fitSlides() {
+      if (innerWidth <= 900) { slides.forEach(function (s) { s.querySelector('.slide-in').style.scale = ''; }); return; }
+      slides.forEach(function (s) { var inner = s.querySelector('.slide-in'); inner.style.scale = ''; var avail = innerHeight - 190, h = inner.offsetHeight; inner.style.scale = h > avail ? Math.max(0.62, avail / h).toFixed(3) : ''; });
+    }
+    fitSlides(); addEventListener('resize', function () { clearTimeout(window.__fit); window.__fit = setTimeout(function () { fitSlides(); ST.refresh(); }, 200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitSlides(); ST.refresh(); });
+    addEventListener('load', fitSlides);
     mm.add('(max-width: 900px)', function () {
       slides.forEach(function (s) { G.from(s.querySelectorAll('.copy > *, .device'), { y: 40, opacity: 0.1, stagger: 0.06, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 75%' } }); });
     });
