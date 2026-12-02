@@ -9,155 +9,259 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: a "save file select" — intro card, then one wide slot per game (screen left, notes right), stacking on phones */
+/* Layout: a game "level select" — sticky menu bar, hero with a how-to-play card, then one playable cartridge per game */
 :root {
-  --bg: #EDF2F7;
+  --bg: #E8EEF6;
   --surface: #FFFFFF;
-  --ink: #152033;
-  --muted: #56677D;
-  --line: #CDD8E4;
-  --accent: #D9472E;
-  --accent-soft: #FBE3DD;
-  --screen: #DCE5EF;
-  --screen-dot: #C3D0DE;
+  --ink: #131B2B;
+  --muted: #55667C;
+  --edge: #131B2B;
+  --shadow: #131B2B;
+  --soft: #D3DDE9;
+  --accent: #E2412F;
+  --g1: #E2412F;
+  --g2: #7B5CE0;
+  --g3: #3F8F55;
+  --g1-soft: #FCE2DE;
+  --g2-soft: #EAE4FC;
+  --g3-soft: #DDEFE2;
   --display: "Pixelify Sans", "Courier New", monospace;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0E1520; --surface: #161F2E; --ink: #E5ECF4; --muted: #94A4B8; --line: #283649;
-    --accent: #FF7A5E; --accent-soft: #3A2220; --screen: #1C2738; --screen-dot: #26344A;
+    --bg: #0D131D; --surface: #151E2C; --ink: #E8EEF6; --muted: #97A7BB; --edge: #3A4A63; --shadow: #04070C;
+    --soft: #243146; --accent: #FF6B57; --g1: #FF6B57; --g2: #A28BFF; --g3: #62B67A;
+    --g1-soft: #3A1E1B; --g2-soft: #261F42; --g3-soft: #1A3324;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0E1520; --surface: #161F2E; --ink: #E5ECF4; --muted: #94A4B8; --line: #283649;
-  --accent: #FF7A5E; --accent-soft: #3A2220; --screen: #1C2738; --screen-dot: #26344A;
+  --bg: #0D131D; --surface: #151E2C; --ink: #E8EEF6; --muted: #97A7BB; --edge: #3A4A63; --shadow: #04070C;
+  --soft: #243146; --accent: #FF6B57; --g1: #FF6B57; --g2: #A28BFF; --g3: #62B67A;
+  --g1-soft: #3A1E1B; --g2-soft: #261F42; --g3-soft: #1A3324;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
+  background-image: linear-gradient(var(--soft) 1px, transparent 1px), linear-gradient(90deg, var(--soft) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: var(--ink);
   font-family: var(--body);
   font-size: 16px;
   line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 48px 72px;
 }
-.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.1; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.05; }
 p { margin: 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* Intro */
-.intro { display: grid; gap: 20px; max-width: 680px; }
-.label {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+/* Buttons: hard pixel shadow that presses in */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; font: 700 15px var(--body); text-decoration: none;
+  color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 8px;
+  padding: 10px 16px; box-shadow: 4px 4px 0 var(--shadow); cursor: pointer;
+  transition: transform .12s, box-shadow .12s;
 }
-.intro h1 { font-size: clamp(44px, 8vw, 76px); }
-.intro h1 span { color: var(--accent); }
-.intro .lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
-.contact { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 15px; }
-.email { display: inline-flex; align-items: center; gap: 8px; }
-.email code { font-family: var(--mono); font-size: 14px; user-select: all; }
-.copy {
-  font: 600 13px var(--body); color: var(--ink); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer;
-}
-.copy:hover { border-color: var(--accent); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--shadow); }
+.btn.small { font-size: 13px; padding: 5px 10px; box-shadow: 3px 3px 0 var(--shadow); }
 
-/* Game slots */
-.slots { display: grid; gap: 28px; }
-.slots-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.slots-head h2 { font-size: 28px; }
-.slot {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); overflow: hidden;
+/* Menu bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 2px solid var(--edge); }
+.bar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.logo { font-family: var(--display); font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.logo i { width: 14px; height: 14px; background: var(--accent); display: block; box-shadow: 4px 4px 0 var(--g2); }
+.nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.nav a { font: 600 14px var(--body); text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--ink); color: var(--surface); }
+.theme { width: 38px; height: 38px; padding: 0; justify-content: center; font-family: var(--mono); box-shadow: 3px 3px 0 var(--shadow); }
+
+/* Hero */
+.hero { padding-block: 64px 40px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px; align-items: center; }
+.eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-size: clamp(48px, 8.5vw, 92px); margin-block: 14px 18px; }
+.hero h1 span { color: var(--accent); text-shadow: 4px 4px 0 var(--shadow); }
+.lede { font-size: 19px; color: var(--muted); max-width: 54ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 34px; }
+.stat b { font-family: var(--display); font-size: 30px; display: block; line-height: 1; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+.howto { background: var(--surface); border: 2px solid var(--edge); border-radius: 12px; box-shadow: 6px 6px 0 var(--shadow); padding: 20px; display: grid; gap: 12px; }
+.howto h2 { font-size: 22px; }
+.howto ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.howto li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; }
+.key { font: 700 12px var(--mono); border: 2px solid var(--edge); border-bottom-width: 4px; border-radius: 6px; padding: 1px 7px; background: var(--bg); white-space: nowrap; }
+
+/* Games */
+.games { padding-block: 24px 40px; }
+.games .wrap { display: grid; gap: 40px; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(32px, 5vw, 44px); }
+
+.cart {
+  --g: var(--g1); --gs: var(--g1-soft);
+  background: var(--surface); border: 2px solid var(--edge); border-radius: 14px; box-shadow: 8px 8px 0 var(--shadow);
+  display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); overflow: hidden; scroll-margin-top: 80px;
 }
-.screen {
-  background-color: var(--screen);
-  background-image: radial-gradient(var(--screen-dot) 1.5px, transparent 1.6px);
-  background-size: 14px 14px;
-  min-height: 280px; display: grid; place-items: center; padding: 24px; border-right: 1px solid var(--line);
-}
-.shot {
-  width: 100%; max-width: 100%; aspect-ratio: 4 / 3; border: 2px dashed var(--muted); border-radius: 10px;
-  display: grid; place-items: center; text-align: center; color: var(--muted); padding: 16px;
-  font-family: var(--mono); font-size: 13px;
-}
-.shot.wide { aspect-ratio: 16 / 9; }
-.notes { padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.cart.emoti { --g: var(--g2); --gs: var(--g2-soft); }
+.cart.mom { --g: var(--g3); --gs: var(--g3-soft); }
+.stage { background: var(--gs); border-right: 2px solid var(--edge); padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tagline { font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g); }
+.screen { border: 2px solid var(--edge); border-radius: 10px; overflow: hidden; background: #0b1020; position: relative; }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
+.pad { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pad .btn { touch-action: none; user-select: none; -webkit-user-select: none; }
+.score { margin-left: auto; font: 700 14px var(--mono); }
+
+.info { padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-.badge {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-  background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 999px;
-}
-.date { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.notes h3 { font-size: 32px; }
-.role { font-weight: 600; color: var(--muted); margin-top: -8px; }
-.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.badge { font: 700 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--g); color: #fff; padding: 4px 10px; border-radius: 6px; }
+.date { font: 500 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.info h3 { font-size: clamp(32px, 4vw, 42px); }
+.role { font-weight: 700; color: var(--muted); margin-top: -8px; }
+.info ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.info li::marker { color: var(--g); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; }
+.tag { font-size: 13px; font-weight: 700; border: 2px solid var(--edge); border-radius: 6px; padding: 1px 9px; }
 
-/* Subject details */
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+/* EmotiPet moods */
+.moods { display: flex; flex-wrap: wrap; gap: 8px; }
+.mood { font: 700 13px var(--body); border: 2px solid var(--edge); border-radius: 999px; padding: 4px 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.mood[aria-pressed="true"] { background: var(--g); color: #fff; border-color: var(--shadow); }
+.mood-note { font-size: 14px; color: var(--muted); min-height: 1.6em; }
+
+/* Mom Said So chores */
+.board { background: var(--surface); border: 2px solid var(--edge); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.board-title { font-family: var(--display); font-size: 22px; }
+.chore {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: 600 15px var(--body); color: var(--ink);
+  background: var(--bg); border: 2px solid var(--edge); border-radius: 8px; padding: 10px 12px; cursor: pointer;
+}
+.chore .box { width: 20px; height: 20px; border: 2px solid var(--edge); border-radius: 4px; display: grid; place-items: center; font: 700 13px var(--mono); flex: none; }
+.chore[aria-pressed="true"] { background: var(--gs); }
+.chore[aria-pressed="true"] .box { background: var(--g); color: #fff; }
+.chore[aria-pressed="true"] .name { text-decoration: line-through; color: var(--muted); }
+.lvl { margin-left: auto; font: 500 12px var(--mono); color: var(--muted); }
+.meter { height: 14px; border: 2px solid var(--edge); border-radius: 4px; background: var(--bg); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--g); transition: width .3s steps(6); }
+.mom-says { font-family: var(--display); font-size: 18px; min-height: 1.4em; color: var(--g); }
 .swatches { display: flex; flex-wrap: wrap; gap: 14px; }
 .sw { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.sw i { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--line); display: block; }
-.levels { display: flex; flex-wrap: wrap; gap: 8px; }
-.level { font-family: var(--display); font-size: 15px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 6px; }
+.sw i { width: 24px; height: 24px; border-radius: 5px; border: 2px solid var(--edge); display: block; }
 
-.slot.empty { border-style: dashed; background: transparent; }
-.slot.empty .screen { background-image: none; background-color: transparent; }
-
-/* Skills */
-.kit { display: grid; gap: 16px; }
-.kit h2 { font-size: 28px; }
+/* Toolkit + footer */
+.kit { padding-block: 40px; }
+.kit .wrap { display: grid; gap: 20px; }
 .kit-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.kit-col { border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
-.kit-col h3 { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.slot { background: var(--surface); border: 2px solid var(--edge); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.slot h3 { font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.items { display: flex; flex-wrap: wrap; gap: 8px; }
+.item { font-weight: 700; background: var(--bg); border: 2px solid var(--edge); border-radius: 6px; padding: 3px 10px; }
 
-footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+.contact { padding-block: 40px 72px; }
+.end { background: var(--ink); color: var(--surface); border-radius: 14px; padding: 32px; display: grid; gap: 16px; box-shadow: 8px 8px 0 var(--accent); }
+.end h2 { font-size: clamp(30px, 5vw, 44px); }
+.end p { color: var(--surface); opacity: .8; max-width: 56ch; }
+.end .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.end code { font: 700 15px var(--mono); user-select: all; background: rgba(127,127,127,.2); padding: 6px 10px; border-radius: 6px; overflow-wrap: anywhere; }
+.end .btn { color: var(--ink); }
+.foot { margin-top: 28px; color: var(--muted); font-size: 14px; }
 
-@media (max-width: 760px) {
-  .slot { grid-template-columns: minmax(0, 1fr); }
-  .screen { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
-  .notes { padding: 22px; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .cart { grid-template-columns: minmax(0, 1fr); }
+  .stage { border-right: 0; border-bottom: 2px solid var(--edge); }
+  .info { padding: 22px; }
   .kit-row { grid-template-columns: minmax(0, 1fr); }
+  .nav a { padding: 6px 7px; font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 520px) { .nav { display: none; } .theme { margin-left: auto; } .cart { box-shadow: 5px 5px 0 var(--shadow); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="intro">
-    <span class="label">Game developer · Bekasi, Indonesia</span>
-    <h1>Klery Johansen <span>Silalahi</span></h1>
-    <p class="lede">I make small games with a lot of heart. I script Roblox games in Lua at Onblox, I've built two Swift Student Challenge entries in Swift, and I'm in the Apple Developer Academy Indonesia 2026 cohort.</p>
-    <div class="contact">
-      <span class="email"><code id="email">kleryjohansen09@gmail.com</code><button class="copy" id="copy" type="button">Copy</button></span>
-      <a href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </header>
+<header class="bar gutter">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>KJS</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#onblox">Onblox</a>
+      <a href="#emotipet">EmotiPet</a>
+      <a href="#momsaidso">Mom Said So</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn theme" id="theme" type="button" aria-label="Switch light or dark mode">◐</button>
+  </div>
+</header>
 
-  <section class="slots" aria-labelledby="games-h">
-    <div class="slots-head">
-      <h2 id="games-h">Games</h2>
-      <span class="label">3 games</span>
+<section class="hero gutter" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Game developer · Bekasi, Indonesia</span>
+      <h1>Klery Johansen <span>Silalahi</span></h1>
+      <p class="lede">I make small games with a lot of heart. I script Roblox games in Lua at Onblox, I've built two Swift Student Challenge entries, and I'm in the Apple Developer Academy Indonesia 2026 cohort.</p>
+      <div class="cta">
+        <a class="btn primary" href="#onblox">Press start <span class="blink">▸</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>games on this page</span></div>
+        <div class="stat"><b>2</b><span>Swift Student Challenge entries</span></div>
+        <div class="stat"><b>2025</b><span>scripting Roblox since</span></div>
+      </div>
+    </div>
+    <aside class="howto" aria-labelledby="howto-h">
+      <h2 id="howto-h">How to play this page</h2>
+      <ol>
+        <li><span class="key">← → ↑</span><span>Click the Onblox screen, then move and jump to grab coins.</span></li>
+        <li><span class="key">Click</span><span>Pick a mood for the EmotiPet pet and watch it react.</span></li>
+        <li><span class="key">Tap</span><span>Finish Mom's chores in Mom Said So.</span></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="games gutter" id="games" aria-labelledby="games-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="games-h">Level select</h2>
+      <span class="eyebrow">3 games · mini demos made for this page</span>
     </div>
 
-    <article class="slot">
-      <div class="screen"><div class="shot wide">Screenshot coming soon</div></div>
-      <div class="notes">
+    <!-- Onblox -->
+    <article class="cart" id="onblox">
+      <div class="stage">
+        <div class="stage-top"><span class="tagline">Demo · character movement</span></div>
+        <div class="screen"><canvas id="sandbox" width="320" height="180" tabindex="0" aria-label="Mini platformer demo. Use arrow keys or A, D and W to move and jump."></canvas></div>
+        <div class="pad" aria-label="Touch controls">
+          <button class="btn small" type="button" data-key="left" aria-label="Move left">◀</button>
+          <button class="btn small" type="button" data-key="right" aria-label="Move right">▶</button>
+          <button class="btn small" type="button" data-key="jump" aria-label="Jump">Jump</button>
+          <span class="score" id="coins" aria-live="polite">Coins 0/4</span>
+        </div>
+      </div>
+      <div class="info">
         <div class="meta"><span class="badge">Roblox</span><span class="date">Jul 2025 – Present</span></div>
         <h3>Onblox</h3>
         <p class="role">Game Scripter</p>
@@ -165,34 +269,52 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
           <li>Scripted player character mechanics and interactive objects in Lua.</li>
           <li>Built the in-game UI.</li>
           <li>Worked with 3 game designers to turn their ideas into playable features.</li>
-          <li>Debugged and optimized existing scripts to make games run smoother and crash less.</li>
+          <li>Debugged and optimized existing scripts so games run smoother and crash less.</li>
         </ul>
         <div class="tags"><span class="tag">Lua</span><span class="tag">Roblox Studio</span></div>
       </div>
     </article>
 
-    <article class="slot">
-      <div class="screen"><div class="shot">Screenshot coming soon</div></div>
-      <div class="notes">
+    <!-- EmotiPet -->
+    <article class="cart emoti" id="emotipet">
+      <div class="stage">
+        <div class="stage-top"><span class="tagline">Demo · mood reactions</span></div>
+        <div class="screen"><canvas id="pet" width="96" height="64" aria-label="Pixel pet that changes with the selected mood"></canvas></div>
+        <div class="moods" role="group" aria-label="Pick a mood">
+          <button class="mood" type="button" data-mood="happy" aria-pressed="true">Happy</button>
+          <button class="mood" type="button" data-mood="sad" aria-pressed="false">Sad</button>
+          <button class="mood" type="button" data-mood="angry" aria-pressed="false">Angry</button>
+          <button class="mood" type="button" data-mood="surprised" aria-pressed="false">Surprised</button>
+        </div>
+        <p class="mood-note" id="mood-note" aria-live="polite">Happy: ears up, tail wagging.</p>
+      </div>
+      <div class="info">
         <div class="meta"><span class="badge">Swift Student Challenge</span><span class="date">2026</span></div>
         <h3>EmotiPet</h3>
         <p class="role">Solo developer</p>
-        <p>A virtual pet that reacts to how you feel. The camera reads your face, and your emotions turn into treats you use to feed and care for the pet. The pet copies your mood with its ears, tail and lip-synced voice, and the background changes color to match. Mini-games help you work through bad moods.</p>
-        <div class="chips" aria-label="Some of the 7 emotions it detects">
-          <span class="chip">Happy</span><span class="chip">Sad</span><span class="chip">Angry</span><span class="chip">Surprised</span><span class="chip">+3 more</span>
-        </div>
+        <p>A virtual pet that reacts to how you feel. The camera reads your face and detects 7 emotions, which turn into treats you use to feed and care for the pet. The pet copies your mood with its ears, tail and lip-synced voice, and the background changes color to match. Mini-games help you work through bad moods.</p>
         <div class="tags"><span class="tag">Swift</span><span class="tag">Vision</span><span class="tag">Swift Playgrounds</span></div>
       </div>
     </article>
 
-    <article class="slot">
-      <div class="screen"><div class="shot">Screenshot coming soon</div></div>
-      <div class="notes">
+    <!-- Mom Said So -->
+    <article class="cart mom" id="momsaidso">
+      <div class="stage">
+        <div class="stage-top"><span class="tagline">Demo · chore levels</span></div>
+        <div class="board">
+          <span class="board-title">Today's chores</span>
+          <button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Mop the floor</span><span class="lvl">LV 1</span></button>
+          <button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Wash the dishes</span><span class="lvl">LV 2</span></button>
+          <button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Water the plants</span><span class="lvl">LV 3</span></button>
+          <div class="meter" role="progressbar" aria-label="Chores done" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meter"></i></div>
+          <p class="mom-says" id="mom-says" aria-live="polite">Mom is waiting…</p>
+        </div>
+      </div>
+      <div class="info">
         <div class="meta"><span class="badge">Swift Student Challenge</span><span class="date">2025</span></div>
         <h3>Mom Said So</h3>
         <p class="role">Solo developer</p>
-        <p>A game made for my mother, based on the chores she gave me as a kid. Each level is one chore.</p>
-        <div class="levels"><span class="level">Mopping</span><span class="level">Washing dishes</span><span class="level">Watering plants</span></div>
+        <p>A game made for my mother, based on the chores she gave me as a kid. Each level is one chore: mopping, washing dishes and watering plants.</p>
         <p>The colors come from a photo of the two of us: her favorite green, with my black and white.</p>
         <div class="swatches">
           <span class="sw"><i style="background:#3F8F55"></i>Mom's green</span>
@@ -202,34 +324,191 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <div class="tags"><span class="tag">Swift</span><span class="tag">Swift Playgrounds</span></div>
       </div>
     </article>
+  </div>
+</section>
 
-  </section>
-
-  <section class="kit" aria-labelledby="kit-h">
-    <h2 id="kit-h">Toolkit</h2>
+<section class="kit gutter" id="toolkit" aria-labelledby="kit-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="kit-h">Toolkit</h2></div>
     <div class="kit-row">
-      <div class="kit-col"><h3>Languages</h3><span>Swift</span><span>Lua</span></div>
-      <div class="kit-col"><h3>Engines & frameworks</h3><span>Roblox Studio</span><span>SwiftUI</span><span>Vision</span></div>
-      <div class="kit-col"><h3>Design</h3><span>Figma</span><span>Pixel art</span></div>
+      <div class="slot"><h3>Languages</h3><div class="items"><span class="item">Swift</span><span class="item">Lua</span></div></div>
+      <div class="slot"><h3>Engines & frameworks</h3><div class="items"><span class="item">Roblox Studio</span><span class="item">SwiftUI</span><span class="item">Vision</span></div></div>
+      <div class="slot"><h3>Design</h3><div class="items"><span class="item">Figma</span><span class="item">Pixel art</span></div></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>Information Systems student at President University · Apple Developer Academy Indonesia 2026</footer>
-</div>
+<section class="contact gutter" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="end">
+      <h2 id="contact-h">Player 2, join?</h2>
+      <p>I'm looking for game and iOS development roles and internships. Send me an email or message me on LinkedIn.</p>
+      <div class="row">
+        <code id="email">kleryjohansen09@gmail.com</code>
+        <button class="btn small" id="copy" type="button">Copy email</button>
+        <a class="btn small" href="https://www.linkedin.com/in/klery-johansen-silalahi-336737313/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <p class="foot">Information Systems student at President University · Apple Developer Academy Indonesia 2026</p>
+  </div>
+</section>
 
 <script>
-document.getElementById('copy').addEventListener('click', function () {
-  var btn = this, text = document.getElementById('email').textContent;
-  function selectIt() {
-    var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-    btn.textContent = 'Selected';
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Theme toggle */
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* Active nav link */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
   }
-  try {
-    navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; }, selectIt);
-  } catch (e) { selectIt(); }
-  setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
-});
+
+  /* Copy email */
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this, el = document.getElementById('email');
+    function selectIt() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
+    try { navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = 'Copied'; }, selectIt); } catch (e) { selectIt(); }
+    setTimeout(function () { btn.textContent = 'Copy email'; }, 1800);
+  });
+
+  /* ---------- Onblox: mini platformer ---------- */
+  var cv = document.getElementById('sandbox'), c = cv.getContext('2d');
+  var W = 320, H = 180, GROUND = 150;
+  var plats = [{ x: 46, y: 118, w: 56 }, { x: 134, y: 90, w: 52 }, { x: 222, y: 118, w: 56 }];
+  var coinSpots = [[74, 104], [160, 76], [250, 104], [300, 136]];
+  var coins, got, p, keys = { left: false, right: false, jump: false }, focused = false, msgT = 0;
+  function reset() { p = { x: 14, y: GROUND - 20, w: 12, h: 20, vx: 0, vy: 0, ground: true, face: 1 }; coins = coinSpots.map(function (s) { return { x: s[0], y: s[1], on: true }; }); got = 0; updCoins(); }
+  function updCoins() { document.getElementById('coins').textContent = 'Coins ' + got + '/4'; }
+  function step() {
+    var sp = 1.9;
+    p.vx = (keys.right ? sp : 0) - (keys.left ? sp : 0);
+    if (p.vx) p.face = p.vx > 0 ? 1 : -1;
+    if (keys.jump && p.ground) { p.vy = -6.2; p.ground = false; }
+    p.vy = Math.min(p.vy + 0.34, 7);
+    p.x = Math.max(0, Math.min(W - p.w, p.x + p.vx));
+    var prevBottom = p.y + p.h;
+    p.y += p.vy; p.ground = false;
+    if (p.y + p.h >= GROUND) { p.y = GROUND - p.h; p.vy = 0; p.ground = true; }
+    plats.forEach(function (pl) {
+      if (p.vy >= 0 && prevBottom <= pl.y && p.y + p.h >= pl.y && p.x + p.w > pl.x && p.x < pl.x + pl.w) { p.y = pl.y - p.h; p.vy = 0; p.ground = true; }
+    });
+    coins.forEach(function (k) {
+      if (k.on && Math.abs(p.x + p.w / 2 - k.x) < 10 && Math.abs(p.y + p.h / 2 - k.y) < 14) { k.on = false; got++; updCoins(); if (got === 4) msgT = 120; }
+    });
+    if (msgT > 0 && --msgT === 0) reset();
+  }
+  function r(x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); }
+  var t = 0;
+  function draw() {
+    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#7FC4FF'); g.addColorStop(1, '#CFEAFF'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    r(30, 26, 28, 8, '#fff'); r(36, 20, 16, 6, '#fff'); r(210, 40, 34, 8, '#fff'); r(218, 34, 18, 6, '#fff');
+    r(0, GROUND, W, H - GROUND, '#5C9E4A'); r(0, GROUND, W, 3, '#78BD62');
+    for (var i = 0; i < W; i += 16) r(i + 6, GROUND + 9, 4, 2, '#4C8A3C');
+    plats.forEach(function (pl) { r(pl.x, pl.y, pl.w, 10, '#8A5A3C'); r(pl.x, pl.y, pl.w, 3, '#B37A52'); });
+    coins.forEach(function (k, i) { if (!k.on) return; var b = reduce ? 0 : Math.round(Math.sin((t + i * 20) / 12) * 2); r(k.x - 4, k.y - 5 + b, 8, 10, '#F6C33B'); r(k.x - 1, k.y - 3 + b, 2, 6, '#FFE58A'); });
+    var x = p.x, y = p.y, walk = p.vx && p.ground && !reduce ? (Math.floor(t / 6) % 2) : 0;
+    r(x + 2, y, 8, 7, '#F7D046'); r(x + (p.face > 0 ? 6 : 3), y + 2, 2, 2, '#1B1B1B');
+    r(x, y + 7, 12, 7, '#2F6FDE');
+    r(x + 1, y + 14, 4, 6 - walk, '#2E9E5B'); r(x + 7, y + 14, 4, 5 + walk, '#2E9E5B');
+    if (!focused) {
+      r(0, 0, W, H, 'rgba(10,16,32,.45)');
+      c.fillStyle = '#fff'; c.font = '700 14px "Pixelify Sans", monospace'; c.textAlign = 'center';
+      c.fillText('CLICK TO PLAY', W / 2, H / 2 - 2); c.font = '500 9px "JetBrains Mono", monospace'; c.fillText('arrow keys or A / D / W', W / 2, H / 2 + 14);
+    } else if (msgT > 0) {
+      c.fillStyle = '#131B2B'; c.font = '700 16px "Pixelify Sans", monospace'; c.textAlign = 'center'; c.fillText('ALL COINS!', W / 2, 60);
+    }
+  }
+  function loop() { t++; if (focused) step(); draw(); requestAnimationFrame(loop); }
+  var map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump' };
+  cv.addEventListener('keydown', function (e) { var k = map[e.code]; if (k) { keys[k] = true; e.preventDefault(); } });
+  cv.addEventListener('keyup', function (e) { var k = map[e.code]; if (k) { keys[k] = false; e.preventDefault(); } });
+  cv.addEventListener('focus', function () { focused = true; });
+  cv.addEventListener('blur', function () { focused = false; keys.left = keys.right = keys.jump = false; });
+  cv.addEventListener('click', function () { cv.focus({ preventScroll: true }); });
+  document.querySelectorAll('.pad [data-key]').forEach(function (b) {
+    var k = b.getAttribute('data-key');
+    function on(e) { e.preventDefault(); keys[k] = true; focused = true; }
+    function off() { keys[k] = false; }
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+  });
+  reset();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  loop();
+
+  /* ---------- EmotiPet: pixel pet ---------- */
+  var pv = document.getElementById('pet'), pc = pv.getContext('2d');
+  var moods = {
+    happy: { bg: '#FFE38F', note: 'Happy: ears up, tail wagging.', wag: 6 },
+    sad: { bg: '#A8C3F2', note: 'Sad: ears down, a small tear, slow tail.', wag: 30 },
+    angry: { bg: '#F59C8C', note: 'Angry: frowning brows, tail stiff.', wag: 0 },
+    surprised: { bg: '#CDBBFF', note: 'Surprised: wide eyes, open mouth.', wag: 12 }
+  };
+  var mood = 'happy', pt = 0;
+  function q(x, y, w, h, col) { pc.fillStyle = col; pc.fillRect(x, y, w, h); }
+  function drawPet() {
+    var m = moods[mood], FUR = '#F2A65A', DARK = '#C77A33', INK = '#1E1A2B', BELLY = '#FBD7A8';
+    q(0, 0, 96, 64, m.bg);
+    for (var i = 0; i < 96; i += 8) q(i, 54, 4, 10, 'rgba(255,255,255,.25)');
+    q(30, 56, 36, 3, 'rgba(0,0,0,.15)');
+    var wag = (m.wag && !reduce) ? Math.round(Math.sin(pt / m.wag) * 3) : 0;
+    q(62, 38 + wag, 10, 4, FUR); q(70, 34 + wag, 4, 6, FUR);
+    q(30, 30, 36, 26, FUR); q(38, 40, 20, 14, BELLY);
+    q(32, 54, 8, 3, DARK); q(56, 54, 8, 3, DARK);
+    q(32, 14, 32, 20, FUR);
+    if (mood === 'sad') { q(26, 18, 6, 10, DARK); q(64, 18, 6, 10, DARK); }
+    else { q(33, 6, 7, 8, FUR); q(56, 6, 7, 8, FUR); q(35, 8, 3, 5, '#F7C3C3'); q(58, 8, 3, 5, '#F7C3C3'); }
+    var blink = !reduce && (pt % 180) < 6;
+    if (mood === 'surprised') { q(38, 18, 5, 7, INK); q(53, 18, 5, 7, INK); q(39, 19, 2, 2, '#fff'); q(54, 19, 2, 2, '#fff'); }
+    else if (blink) { q(38, 22, 5, 1, INK); q(53, 22, 5, 1, INK); }
+    else if (mood === 'sad') { q(38, 22, 5, 3, INK); q(53, 22, 5, 3, INK); q(39, 26, 2, 4, '#5AA6FF'); }
+    else { q(38, 20, 5, 5, INK); q(53, 20, 5, 5, INK); q(39, 21, 2, 2, '#fff'); q(54, 21, 2, 2, '#fff'); }
+    if (mood === 'angry') { q(36, 16, 3, 2, INK); q(39, 17, 3, 2, INK); q(42, 18, 2, 2, INK); q(57, 16, 3, 2, INK); q(54, 17, 3, 2, INK); q(52, 18, 2, 2, INK); }
+    q(46, 26, 4, 2, DARK);
+    if (mood === 'happy') { q(43, 29, 10, 2, INK); q(42, 28, 1, 1, INK); q(53, 28, 1, 1, INK); q(34, 26, 4, 2, '#F59AA0'); q(58, 26, 4, 2, '#F59AA0'); }
+    else if (mood === 'sad') { q(43, 30, 10, 2, INK); q(42, 32, 1, 1, INK); q(53, 32, 1, 1, INK); }
+    else if (mood === 'angry') { q(43, 30, 10, 2, INK); }
+    else { q(45, 28, 6, 5, INK); q(46, 29, 4, 3, '#B4445A'); }
+  }
+  function petLoop() { pt++; drawPet(); requestAnimationFrame(petLoop); }
+  document.querySelectorAll('.mood').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mood = b.getAttribute('data-mood');
+      document.querySelectorAll('.mood').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      document.getElementById('mood-note').textContent = moods[mood].note;
+    });
+  });
+  petLoop();
+
+  /* ---------- Mom Said So: chores ---------- */
+  var chores = Array.prototype.slice.call(document.querySelectorAll('.chore'));
+  var says = ['Mom is waiting…', 'Good start. Keep going!', 'Almost there…', 'Mom said: good job! ♥'];
+  chores.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.box').textContent = on ? '✓' : '';
+      var done = chores.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).length;
+      document.getElementById('meter').style.width = (done / 3 * 100) + '%';
+      document.querySelector('.meter').setAttribute('aria-valuenow', String(done));
+      document.getElementById('mom-says').textContent = says[done];
+    });
+  });
+})();
 </script>
 
 </body>
