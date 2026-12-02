@@ -306,6 +306,12 @@ button { font-family: inherit; }
 .bs-right { display: grid; gap: 10px; min-width: 0; }
 .bs-right .grid6 { width: 100%; }
 
+/* EcoBlox reel */
+.app-ic.round { border-radius: 50%; }
+.phone.reel .scr { background: #000; }
+.phone.reel .scr::before { display: none; }
+.phone.reel iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
 /* Pointe */
 .pointe { position: relative; width: min(620px, 100%); display: grid; gap: 18px; justify-items: center; }
 .phone-l { width: 100%; aspect-ratio: 19.5 / 9; border-radius: 40px; background: #050506; padding: 10px; box-shadow: 0 50px 100px -40px rgba(0,0,0,.85), inset 0 0 0 1.5px #3A3A40; }
@@ -509,10 +515,10 @@ button { font-family: inherit; }
       about: "The official virtual campus of President University on Roblox, built with OnBlox Studios. Students and visitors walk around a campus based on the real buildings.",
       work: ['Scripted player movement, world interactions and event systems in Lua.', 'Turned architectural plans into a playable campus with the project leads.', 'Presented it to the Rector before the official release.'],
       facts: [['23,968', 'visits on Roblox'], ['2.5K', 'likes on the launch post']], tools: ['Lua', 'Roblox Studio', 'Team project'], link: ['Play on Roblox ↗', 'https://www.roblox.com/games/116535415852343'], note: 'Real screenshots from Roblox' },
-    { id: 'ecoblox', name: 'EcoBlox Adventure', short: 'EcoBlox', kind: 'Roblox · 2025', role: 'Developer · third-semester final project',
+    { id: 'ecoblox', icon: 'img/ecoblox-logo.jpg', round: true, name: 'EcoBlox Adventure', short: 'EcoBlox', kind: 'Roblox · 2025', role: 'Developer · third-semester final project',
       about: 'An educational Roblox game about the environment. Players sort trash into the right bins, finish eco-friendly quests, and earn in-game money for every correct sort.',
       work: ['Built it from idea to a complete, playable game.', 'Scripted all the game logic, UI and reward system in Lua.'],
-      lessons: ['Small rewards keep players learning.'], tools: ['Lua', 'Roblox Studio', 'Education'], note: 'Try it: sort the trash into the right bin' },
+      facts: [['29.8K', 'views on Roblox Topic Indonesia'], ['1.2K', 'likes on the feature']], lessons: ['Small rewards keep players learning.'], tools: ['Lua', 'Roblox Studio', 'Education'], link: ['Watch on Instagram ↗', 'https://www.instagram.com/reel/DMfWBVkPJBO/'], note: 'Real gameplay, featured by Roblox Topic Indonesia. Tap to play the video.' },
     { id: 'twbp', name: 'The World Between Pieces', short: 'Pieces', kind: 'Game jam · Southeast Asia & Korea', role: 'Game Designer & Programmer · Team',
       about: "A story-driven puzzle game for the biggest jam I've joined. At the showcase, players kept saying the puzzle mechanic was really fun, and we ran a tournament people kept coming back to.",
       work: ['Led game design and wrote code.', 'Built the whole game with my team in the last 24 hours.'],
@@ -543,7 +549,7 @@ button { font-family: inherit; }
   function tagHtml(t) { var sl = LOGOS[t]; return '<span class="tag">' + (sl ? '<img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/' + sl + '.svg" alt="" loading="lazy">' : '') + esc(t) + '</span>'; }
   var SCREENS = {
     'pu-map': '<div class="stack"><div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Roblox — President University Official</span></div><img src="' + IMG1 + '" alt="President University map on Roblox, title screen" onerror="this.remove()"></div><div class="window back"><div class="titlebar"><i></i><i></i><i></i><span>In game</span></div><img src="' + IMG2 + '" alt="President University map on Roblox, in game" onerror="this.parentNode.remove()"></div></div>',
-    ecoblox: '<div class="laptop"><div class="lid"><div class="scr"><div class="eco"><div class="eco-top"><span>EcoBlox</span><span id="eco-coins">0 coins</span></div><div class="trash" id="trash" aria-hidden="true">🍌</div><span class="trash-name" id="trash-name">Banana peel</span><div class="bins"><button class="bin organic" type="button" data-bin="organic">Organic</button><button class="bin plastic" type="button" data-bin="plastic">Plastic</button><button class="bin paper" type="button" data-bin="paper">Paper</button></div><p class="say" id="eco-say" aria-live="polite">Which bin does it go in?</p></div></div></div><div class="base"></div></div>',
+    ecoblox: '<div class="phone reel"><div class="scr"><iframe src="https://www.instagram.com/reel/DMfWBVkPJBO/embed" title="EcoBlox Adventure gameplay reel on Instagram" loading="lazy" allowfullscreen scrolling="no"></iframe></div></div>',
     twbp: '<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>The World Between Pieces</span></div><div class="puzzle-box"><div class="puzzle" id="puzzle" aria-label="Rotation puzzle. Click a piece to turn it."></div><div class="pz-row"><p class="say" id="pz-say" aria-live="polite">Click a piece to turn it.</p><button class="btn small ghost" type="button" id="pz-new">Shuffle</button></div></div></div>',
     galoon: '<div class="watch-band"><div class="watch gal" id="watch" tabindex="0" data-lenis-prevent aria-label="Gal-ooN screenshots. Scroll on the watch to turn the crown and change screens."><img id="g-shot" src="img/galoon-1.jpg" alt="Gal-ooN opening screen: Udin with a galon, inspired by Root Bear"></div></div><div class="g-thumbs" role="group" aria-label="Gal-ooN screens"><button type="button" class="on" data-i="0"><img src="img/galoon-1.jpg" alt="Opening"></button><button type="button" data-i="1"><img src="img/galoon-2.jpg" alt="Pouring"></button><button type="button" data-i="2"><img src="img/galoon-3.jpg" alt="Filters filling"></button><button type="button" data-i="3"><img src="img/galoon-4.jpg" alt="Delivery map"></button></div>',
     pechevre: '<div class="console"><div class="scr"><div class="sea" style="background:url(img/pechevre-port.jpg) center/cover"><img class="start-img" id="pech-title" src="img/pechevre-icon.jpg" alt="Pechevre title screen: Fishing RPG"><span class="boat">Pechevre Port</span><p class="catch-msg" id="f-msg" aria-live="polite">Press A to start</p><div class="reel" id="reel" hidden><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div></div></div><div class="ctrl"><div class="dpad" aria-hidden="true"></div><button class="abtn" type="button" id="f-btn" aria-label="Cast">A</button></div><div class="brand">PECHEVRE · <span id="f-count">CAUGHT 0</span></div></div><div class="log" id="f-log" aria-label="Your catches"></div><div class="maps"><figure><img src="img/pechevre-map1.jpg" alt="Pechevre lake map 1" loading="lazy"><figcaption>Map 1</figcaption></figure><figure><img src="img/pechevre-map2.jpg" alt="Pechevre lake map 2" loading="lazy"><figcaption>Map 2</figcaption></figure></div>',
@@ -563,7 +569,7 @@ button { font-family: inherit; }
     var sw = g.swatches ? '<div class="swatches"><span class="sw"><i style="background:#3F8F55"></i>Mom\'s green</span><span class="sw"><i style="background:#0B0D10"></i>My black</span><span class="sw"><i style="background:#fff"></i>My white</span></div>' : '';
     s.innerHTML = '<span class="bignum" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div class="slide-in"><div class="copy">' +
       '<span class="num">' + String(i + 1).padStart(2, '0') + ' / ' + String(GAMES.length).padStart(2, '0') + ' · ' + esc(g.kind) + '</span>' +
-      (g.icon ? '<div class="title-row"><img class="app-ic" src="' + g.icon + '" alt="' + esc(g.name) + ' app icon"><h2>' + esc(g.name) + '</h2></div>' : '<h2>' + esc(g.name) + '</h2>') + '<p class="role">' + esc(g.role) + '</p>' + facts +
+      (g.icon ? '<div class="title-row"><img class="app-ic' + (g.round ? ' round' : '') + '" src="' + g.icon + '" alt="' + esc(g.name) + ' app icon"><h2>' + esc(g.name) + '</h2></div>' : '<h2>' + esc(g.name) + '</h2>') + '<p class="role">' + esc(g.role) + '</p>' + facts +
       '<p class="about-g">' + esc(g.about) + '</p>' +
       '<h4>What I did</h4><ul>' + g.work.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' + lessons + sw +
       '<div class="tags">' + g.tools.map(tagHtml).join('') + '</div>' +
