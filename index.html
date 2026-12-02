@@ -244,7 +244,7 @@ canvas.game { display: block; width: 100%; height: auto; image-rendering: pixela
   .chapter, .kit, .contact { padding-block: 80px; }
 }
 @media (max-width: 560px) { .nav a:not(:last-child) { display: none; } .hero { padding-block: 110px 90px; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -604,7 +604,8 @@ canvas.game { display: block; width: 100%; height: auto; image-rendering: pixela
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=on/.test(location.search);
+  if (!reduce) document.documentElement.classList.add('motion-on');
   function $(id) { return document.getElementById(id); }
   function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function rand(n) { return Math.floor(Math.random() * n); }
