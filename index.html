@@ -282,6 +282,19 @@ button { font-family: inherit; }
 .watch-mini { padding: 0; overflow: hidden; }
 .watch-mini img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; display: block; }
 
+/* Gal-ooN gallery + Pechevre maps */
+.watch.gal { padding: 0; overflow: hidden; display: block; cursor: pointer; }
+.watch.gal img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 36px; }
+.g-thumbs { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+.g-thumbs button { width: 46px; aspect-ratio: 792 / 968; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s; }
+.g-thumbs button.on { opacity: 1; border-color: var(--sage); }
+.g-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sea .boat { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(340px, 100%); margin-top: 12px; }
+.maps figure { margin: 0; display: grid; gap: 4px; }
+.maps img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.maps figcaption { font: 500 11px var(--mono); color: var(--muted); }
+
 /* Pointe */
 .pointe { position: relative; width: min(620px, 100%); display: grid; gap: 18px; justify-items: center; }
 .phone-l { width: 100%; aspect-ratio: 19.5 / 9; border-radius: 40px; background: #050506; padding: 10px; box-shadow: 0 50px 100px -40px rgba(0,0,0,.85), inset 0 0 0 1.5px #3A3A40; }
@@ -377,7 +390,7 @@ button { font-family: inherit; }
     </div>
     <div class="hero-devices" aria-hidden="true">
       <div class="phone" id="hero-phone"><div class="scr rbx"><div class="status"><span>9:41</span><span>●●●</span></div><div class="rbx-shot"><img src="https://tr.rbxcdn.com/180DAY-d435ff3477c6e5aa6279b066cb169871/768/432/Image/Png/noFilter" alt="" onerror="this.remove()"></div><div class="rbx-info"><b>President University Official</b><span>By OnBlox Studios</span><div class="rbx-stats"><div><b>23,968</b><span>Visits</span></div><div><b>2025</b><span>Created</span></div></div><span class="rbx-play">▶</span><div class="rbx-shot small"><img src="https://tr.rbxcdn.com/180DAY-180345da81f4bf2fcb4440a1653ca35a/768/432/Image/Png/noFilter" alt="" onerror="this.remove()"></div></div></div></div>
-      <div class="watch-mini" id="hero-watch"><img src="img/galoon-icon.jpg" alt=""></div>
+      <div class="watch-mini" id="hero-watch"><img src="img/galoon-2.jpg" alt=""></div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><i></i>SCROLL</div>
@@ -493,14 +506,14 @@ button { font-family: inherit; }
       about: "A story-driven puzzle game for the biggest jam I've joined. At the showcase, players kept saying the puzzle mechanic was really fun, and we ran a tournament people kept coming back to.",
       work: ['Led game design and wrote code.', 'Built the whole game with my team in the last 24 hours.'],
       facts: [['24h', 'to build the final game'], ['1', 'showcase tournament']], lessons: ['Agree on one direction early.', "Let the best idea win, even when it isn't yours."], tools: ['Game design', 'Puzzle', 'Programming'], note: 'Try it: turn the pieces until the world is whole' },
-    { id: 'galoon', icon: 'img/galoon-icon.jpg', name: 'Gal-ooN', short: 'Gal-ooN', kind: 'Apple Watch', role: 'Solo developer',
+    { id: 'galoon', icon: 'img/galoon-appicon.jpg', name: 'Gal-ooN', short: 'Gal-ooN', kind: 'Apple Watch', role: 'Solo developer',
       about: "A water-refill game for Apple Watch. Turn the Digital Crown to pour water into a galon and stop at the line. The hero is based on Udin, who works at my family's water-refill shop and who I call my brother.",
       work: ['Designed and built the whole game around the Digital Crown.', 'Credited the Playdate game Root Bear, which inspired the crank idea.'],
-      lessons: ['Limits spark ideas.', 'The best stories are close to home.'], tools: ['Swift', 'watchOS', 'Digital Crown'], note: 'Try it: scroll on the watch or hold Pour, stop at the line' },
-    { id: 'pechevre', icon: 'img/pechevre-title.jpg', name: 'Pechevre', short: 'Pechevre', kind: 'Game jam · Theme “CAP”', role: 'Programmer · Team',
+      lessons: ['Limits spark ideas.', 'The best stories are close to home.'], tools: ['Swift', 'watchOS', 'Digital Crown'], note: 'Real screenshots. Scroll on the watch (like the Digital Crown) or tap a screen.' },
+    { id: 'pechevre', icon: 'img/pechevre-icon.jpg', name: 'Pechevre', short: 'Pechevre', kind: 'Game jam · Theme “CAP”', role: 'Programmer · Team',
       about: 'A fishing RPG for a jam themed “CAP”, from “capture” and “capek” (tired). Inspired by Pokémon and Fisch, full of jokes like the Messi fish. We came last, and we still laugh about it.',
       work: ['Programmed the game in SpriteKit, my first time using it.', 'Added features and jokes with the team whenever an idea felt fun.'],
-      lessons: ['Plan the architecture first.', 'When the team has fun, it shows in the game.'], tools: ['Swift', 'SpriteKit', 'RPG'], note: 'Try it: press A to cast, then again in the green' },
+      lessons: ['Plan the architecture first.', 'When the team has fun, it shows in the game.'], tools: ['Swift', 'SpriteKit', 'RPG'], note: 'Real art from the game. Press A to start, cast, then reel in the green.' },
     { id: 'bittersweet', name: 'BitterSweet', short: 'BitterSweet', kind: 'Game jam · Theme “chain”', role: 'Programmer, Designer, Writer & Artist · Team of 2',
       about: "A pixel-art story puzzle game, made for my first jam. Ditta runs a candy stand, and a grim stranger demands money she doesn't have. You chain candies to earn it.",
       work: ['Made it with Muhammad Alief Rahman Fardillah. We split the coding and the art.', 'Learned Godot from zero, then cut the game back to a simple core.'],
@@ -521,8 +534,8 @@ button { font-family: inherit; }
     'pu-map': '<div class="stack"><div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Roblox — President University Official</span></div><img src="' + IMG1 + '" alt="President University map on Roblox, title screen" onerror="this.remove()"></div><div class="window back"><div class="titlebar"><i></i><i></i><i></i><span>In game</span></div><img src="' + IMG2 + '" alt="President University map on Roblox, in game" onerror="this.parentNode.remove()"></div></div>',
     ecoblox: '<div class="laptop"><div class="lid"><div class="scr"><div class="eco"><div class="eco-top"><span>EcoBlox</span><span id="eco-coins">0 coins</span></div><div class="trash" id="trash" aria-hidden="true">🍌</div><span class="trash-name" id="trash-name">Banana peel</span><div class="bins"><button class="bin organic" type="button" data-bin="organic">Organic</button><button class="bin plastic" type="button" data-bin="plastic">Plastic</button><button class="bin paper" type="button" data-bin="paper">Paper</button></div><p class="say" id="eco-say" aria-live="polite">Which bin does it go in?</p></div></div></div><div class="base"></div></div>',
     twbp: '<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>The World Between Pieces</span></div><div class="puzzle-box"><div class="puzzle" id="puzzle" aria-label="Rotation puzzle. Click a piece to turn it."></div><div class="pz-row"><p class="say" id="pz-say" aria-live="polite">Click a piece to turn it.</p><button class="btn small ghost" type="button" id="pz-new">Shuffle</button></div></div></div>',
-    galoon: '<div class="watch-band"><div class="watch" id="watch" tabindex="0" data-lenis-prevent aria-label="Apple Watch demo. Scroll on the watch or hold Pour to fill the galon. Stop at the yellow line."><button class="watch-start" type="button" id="g-start" aria-label="Start Gal-ooN"><img src="img/galoon-icon.jpg" alt=""><span>Tap to start</span></button><div class="w-top"><span id="g-count">Galon 0/5</span><span>9:41</span></div><div class="galon"><div class="water" id="water"></div><div class="line" id="line"></div></div><div class="w-msg" id="g-msg" aria-live="polite">Turn the crown to pour</div></div></div><div class="watch-ctrl"><button class="btn" type="button" id="pour">Hold to pour</button></div>',
-    pechevre: '<div class="console"><div class="scr"><div class="sea"><img class="start-img" id="pech-title" src="img/pechevre-title.jpg" alt="Pechevre title screen: Fishing RPG"><span class="boat">⛵ Pechevre Bay</span><p class="catch-msg" id="f-msg" aria-live="polite">Press A to start</p><div class="reel" id="reel" hidden><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div></div></div><div class="ctrl"><div class="dpad" aria-hidden="true"></div><button class="abtn" type="button" id="f-btn" aria-label="Cast">A</button></div><div class="brand">PECHEVRE · <span id="f-count">CAUGHT 0</span></div></div><div class="log" id="f-log" aria-label="Your catches"></div>',
+    galoon: '<div class="watch-band"><div class="watch gal" id="watch" tabindex="0" data-lenis-prevent aria-label="Gal-ooN screenshots. Scroll on the watch to turn the crown and change screens."><img id="g-shot" src="img/galoon-1.jpg" alt="Gal-ooN opening screen: Udin with a galon, inspired by Root Bear"></div></div><div class="g-thumbs" role="group" aria-label="Gal-ooN screens"><button type="button" class="on" data-i="0"><img src="img/galoon-1.jpg" alt="Opening"></button><button type="button" data-i="1"><img src="img/galoon-2.jpg" alt="Pouring"></button><button type="button" data-i="2"><img src="img/galoon-3.jpg" alt="Filters filling"></button><button type="button" data-i="3"><img src="img/galoon-4.jpg" alt="Delivery map"></button></div>',
+    pechevre: '<div class="console"><div class="scr"><div class="sea" style="background:url(img/pechevre-port.jpg) center/cover"><img class="start-img" id="pech-title" src="img/pechevre-icon.jpg" alt="Pechevre title screen: Fishing RPG"><span class="boat">Pechevre Port</span><p class="catch-msg" id="f-msg" aria-live="polite">Press A to start</p><div class="reel" id="reel" hidden><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div></div></div><div class="ctrl"><div class="dpad" aria-hidden="true"></div><button class="abtn" type="button" id="f-btn" aria-label="Cast">A</button></div><div class="brand">PECHEVRE · <span id="f-count">CAUGHT 0</span></div></div><div class="log" id="f-log" aria-label="Your catches"></div><div class="maps"><figure><img src="img/pechevre-map1.jpg" alt="Pechevre lake map 1" loading="lazy"><figcaption>Map 1</figcaption></figure><figure><img src="img/pechevre-map2.jpg" alt="Pechevre lake map 2" loading="lazy"><figcaption>Map 2</figcaption></figure></div>',
     bittersweet: '<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>BitterSweet — Godot</span></div><div class="stand"><p class="story" id="bs-story" aria-live="polite">A stranger wants Rp 100 from Ditta\'s candy stand. Click 2 or more touching candies of the same color.</p><div class="grid6" id="candies" aria-label="Candy grid"></div><div class="debt"><i id="debt"></i></div><div class="bs-row"><span class="score" id="bs-money">Rp 0 / 100</span><button class="btn small" type="button" id="bs-new">New board</button></div></div></div>',
     emotipet: '<div class="phone"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><div class="pet-app"><h5>EmotiPet</h5><div class="pet-stage"><div class="pet-face" id="pet" role="img" aria-label="Pet showing the selected mood"><span class="animal">🐶</span><span class="bubble" id="pet-mood">😊</span></div></div><div class="moods" role="group" aria-label="Pick a mood"><button class="mood" type="button" data-mood="happy" aria-pressed="true">😊 Happy</button><button class="mood" type="button" data-mood="sad" aria-pressed="false">😢 Sad</button><button class="mood" type="button" data-mood="angry" aria-pressed="false">😠 Angry</button><button class="mood" type="button" data-mood="surprised" aria-pressed="false">😮 Surprised</button></div><p class="say" id="mood-note" aria-live="polite">Happy: ears up, tail wagging.</p></div></div></div>',
     momsaidso: '<div class="ipad"><div class="scr"><div class="board"><span class="board-title">Today\'s chores</span><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Mop the floor</span><span class="lvl">LV 1</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Wash the dishes</span><span class="lvl">LV 2</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Water the plants</span><span class="lvl">LV 3</span></button><div class="meter" role="progressbar" aria-label="Chores done" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meter"></i></div><p class="say" id="mom-says" aria-live="polite">Mom is waiting…</p></div></div></div>'
@@ -713,27 +726,16 @@ button { font-family: inherit; }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); var u = cv.toDataURL(); pieces.forEach(function (b) { b.style.backgroundImage = 'url(' + u + ')'; }); });
   })();
 
-  /* ---------- Gal-ooN ---------- */
+  /* ---------- Gal-ooN (real screenshots) ---------- */
   (function () {
-    var level = 0, target = 75, count = 0, idle = null, locked = false, watch = $('watch');
-    function newGalon() { level = 0; target = 62 + rand(25); $('line').style.bottom = target + '%'; draw(); locked = false; }
-    function draw() { $('water').style.height = Math.min(level, 100) + '%'; $('g-count').textContent = 'Galon ' + count + '/5'; }
-    function msg(t) { $('g-msg').textContent = t; }
-    function add(n) { if (locked) return; level += n; draw(); watch.classList.add('spin'); if (level >= 100) { locked = true; msg('Spilled! Try again'); setTimeout(newGalon, 900); return; } clearTimeout(idle); idle = setTimeout(judge, 450); }
-    function judge() {
-      watch.classList.remove('spin'); if (locked || level === 0) return; var d = level - target;
-      if (Math.abs(d) <= 4) { locked = true; count++; draw(); if (count === 5) { msg('5 galons! Off to the kampung…'); count = 0; setTimeout(function () { draw(); msg('Delivered! Next round'); newGalon(); }, 1600); } else { msg('Perfect!'); setTimeout(function () { msg('Turn the crown to pour'); newGalon(); }, 700); } }
-      else if (d > 4) { locked = true; msg('Too much! Over the line'); setTimeout(newGalon, 900); } else msg('Keep pouring…');
-    }
-    var gs = $('g-start'); function startG() { if (gs && !gs.hidden) { gs.hidden = true; } }
-    gs.addEventListener('click', startG);
-    watch.addEventListener('wheel', function (e) { startG(); e.preventDefault(); e.stopPropagation(); add(Math.max(0.6, Math.min(Math.abs(e.deltaY) / 30, 3))); }, { passive: false });
-    watch.addEventListener('keydown', function (e) { if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); add(2); } });
-    var pb = $('pour'), timer = null;
-    function start(e) { e.preventDefault(); startG(); if (timer) return; timer = setInterval(function () { add(1.2); }, 40); }
-    function stop() { clearInterval(timer); timer = null; }
-    pb.addEventListener('pointerdown', start); pb.addEventListener('pointerup', stop); pb.addEventListener('pointerleave', stop); pb.addEventListener('pointercancel', stop);
-    newGalon();
+    var shots = [['img/galoon-1.jpg', 'Opening screen: Udin with a galon, inspired by Root Bear'], ['img/galoon-2.jpg', 'Pouring: Mbak Rina orders 19 litres for Rp 7.000'], ['img/galoon-3.jpg', 'Filters filling before the next pour'], ['img/galoon-4.jpg', 'Delivering galons through the kampung map']];
+    shots.forEach(function (x) { var im = new Image(); im.src = x[0]; });
+    var i = 0, img = $('g-shot'), watch = $('watch'), thumbs = all('.g-thumbs button'), lock = 0;
+    function show(n) { i = (n + shots.length) % shots.length; img.src = shots[i][0]; img.alt = shots[i][1]; thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); watch.classList.add('spin'); setTimeout(function () { watch.classList.remove('spin'); }, 300); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.96)', 'scale(1)'] }, { duration: 0.35 }); }
+    watch.addEventListener('wheel', function (e) { e.preventDefault(); e.stopPropagation(); var now = Date.now(); if (now - lock < 450) return; lock = now; show(i + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
+    watch.addEventListener('keydown', function (e) { if (e.code === 'ArrowDown' || e.code === 'ArrowRight') { e.preventDefault(); show(i + 1); } if (e.code === 'ArrowUp' || e.code === 'ArrowLeft') { e.preventDefault(); show(i - 1); } });
+    watch.addEventListener('click', function () { show(i + 1); });
+    thumbs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.i); }); });
   })();
 
   /* ---------- Pechevre ---------- */
