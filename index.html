@@ -316,10 +316,12 @@ button { font-family: inherit; }
 .board-title { display: flex; align-items: center; gap: 12px; }
 .board-logo { width: 40px; height: 40px; border-radius: 10px; }
 
-.ipad.portrait { width: min(380px, 50vh, 100%); aspect-ratio: 3 / 4; padding: 14px; }
+.ipad.portrait { width: min(360px, 44vh, 100%); aspect-ratio: 3 / 4; padding: 14px; }
 .ipad.portrait .scr { background: #0E1A24; }
 .ipad.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#tw-thumbs button { width: 58px; }
+#tw-thumbs { flex-wrap: nowrap; gap: 6px; }
+#tw-thumbs button { width: 44px; }
+#tw-thumbs button span { display: none; }
 #tw-thumbs button img { aspect-ratio: 3 / 4; }
 
 /* Pointe */
@@ -531,7 +533,7 @@ button { font-family: inherit; }
       work: ['Built it from idea to a complete, playable game.', 'Scripted all the game logic, UI and reward system in Lua.'],
       facts: [['29.8K', 'views on Roblox Topic Indonesia'], ['1.2K', 'likes on the feature']], lessons: ['Small rewards keep players learning.'], tools: ['Lua', 'Roblox Studio', 'Education'], link: ['Watch on Instagram ↗', 'https://www.instagram.com/reel/DMfWBVkPJBO/'], note: 'Real gameplay, featured by Roblox Topic Indonesia. Tap to play the video.' },
     { id: 'twbp', icon: 'img/twbp-icon.jpg', name: 'The World Between Pieces', short: 'Pieces', kind: 'Game jam · iPad · Southeast Asia & Korea', role: 'Coder · Team of 5',
-      about: "A cozy puzzle adventure for iPad: help Arthur find the edge of his world. Rotate and place tetromino map tiles, match the edges, and build up the village. “Move one piece. Change everything.” Made for the biggest jam I've joined, and showcased at a public playtest where people kept coming back to our tournament.",
+      about: "A cozy iPad puzzle adventure: help Arthur find the edge of his world by rotating tetromino map tiles, matching edges and building the village. “Move one piece. Change everything.” Showcased at a public playtest, where people kept coming back to our tournament.",
       work: ['Coded the game in SpriteKit with Alief and Daffa, with art by Hano and game design by Royyan.', 'Built tile rotation, edge matching and building placement.', 'Pushed through endless pivots and shipped the whole game in the final 24 hours.'],
       facts: [['4 days', 'to build it'], ['5', 'people on the team']], lessons: ['Agree on one direction early.', "Let the best idea win, even when it isn't yours."], tools: ['Swift', 'SpriteKit', 'iPad'], note: 'Real screenshots from the game. Tap a screen to look around.' },
     { id: 'galoon', icon: 'img/galoon-appicon.jpg', name: 'Gal-ooN', short: 'Gal-ooN', kind: 'Apple Watch', role: 'Solo developer',
