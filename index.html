@@ -155,7 +155,8 @@ button { font-family: inherit; }
 .photo .tag { position: absolute; left: 16px; bottom: 16px; background: rgba(13,13,15,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; }
 
 /* Horizontal games */
-.hscroll { position: relative; height: 100svh; overflow: hidden; background: var(--bg); border-top: 1px solid var(--line); }
+.hwrap { position: relative; }
+.hscroll { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); border-top: 1px solid var(--line); }
 .h-track { display: flex; height: 100%; width: max-content; will-change: transform; }
 .slide { position: relative; width: 100vw; height: 100%; flex: none; display: grid; align-items: center; padding: 96px max(48px, 6vw) 110px; overflow: hidden; }
 .slide + .slide { border-left: 1px solid var(--line); }
@@ -393,7 +394,8 @@ button { font-family: inherit; }
   .hero-devices .phone { width: 200px; right: 6%; }
   .kit-grid { grid-template-columns: minmax(0, 1fr); }
   .about, .kit { padding-block: 100px; }
-  .hscroll { height: auto; overflow: visible; }
+  .hwrap { height: auto !important; }
+  .hscroll { position: relative; height: auto; overflow: visible; }
   .h-track { display: block; width: auto; }
   .slide { width: auto; height: auto; padding: 90px max(24px, env(safe-area-inset-left, 0px)); }
   .slide + .slide { border-left: 0; border-top: 1px solid var(--line); }
@@ -473,6 +475,7 @@ button { font-family: inherit; }
   </div>
 </section>
 
+<div class="hwrap" id="hwrap">
 <section class="hscroll" id="games" aria-label="Games">
   <div class="h-track" id="track">
     <div class="slide intro-slide gutter">
@@ -489,6 +492,7 @@ button { font-family: inherit; }
   </div>
   <div class="h-ui" aria-hidden="false"><div class="h-bar"><i id="hbar"></i></div><div class="h-names" id="hnames"></div></div>
 </section>
+</div>
 
 <section class="kit gutter" id="toolkit">
   <div class="wrap">
@@ -672,24 +676,29 @@ button { font-family: inherit; }
     G.to('.hero-devices', { y: -260, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
     $('top').addEventListener('pointermove', function (e) { var dx = e.clientX / innerWidth - 0.5, dy = e.clientY / innerHeight - 0.5; G.to('.hero-devices', { rotationY: dx * 12, rotationX: -dy * 8, duration: 0.8, ease: 'power3.out' }); });
     // about
-    G.from('.about-copy > *', { y: 40, opacity: 0.1, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#about', start: 'top 70%' } });
-    G.from('.photo', { scale: 0.75, rotate: -5, opacity: 0.1, duration: 1.4, ease: 'power4.out', scrollTrigger: { trigger: '#about', start: 'top 70%' } });
+    G.from('.about-copy > *', { y: 40, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#about', start: 'top 70%' } });
+    G.from('.photo', { scale: 0.8, rotate: -5, duration: 1.4, ease: 'power4.out', scrollTrigger: { trigger: '#about', start: 'top 70%' } });
     G.fromTo('#about-img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true } });
     // horizontal pinned games (desktop)
+    var mmCleanup = [];
     mm.add('(min-width: 901px)', function () {
-      var dist = function () { return track.scrollWidth - innerWidth; };
+      var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
+      var wrap = $('hwrap');
+      function sizeWrap() { wrap.style.height = (innerHeight + dist()) + 'px'; }
+      sizeWrap(); ST.addEventListener('refreshInit', sizeWrap);
       var btns = all('button', names);
-      var hz = G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '#games', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+      var hz = G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true,
         onUpdate: function (self) { $('hbar').style.width = (self.progress * 100) + '%'; var idx = Math.round(self.progress * (slides.length - 1)); btns.forEach(function (b) { b.classList.toggle('on', +b.dataset.i === idx); }); } } });
       btns.forEach(function (b) { b.addEventListener('click', function () { var st = hz.scrollTrigger, p = +b.dataset.i / (slides.length - 1); goTo(st.start + p * (st.end - st.start)); }); });
       all('#collage a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var st = hz.scrollTrigger, p = +a.dataset.slide / (slides.length - 1); goTo(st.start + p * (st.end - st.start)); }); });
-      G.from('#collage a', { y: 80, opacity: 0, scale: 0.6, stagger: { each: 0.06, from: 'random' }, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: '#games', start: 'top 70%' } });
+      G.from('#collage a', { y: 80, scale: 0.6, stagger: { each: 0.06, from: 'random' }, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: '#games', start: 'top 70%' } });
+      mmCleanup.push(function () { wrap.style.height = ''; ST.removeEventListener('refreshInit', sizeWrap); });
       all('#collage a').forEach(function (a, i) { G.to(a.querySelector('img'), { y: (i % 2 ? 8 : -8), duration: 2.4 + (i % 3) * 0.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * 0.15 }); });
       slides.forEach(function (s, i) {
         var dev = s.querySelector('.device'), gh = s.querySelector('.bignum'), copy = s.querySelectorAll('.copy > *, .intro-slide .slide-in > div > *');
         if (dev) G.fromTo(dev, { x: 110, rotate: 2 }, { x: -110, rotate: -2, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
         if (gh) G.fromTo(gh, { xPercent: 60 }, { xPercent: -60, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
-        if (i > 0) G.from(copy, { y: 50, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left 65%', toggleActions: 'play none none reverse' } });
+        if (i > 0) G.from(copy, { y: 50, stagger: 0.05, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, containerAnimation: hz, start: 'left 65%', toggleActions: 'play none none reverse' } });
       });
     });
     // keep every slide inside the screen: scale down any slide that is taller than the space above the progress bar
@@ -699,9 +708,10 @@ button { font-family: inherit; }
     }
     fitSlides(); addEventListener('resize', function () { clearTimeout(window.__fit); window.__fit = setTimeout(function () { fitSlides(); ST.refresh(); }, 200); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitSlides(); ST.refresh(); });
-    addEventListener('load', fitSlides);
+    addEventListener('load', function () { fitSlides(); ST.refresh(); setTimeout(function () { fitSlides(); ST.refresh(); }, 1200); });
+    all('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { clearTimeout(window.__imgr); window.__imgr = setTimeout(function () { ST.refresh(); }, 300); }); });
     mm.add('(max-width: 900px)', function () {
-      slides.forEach(function (s) { G.from(s.querySelectorAll('.copy > *, .device'), { y: 40, opacity: 0.1, stagger: 0.06, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 75%' } }); });
+      slides.forEach(function (s) { G.from(s.querySelectorAll('.copy > *, .device'), { y: 40, stagger: 0.06, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 75%' } }); });
     });
     // headings word by word
     all('h2.split').forEach(function (h) {
@@ -709,8 +719,8 @@ button { font-family: inherit; }
       h.innerHTML = html.trim().split(/\s+/).map(function (w) { var em = /\u0001|\u0002/.test(w); w = w.replace(/[\u0001\u0002]/g, ''); return '<span class="w"><span class="wi">' + (em ? '<em>' + w + '</em>' : w) + '</span></span>'; }).join(' ');
       G.from(h.querySelectorAll('.wi'), { yPercent: 115, rotate: 5, duration: 1.1, stagger: 0.07, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
     });
-    G.from('.kit-col', { y: 50, opacity: 0.1, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#toolkit', start: 'top 70%' } });
-    G.from('#contact .wrap > *:not(h2)', { y: 40, opacity: 0.1, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#contact', start: 'top 75%' } });
+    G.from('.kit-col', { y: 50, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#toolkit', start: 'top 70%' } });
+    G.from('#contact .wrap > *:not(h2)', { y: 40, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#contact', start: 'top 75%' } });
     addEventListener('load', function () { ST.refresh(); });
   }
 
