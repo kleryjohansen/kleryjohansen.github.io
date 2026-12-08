@@ -306,6 +306,10 @@ button { font-family: inherit; }
 .g-thumbs.land button img { aspect-ratio: 2622 / 1206; border-radius: 8px; border: 2px solid transparent; }
 .g-thumbs.land button.on img { border-color: var(--sage); }
 .g-thumbs.land button span { font: 500 11px var(--mono); color: var(--muted); }
+#bs-thumbs button img { aspect-ratio: 2000 / 1243; }
+.bs-win { width: min(620px, 100%); }
+.bs-win .scr { aspect-ratio: 2000 / 1243; background: #000; }
+.bs-win .scr img { width: 100%; height: 100%; object-fit: cover; }
 .bs-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 14px; align-items: end; }
 .ditta { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
 .bs-right { display: grid; gap: 10px; min-width: 0; }
@@ -661,7 +665,7 @@ button { font-family: inherit; }
     { id: 'bittersweet', icon: 'img/bittersweet-logo.jpg', name: 'BitterSweet', short: 'BitterSweet', kind: 'Game jam · Theme “chain”', role: 'Programmer, Designer, Writer & Artist · Team of 2',
       about: "A story puzzle game made in Godot for my first jam. Ditta runs a humble candy stand and falls into debt. Draw chains of matching candies to fill each customer's jar and earn the money, over 30 stages with a boss at stages 10, 20 and 30.",
       work: ['Made it with Muhammad Alief Rahman Fardillah. We split the coding and the art.', 'Built the level map, the 30 stages, the retry panel and the live character.', 'Learned Godot from zero, then cut the game back to a simple core.'],
-      lessons: ['Simplify when things get messy.'], tools: ['Godot', 'Pixel art', 'Story'], link: ['View on GitHub ↗', 'https://github.com/malivee/BitterSweet'], note: 'A small web sketch of the chain idea, with real art from the game: Ditta and the stage maps.' },
+      lessons: ['Simplify when things get messy.'], tools: ['Godot', 'Pixel art', 'Story'], link: ['View on GitHub ↗', 'https://github.com/malivee/BitterSweet'], note: 'Real screenshots from the game. Tap a screen.' },
     { id: 'emotipet', icon: 'img/emotipet-logo.svg', name: 'EmotiPet', short: 'EmotiPet', kind: 'Swift Student Challenge · 2026', role: 'Solo developer',
       about: 'A virtual pet that reacts to how you feel. The pet copies your mood, the background changes to match, and mini-games help you work through bad moods.',
       work: ['Used the Vision framework to detect 7 emotions from facial landmarks in real time.', 'Animated ears and tail, and added lip-synced voice lines.'],
@@ -680,7 +684,7 @@ button { font-family: inherit; }
     twbp: '<div class="pointe"><div class="ipad portrait"><div class="scr"><img id="tw-shot" src="img/twbp-01-title.jpg" alt="TWBP title screen with Start Adventure"></div></div><div class="g-thumbs land" id="tw-thumbs" role="group" aria-label="The World Between Pieces screens"></div></div>',
     galoon: '<div class="watch-band"><div class="watch gal" id="watch" tabindex="0" data-lenis-prevent aria-label="Gal-ooN screenshots. Scroll on the watch to turn the crown and change screens."><img id="g-shot" src="img/galoon-1.jpg" alt="Gal-ooN opening screen: Udin with a galon, inspired by Root Bear"></div></div><div class="g-thumbs" id="g-thumbs" role="group" aria-label="Gal-ooN screens"><button type="button" class="on" data-i="0"><img src="img/galoon-1.jpg" alt="Opening"></button><button type="button" data-i="1"><img src="img/galoon-2.jpg" alt="Pouring"></button><button type="button" data-i="2"><img src="img/galoon-3.jpg" alt="Filters filling"></button><button type="button" data-i="3"><img src="img/galoon-4.jpg" alt="Delivery map"></button></div>',
     pechevre: '<div class="pointe"><div class="phone-l"><div class="scr"><img id="pv-shot" src="img/pechevre-title.jpg" alt="Pechevre title screen: a boat on the lake, Tap screen to start"></div></div><div class="g-thumbs land" id="pv-thumbs" role="group" aria-label="Pechevre screens"></div></div>',
-    bittersweet: '<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>BitterSweet — Godot</span></div><div class="stand"><div class="bs-grid"><img class="ditta" src="img/bittersweet-ditta.png" alt="Ditta, the main character of BitterSweet"><div class="bs-right"><p class="story" id="bs-story" aria-live="polite">Ditta needs $100 to pay her debt. Click 2 or more touching candies of the same color.</p><div class="grid6" id="candies" aria-label="Candy grid"></div></div></div><div class="debt"><i id="debt"></i></div><div class="bs-row"><span class="score" id="bs-money">$0 / $100</span><button class="btn small" type="button" id="bs-new">New board</button></div></div></div><div class="maps"><figure><img src="img/bittersweet-map-town.jpg" alt="BitterSweet level map: a road through town" loading="lazy"><figcaption>Level map</figcaption></figure><figure><img src="img/bittersweet-map-city.jpg" alt="BitterSweet level map: a road through the city at night" loading="lazy"><figcaption>City map</figcaption></figure></div>',
+    bittersweet: '<div class="pointe"><div class="window bs-win"><div class="titlebar"><i></i><i></i><i></i><span>BitterSweet — Godot</span></div><div class="scr"><img id="bs-shot" src="img/bittersweet-stage1.jpg" alt="BitterSweet stage 1: Money $0 / $2500, Moves 18, Ditta and a customer beside the candy board and jar"></div></div><div class="g-thumbs land" id="bs-thumbs" role="group" aria-label="BitterSweet screens"></div></div>',
     emotipet: '<div class="pointe"><div class="phone-l"><div class="scr"><img id="ep-shot" src="img/emotipet-kitchen.jpg" alt="EmotiPet kitchen: Bobby the dog says Hi! I am ready to play!"></div></div><div class="g-thumbs land" id="ep-thumbs" role="group" aria-label="EmotiPet screens"></div></div>',
     momsaidso: '<div class="ipad"><div class="scr"><div class="board"><span class="board-title"><img class="board-logo" src="img/momsaidso-logo.svg" alt="">Today\'s chores</span><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Mop the floor</span><span class="lvl">LV 1</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Wash the dishes</span><span class="lvl">LV 2</span></button><button class="chore" type="button" aria-pressed="false"><span class="box"></span><span class="name">Water the plants</span><span class="lvl">LV 3</span></button><div class="meter" role="progressbar" aria-label="Chores done" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="meter"></i></div><p class="say" id="mom-says" aria-live="polite">Mom is waiting…</p></div></div></div>'
   };
@@ -886,7 +890,7 @@ button { font-family: inherit; }
       line: 'A story puzzle game in Godot: draw chains of candies to fill customers\' jars and pay off Ditta\'s debt, across 30 stages and three bosses.',
       role: 'Programmer, game designer, writer & artist', team: 'Team of 2 · with Muhammad Alief Rahman Fardillah', timeline: 'Game jam · June 3–6, 2026', status: 'Jam build · source on GitHub',
       tools: ['Godot 4', 'GDScript', 'Pixel art', 'Story'],
-      media: [['img/bittersweet-logo.jpg', 'Title logo'], ['img/bittersweet-map-town.jpg', 'Level map through town'], ['img/bittersweet-map-city.jpg', 'City map at night'], ['img/bittersweet-board-bg.jpg', 'Board background for stages 1–10'], ['img/bittersweet-ditta.png', 'Ditta, the main character'], ['img/bittersweet-cakehouse.png', 'Cake house art']],
+      media: [['img/bittersweet-stage1.jpg', 'Stage 1: fill the jar to reach the money target'], ['img/bittersweet-map.jpg', 'Level map, stages 11–20'], ['img/bittersweet-story.jpg', 'Opening cutscene'], ['img/bittersweet-logo.jpg', 'Title logo'], ['img/bittersweet-map-city.jpg', 'City map at night'], ['img/bittersweet-ditta.png', 'Ditta, the main character']],
       links: [['View on GitHub', 'https://github.com/malivee/BitterSweet']], noLink: '',
       goal: 'Make the player feel the weight of the story while playing: matching candies should feel like scrambling to keep your head above water.',
       features: [['Chain drawing', 'Draw a line through matching candies. They fill the customer\'s jar, and a full jar pays. Each stage has a money target and a move limit.'], ['Special candies and obstacles', 'Magic candy, rainbow bombs and rainbow stripes, against rocks, X-marks and sea mines.'], ['30 stages, 3 bosses', 'A level map with a different customer for each world, and bosses at stages 10, 20 and 30.'], ['Story scenes', 'Cutscenes before and after the boss stages, win and lose screens with retry, and saved high scores.']],
@@ -1086,23 +1090,11 @@ button { font-family: inherit; }
     shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
   })();
 
-  /* ---------- BitterSweet ---------- */
+  /* ---------- BitterSweet (real screenshots) ---------- */
   (function () {
-    var N = 6, grid = [], money = 0, box = $('candies');
-    for (var i = 0; i < N * N; i++) { var b = document.createElement('button'); b.type = 'button'; b.className = 'candy'; b.dataset.i = i; box.appendChild(b); }
-    var cells = all('.candy', box);
-    function render() { cells.forEach(function (b, i) { b.className = 'candy c' + grid[i]; b.setAttribute('aria-label', ['Pink', 'Yellow', 'Sage', 'Lilac'][grid[i]] + ' candy'); }); $('debt').style.width = Math.min(money, 100) + '%'; $('bs-money').textContent = '$' + Math.min(money, 100) + ' / $100'; }
-    function fresh() { for (var i = 0; i < N * N; i++) grid[i] = rand(4); }
-    function group(i) { var col = grid[i], seen = {}, stack = [i], out = []; while (stack.length) { var k = stack.pop(); if (seen[k]) continue; seen[k] = 1; if (grid[k] !== col) continue; out.push(k); var x = k % N, y = Math.floor(k / N); if (x > 0) stack.push(k - 1); if (x < N - 1) stack.push(k + 1); if (y > 0) stack.push(k - N); if (y < N - 1) stack.push(k + N); } return out; }
-    function collapse(gone) { for (var x = 0; x < N; x++) { var col = []; for (var y = N - 1; y >= 0; y--) { var k = y * N + x; if (gone.indexOf(k) < 0) col.push(grid[k]); } while (col.length < N) col.push(rand(4)); for (var y2 = N - 1, j = 0; y2 >= 0; y2--, j++) grid[y2 * N + x] = col[j]; } }
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('.candy'); if (!b || money >= 100) return; var g = group(+b.dataset.i), s = $('bs-story');
-      if (g.length < 2) { s.textContent = 'That candy has no match next to it. Find a chain of 2 or more.'; return; }
-      money += g.length * g.length; collapse(g); render();
-      s.textContent = money >= 100 ? 'Ditta pays the debt. The stand is safe… for today.' : 'Chain of ' + g.length + '! +$' + (g.length * g.length) + '. Keep going.';
-    });
-    $('bs-new').addEventListener('click', function () { money = 0; fresh(); render(); $('bs-story').textContent = 'Ditta needs $100 to pay her debt. Click 2 or more touching candies of the same color.'; });
-    fresh(); render();
+    var shots = [['img/bittersweet-stage1.jpg', 'Stage 1', 'BitterSweet stage 1: Money $0 / $2500, Moves 18, Ditta and a customer beside the candy board and jar'], ['img/bittersweet-map.jpg', 'Level map', 'Level map for stages 11 to 20, with the boss waiting at stage 20'], ['img/bittersweet-story.jpg', 'Story', 'Opening cutscene: Ditta was working quietly at her humble candy stand when a woman suddenly approached with terrible news.']];
+    var img = $('bs-shot'), box = $('bs-thumbs');
+    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
   })();
 
   /* ---------- EmotiPet (real screenshots) ---------- */
