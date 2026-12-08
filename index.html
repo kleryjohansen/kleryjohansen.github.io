@@ -470,6 +470,34 @@ button { font-family: inherit; }
 }
 @media (max-width: 760px) { .nav, .motion-btn { display: none; } .bar .wrap { grid-template-columns: 1fr auto; } }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) * { transition: none !important; animation: none !important; } }
+
+/* ---------- One shape system ----------
+   Buttons are chunky game keys: 12px corners, a solid edge underneath, lift on hover, press down on click.
+   Tags, chips and labels are flat with 8px corners. Cards use 16px. */
+:root { --r-key: 12px; --r-chip: 8px; --r-card: 16px; }
+.btn, .pt-snap, .cs-back { --edge: #8E8E96; border-radius: var(--r-key); box-shadow: 0 4px 0 var(--edge); transform: translateY(0); transition: transform .12s ease-out, box-shadow .12s ease-out, background .2s, color .2s, border-color .2s; }
+.btn { padding: 12px 22px; letter-spacing: -.005em; }
+.btn:hover { --edge: #4F6E57; transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge); }
+.btn:active, .pt-snap:active, .cs-back:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+.btn.ghost, .cs-back { --edge: var(--line); background: var(--bg); border: 1.5px solid var(--line); }
+.btn.ghost:hover, .cs-back:hover { --edge: #3C5442; background: var(--bg); border-color: var(--sage); color: var(--sage); }
+.btn.small { padding: 7px 14px; box-shadow: 0 3px 0 var(--edge); }
+.btn.small:hover { box-shadow: 0 4px 0 var(--edge); }
+.btn:disabled { transform: none; box-shadow: none; }
+.pt-snap { --edge: #4F6E57; }
+.pt-snap:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge); }
+.btn:focus-visible, .pt-snap:focus-visible, .cs-back:focus-visible, .item:focus-visible, .nav a:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.nav { border-radius: 14px; } .nav a { border-radius: 10px; }
+.tag, .item, .cs-nolink { border-radius: var(--r-chip); }
+.tag { font: 500 12px var(--mono); letter-spacing: .02em; background: var(--surface); padding: 5px 11px; }
+.tag:first-child { background: var(--surface); color: var(--text); border-color: var(--line); }
+.tag:first-child .logo-ic { filter: invert(1); }
+.item { transition: border-color .2s, background .2s, transform .12s; }
+.item:active { transform: translateY(2px); }
+.cs-feat { border-radius: var(--r-card); }
+.rbx-play { font-size: 0; box-shadow: 0 3px 0 #1F5A40; }
+.rbx-play::after { content: ""; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px; }
+.g-thumbs.land button img { border-radius: var(--r-chip); }
 </style>
 </head>
 <body>
@@ -495,7 +523,7 @@ button { font-family: inherit; }
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">Klery Johansen Silalahi · Game developer · Indonesia</p>
-      <h1 id="hero-h" style="margin-top:20px"><span class="w"><span class="wi">I</span></span> <span class="w"><span class="wi">make</span></span> <span class="w"><span class="wi">games</span></span> <span class="w"><span class="wi">about</span></span> <span class="w"><span class="wi"><em>home.</em></span></span></h1>
+      <h1 id="hero-h" style="margin-top:20px"><span class="w"><span class="wi">I</span></span> <span class="w"><span class="wi">make</span></span> <span class="w"><span class="wi">games</span></span> <span class="w"><span class="wi">from</span></span> <span class="w"><span class="wi"><em>everything.</em></span></span></h1>
       <p class="sub">My campus, my mom's chores, my family's water-refill shop. I script Roblox games in Lua, build Apple games in Swift, and join game jams to learn new engines.</p>
       <div class="cta"><a class="btn" href="#games" data-scroll>See my games</a><a class="btn ghost" href="#contact" data-scroll>Contact me</a></div>
     </div>
