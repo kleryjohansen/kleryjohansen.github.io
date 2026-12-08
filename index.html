@@ -944,7 +944,7 @@ button { font-family: inherit; }
   }
 
   (function () {
-    var box = $('case'), body = $('case-body'), lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap'), openId = null, lastFocus = null;
+    var box = $('case'), body = $('case-body'), lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap'), openId = null, lastFocus = null, closing = null;
     function reveal() {
       var els = all('.rv', body);
       if (!anim) return;
@@ -964,6 +964,7 @@ button { font-family: inherit; }
         else render(id);
         return;
       }
+      if (closing) { try { closing.stop(); } catch (e) {} closing = null; box.style.clipPath = ''; }
       lastFocus = document.activeElement;
       render(id);
       box.hidden = false; document.documentElement.classList.add('case-open');
@@ -976,8 +977,8 @@ button { font-family: inherit; }
       openId = null;
       if (push) history.pushState(null, '', location.pathname);
       document.title = "Klery's Games";
-      function done() { box.hidden = true; document.documentElement.classList.remove('case-open'); body.innerHTML = ''; if (lenis) lenis.start(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
-      if (anim) M.animate(box, { clipPath: ['inset(0% 0% 0% 0% round 0px)', 'inset(100% 0% 0% 0% round 32px)'] }, { duration: 0.55, ease: [0.7, 0, 0.2, 1] }).then(done); else done();
+      function done() { closing = null; if (openId) return; box.hidden = true; document.documentElement.classList.remove('case-open'); body.innerHTML = ''; if (lenis) lenis.start(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+      if (anim) { closing = M.animate(box, { clipPath: ['inset(0% 0% 0% 0% round 0px)', 'inset(100% 0% 0% 0% round 32px)'] }, { duration: 0.55, ease: [0.7, 0, 0.2, 1] }); closing.then(done); } else done();
     }
     function sync() { var m = location.hash.match(/^#case-([a-z0-9-]+)$/); if (m && CASES[m[1]]) open(m[1], false); else close(false); }
     addEventListener('popstate', sync); addEventListener('hashchange', sync);
