@@ -498,6 +498,21 @@ button { font-family: inherit; }
 .rbx-play { font-size: 0; box-shadow: 0 3px 0 #1F5A40; }
 .rbx-play::after { content: ""; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px; }
 .g-thumbs.land button img { border-radius: var(--r-chip); }
+
+/* ---------- Motion polish ---------- */
+:root { --ease-out: cubic-bezier(.2,.8,.2,1); }
+.g-thumbs.land button { transition: opacity .3s var(--ease-out); }
+.g-thumbs.land button img { transition: transform .35s var(--ease-out), border-color .25s, box-shadow .35s var(--ease-out); }
+.g-thumbs.land button:hover { opacity: .9; }
+.g-thumbs.land button:hover img { transform: translateY(-3px); }
+.g-thumbs.land button.on img { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(132,169,140,.7); }
+.kit-col { border-radius: var(--r-card); }
+.kit-col, .cs-feat { position: relative; isolation: isolate; transition: border-color .3s var(--ease-out), transform .35s var(--ease-out); }
+.kit-col::before, .cs-feat::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(132,169,140,.16), transparent 65%); opacity: 0; transition: opacity .35s var(--ease-out); }
+.kit-col:hover::before, .cs-feat:hover::before { opacity: 1; }
+.kit-col:hover { border-color: #3A3A40; }
+.nav a { transition: color .25s var(--ease-out), background .25s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) .kit-col::before, html:not(.motion-on) .cs-feat::before { display: none; } }
 </style>
 </head>
 <body>
@@ -629,6 +644,22 @@ button { font-family: inherit; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var M = window.Motion || null, G = window.gsap || null, ST = window.ScrollTrigger || null;
   var anim = !!(M && M.animate && !reduce);
+  var EASE = [0.2, 0.8, 0.2, 1];
+  /* Screenshot change: quick fade out, then a soft blur-in, and the device gives a small bump. */
+  function swapShot(img, src, alt) {
+    if (img.getAttribute('src') === src) return;
+    if (!anim) { img.src = src; img.alt = alt; return; }
+    var tok = img.__tok = (img.__tok || 0) + 1, pre = new Image(); pre.src = src;
+    var ready = pre.decode ? pre.decode().catch(function () {}) : Promise.resolve();
+    var out = M.animate(img, { opacity: [getComputedStyle(img).opacity, 0] }, { duration: 0.12 });
+    Promise.all([ready, out.finished || out]).then(function () {
+      if (tok !== img.__tok) return;
+      img.src = src; img.alt = alt;
+      M.animate(img, { opacity: [0, 1], filter: ['blur(10px)', 'blur(0px)'], transform: ['scale(1.05)', 'scale(1)'] }, { duration: 0.55, ease: EASE });
+      var dev = img.closest('.phone-l, .ipad, .window');
+      if (dev && G) G.fromTo(dev, { scale: 0.985 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', overwrite: 'auto' });
+    });
+  }
   (function () { var mb = $('motion-btn'); mb.textContent = reduce ? 'Motion: Off' : 'Motion: On';
     mb.addEventListener('click', function () { try { localStorage.setItem('motion', reduce ? 'on' : 'off'); } catch (e) {} location.href = location.pathname + (reduce ? '' : '?motion=off'); }); })();
 
@@ -718,7 +749,7 @@ button { font-family: inherit; }
   /* ---------- Lenis ---------- */
   var lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
     if (G && ST) { lenis.on('scroll', ST.update); G.ticker.add(function (t) { lenis.raf(t * 1000); }); G.ticker.lagSmoothing(0); }
     else (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })();
   }
@@ -744,6 +775,18 @@ button { font-family: inherit; }
     document.addEventListener('click', function (e) { var b = e.target.closest('.bin, .candy, .chore, .mood, .item'); if (b) M.animate(b, { transform: ['scale(.92)', 'scale(1)'] }, { duration: 0.25 }); });
   }
 
+  /* ---------- Device tilt and card glow (mouse/trackpad only) ---------- */
+  if (G && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    all('.slide .device').forEach(function (d) {
+      var f = d.querySelector('.phone-l, .ipad, .window, .phone, .watch, .stack'); if (!f) return;
+      G.set(f, { transformPerspective: 1100 });
+      var rx = G.quickTo(f, 'rotationX', { duration: 0.6, ease: 'power3.out' }), ry = G.quickTo(f, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+      d.addEventListener('pointermove', function (e) { var r = d.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx(-((e.clientY - r.top) / r.height - 0.5) * 7); });
+      d.addEventListener('pointerleave', function () { rx(0); ry(0); });
+    });
+    document.addEventListener('pointermove', function (e) { var c = e.target.closest && e.target.closest('.kit-col, .cs-feat'); if (!c) return; var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  }
+
   /* ---------- GSAP ---------- */
   var slides = all('.slide');
   if (G && ST && !reduce) {
@@ -767,7 +810,7 @@ button { font-family: inherit; }
       function sizeWrap() { wrap.style.height = (innerHeight + dist()) + 'px'; }
       sizeWrap(); ST.addEventListener('refreshInit', sizeWrap);
       var btns = all('button', names);
-      var hz = G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true,
+      var hz = G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true,
         onUpdate: function (self) { $('hbar').style.width = (self.progress * 100) + '%'; var idx = Math.round(self.progress * (slides.length - 1)); btns.forEach(function (b) { b.classList.toggle('on', +b.dataset.i === idx); }); } } });
       btns.forEach(function (b) { b.addEventListener('click', function () { var st = hz.scrollTrigger, p = +b.dataset.i / (slides.length - 1); goTo(st.start + p * (st.end - st.start)); }); });
       all('#collage a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var st = hz.scrollTrigger, p = +a.dataset.slide / (slides.length - 1); goTo(st.start + p * (st.end - st.start)); }); });
@@ -1066,7 +1109,7 @@ button { font-family: inherit; }
   (function () {
     var shots = [['img/twbp-01-title.jpg', 'Title', 'Title screen: Start Adventure'], ['img/twbp-02-map-tutorial.jpg', 'Map', 'Map tutorial'], ['img/twbp-03-rotate-tile.jpg', 'Rotate', 'Rotating a tetromino tile'], ['img/twbp-04-edge-matching.jpg', 'Match', 'Matching the tile edges'], ['img/twbp-05-world-arthur.jpg', 'Arthur', "Arthur exploring his world"], ['img/twbp-06-building-placement.jpg', 'Build', 'Placing buildings in the village'], ['img/twbp-poster.jpg', 'Poster', 'Showcase poster: Help Arthur find the edge of his world']];
     var img = $('tw-shot'), box = $('tw-thumbs');
-    shots.forEach(function (x, i) { var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '" loading="lazy"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
+    shots.forEach(function (x, i) { var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '" loading="lazy"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { swapShot(img, x[0], x[2]); all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); }); box.appendChild(b); });
   })();
 
   /* ---------- Gal-ooN (real screenshots) ---------- */
@@ -1074,7 +1117,7 @@ button { font-family: inherit; }
     var shots = [['img/galoon-1.jpg', 'Opening screen: Udin with a galon, inspired by Root Bear'], ['img/galoon-2.jpg', 'Pouring: Mbak Rina orders 19 litres for Rp 7.000'], ['img/galoon-3.jpg', 'Filters filling before the next pour'], ['img/galoon-4.jpg', 'Delivering galons through the kampung map']];
     shots.forEach(function (x) { var im = new Image(); im.src = x[0]; });
     var i = 0, img = $('g-shot'), watch = $('watch'), thumbs = all('#g-thumbs button'), lock = 0;
-    function show(n) { i = (n + shots.length) % shots.length; img.src = shots[i][0]; img.alt = shots[i][1]; thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); watch.classList.add('spin'); setTimeout(function () { watch.classList.remove('spin'); }, 300); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.96)', 'scale(1)'] }, { duration: 0.35 }); }
+    function show(n) { i = (n + shots.length) % shots.length; swapShot(img, shots[i][0], shots[i][1]); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); watch.classList.add('spin'); setTimeout(function () { watch.classList.remove('spin'); }, 300); }
     watch.addEventListener('wheel', function (e) { e.preventDefault(); e.stopPropagation(); var now = Date.now(); if (now - lock < 450) return; lock = now; show(i + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
     watch.addEventListener('keydown', function (e) { if (e.code === 'ArrowDown' || e.code === 'ArrowRight') { e.preventDefault(); show(i + 1); } if (e.code === 'ArrowUp' || e.code === 'ArrowLeft') { e.preventDefault(); show(i - 1); } });
     watch.addEventListener('click', function () { show(i + 1); });
@@ -1085,21 +1128,21 @@ button { font-family: inherit; }
   (function () {
     var shots = [['img/pechevre-title.jpg', 'Title', 'Pechevre title screen: a boat on the lake, Tap screen to start'], ['img/pechevre-lake.jpg', 'Lake', 'Rowing on the Pechevre Port lake, with level, XP and stamina'], ['img/pechevre-cast.jpg', 'Cast', 'Casting: shake to hook the fish'], ['img/pechevre-wild.jpg', 'Bite', 'A wild Blue Stingray appeared!'], ['img/pechevre-reel.jpg', 'Battle', 'Fish battle: You pull hard on the line!'], ['img/pechevre-caught.jpg', 'Caught', 'Blue Stingray was caught!'], ['img/pechevre-backpack.jpg', 'Backpack', 'Backpack: catches with status and sell value'], ['img/pechevre-index.jpg', 'Index', 'Fish index: lake collection by rarity, Common to Mythic']];
     var img = $('pv-shot'), box = $('pv-thumbs');
-    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
+    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { swapShot(img, x[0], x[2]); all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); }); box.appendChild(b); });
   })();
 
   /* ---------- BitterSweet (real screenshots) ---------- */
   (function () {
     var shots = [['img/bittersweet-stage1.jpg', 'Stage 1', 'BitterSweet stage 1: Money $0 / $2500, Moves 18, Ditta and a customer beside the candy board and jar'], ['img/bittersweet-map.jpg', 'Level map', 'Level map for stages 11 to 20, with the boss waiting at stage 20'], ['img/bittersweet-story.jpg', 'Story', 'Opening cutscene: Ditta was working quietly at her humble candy stand when a woman suddenly approached with terrible news.']];
     var img = $('bs-shot'), box = $('bs-thumbs');
-    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
+    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { swapShot(img, x[0], x[2]); all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); }); box.appendChild(b); });
   })();
 
   /* ---------- EmotiPet (real screenshots) ---------- */
   (function () {
     var shots = [['img/emotipet-kitchen.jpg', 'Kitchen', 'Kitchen: Bobby says Hi! I am ready to play!'], ['img/emotipet-welcome.jpg', 'Welcome', 'Welcome to Bobby: enter your name'], ['img/emotipet-bath.jpg', 'Bath', 'Bath: open your mouth on camera to wash Bobby'], ['img/emotipet-bedroom.jpg', 'Bedroom', 'Bedroom: sing to fill the sleep bar'], ['img/emotipet-shop.jpg', 'Shop', "Bobby's Boutique: hats, glasses, neckwear and themes"]];
     var img = $('ep-shot'), box = $('ep-thumbs');
-    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { img.src = x[0]; img.alt = x[2]; all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); if (anim) M.animate(img, { opacity: [0.3, 1], transform: ['scale(.97)', 'scale(1)'] }, { duration: 0.35 }); }); box.appendChild(b); });
+    shots.forEach(function (x, i) { var im = new Image(); im.src = x[0]; var b = document.createElement('button'); b.type = 'button'; b.className = i ? '' : 'on'; b.innerHTML = '<img src="' + x[0] + '" alt="' + x[1] + '"><span>' + x[1] + '</span>'; b.addEventListener('click', function () { swapShot(img, x[0], x[2]); all('button', box).forEach(function (o) { o.classList.toggle('on', o === b); }); }); box.appendChild(b); });
   })();
 
   /* ---------- Mom Said So ---------- */
