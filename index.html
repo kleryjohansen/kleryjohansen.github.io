@@ -451,6 +451,12 @@ button { font-family: inherit; }
   .cs-sec { padding-top: 72px; }
   .cs-next { padding: 26px; }
 }
+@media (max-width: 600px) {
+  /* Narrow screens: turn the landscape iPad upright so its content isn't clipped */
+  .ipad:not(.portrait) { width: min(300px, 100%); aspect-ratio: 178.5 / 247.6; border-radius: 7.7% / 5.6%; }
+  .ipad:not(.portrait) .scr { inset: 4.16% 5.77%; border-radius: 2.19% / 1.52%; }
+  .ipad:not(.portrait)::before { top: 50%; left: auto; right: 2.9%; translate: 50% -50%; width: 1.55%; }
+}
 @media (max-width: 520px) { .cs-facts { grid-template-columns: minmax(0, 1fr); } .cs-count { display: none; } .cs-nav { margin-left: auto; } }
 
 @media (min-width: 901px) and (max-height: 860px) {
