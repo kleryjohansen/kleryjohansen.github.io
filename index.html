@@ -409,6 +409,82 @@ button { font-family: inherit; }
   .phone { width: min(260px, 70vw); }
   .phone.reel { height: auto; width: min(280px, 78vw); }
 }
+
+/* Case study page */
+.case-open, .case-open body { overflow: hidden; }
+.case { position: fixed; inset: 0; z-index: 120; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); background-image: radial-gradient(60% 40% at 80% 0%, var(--sage-dim), transparent 70%); -webkit-overflow-scrolling: touch; }
+.case-in { max-width: 1180px; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 120px max(24px, env(safe-area-inset-left, 0px)); }
+.cs-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 16px; padding-block: calc(14px + env(safe-area-inset-top, 0px)) 14px; background: rgba(13,13,15,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(24px, env(safe-area-inset-left, 0px))); padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
+.cs-back { font: 700 14px var(--body); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.cs-back:hover { border-color: var(--sage); color: var(--sage); }
+.cs-count { font: 500 13px var(--mono); color: var(--muted); margin-left: auto; }
+.cs-nav { display: flex; gap: 6px; }
+.cs-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; }
+.cs-arrow:hover { border-color: var(--sage); color: var(--sage); }
+.cs-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 72px 48px; }
+.cs-hero-copy { display: grid; gap: 22px; }
+.cs-title { display: flex; align-items: center; gap: 20px; }
+.cs-title h1 { font-size: clamp(44px, 6vw, 88px); }
+.cs-title .app-ic { width: clamp(64px, 7vw, 96px); }
+.cs-line { font: 400 clamp(21px, 2.2vw, 28px)/1.35 var(--serif); font-style: italic; color: #D8DDD6; max-width: 32ch; }
+.cs-nolink { font: 500 13px var(--mono); color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 9px 16px; }
+.cs-hero-img { border: 0; padding: 0; background: var(--surface); border-radius: 26px; overflow: hidden; cursor: zoom-in; box-shadow: 0 50px 100px -40px rgba(0,0,0,.9), 0 0 0 1px var(--line); max-height: 62vh; display: grid; place-items: center; }
+.cs-hero-img img { width: 100%; height: 100%; max-height: 62vh; object-fit: cover; display: block; transition: transform .6s; }
+.cs-hero-img:hover img { transform: scale(1.03); }
+.cs-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.cs-facts > div { background: var(--surface); padding: 20px 22px; display: grid; gap: 8px; align-content: start; }
+.cs-facts span { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sage); }
+.cs-facts b { font: 600 16px/1.4 var(--body); }
+.cs-facts .cs-tools { grid-column: 1 / -1; }
+.cs-sec { padding-top: 96px; display: grid; gap: 28px; }
+.cs-sec h2 { font-size: clamp(30px, 3.6vw, 48px); display: flex; align-items: baseline; gap: 16px; }
+.cs-sec h2 i { font: 500 14px var(--mono); font-style: normal; color: var(--sage); letter-spacing: .1em; }
+.cs-two { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.cs-big { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.6; color: #D8DDD6; }
+.cs-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; align-items: start; }
+.cs-media figure { margin: 0; display: grid; gap: 8px; }
+.cs-media figcaption { font: 500 12px var(--mono); color: var(--muted); }
+.cs-shot { border: 0; padding: 0; background: var(--surface); border-radius: 16px; overflow: hidden; cursor: zoom-in; box-shadow: 0 0 0 1px var(--line); }
+.cs-shot img { width: 100%; height: auto; display: block; transition: transform .5s; }
+.cs-shot:hover img { transform: scale(1.04); }
+.cs-reel { grid-row: span 2; justify-items: center; }
+.cs-reel .phone.reel { height: min(560px, 70vh); }
+.cs-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.cs-feat { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 10px; align-content: start; transition: border-color .3s, transform .3s; }
+.cs-feat:hover { border-color: var(--sage); transform: translateY(-4px); }
+.cs-feat span { font: 500 12px var(--mono); color: var(--sage); }
+.cs-feat h3 { font-size: 22px; letter-spacing: -.02em; }
+.cs-feat p { color: var(--muted); font-size: 15.5px; }
+.cs-chal { display: grid; gap: 16px; }
+.cs-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 22px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; }
+.cs-pair p { margin-top: 8px; font-size: 16.5px; }
+.cs-k { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bad); }
+.cs-k.sage { color: var(--sage); }
+.cs-arrowdown { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-dim); color: var(--sage); font-size: 18px; }
+.cs-impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.cs-impact > div { border-top: 2px solid var(--sage); padding-top: 18px; display: grid; gap: 6px; }
+.cs-impact b { font: 800 clamp(40px, 5vw, 64px)/1 var(--display); letter-spacing: -.04em; }
+.cs-impact span { color: var(--muted); }
+.cs-quote { margin: 18px 0 0; font: 400 clamp(26px, 3vw, 40px)/1.3 var(--serif); font-style: italic; color: var(--sage); max-width: 30ch; }
+.cs-next { margin-top: 110px; width: 100%; text-align: left; display: grid; gap: 8px; padding: 36px 40px; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(120deg, var(--surface), #1E2620); color: var(--text); cursor: pointer; transition: border-color .3s; }
+.cs-next:hover { border-color: var(--sage); }
+.cs-next span { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cs-next b { font: 800 clamp(32px, 5vw, 64px)/1 var(--display); letter-spacing: -.03em; }
+.lightbox { position: fixed; inset: 0; z-index: 140; background: rgba(5,5,7,.92); display: grid; place-items: center; align-content: center; gap: 14px; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: min(1200px, 100%); max-height: 80vh; border-radius: 14px; box-shadow: 0 40px 100px rgba(0,0,0,.8); }
+.lightbox p { font: 500 13px var(--mono); color: var(--muted); }
+.lb-x { position: fixed; top: calc(18px + env(safe-area-inset-top, 0px)); right: max(18px, env(safe-area-inset-right, 0px)); font: 700 13px var(--body); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--surface); }
+@media (max-width: 900px) {
+  .cs-hero { grid-template-columns: minmax(0, 1fr); padding-block: 40px 32px; gap: 32px; }
+  .cs-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cs-two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .cs-pair { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .cs-arrowdown { rotate: 90deg; }
+  .cs-sec { padding-top: 72px; }
+  .cs-next { padding: 26px; }
+}
+@media (max-width: 520px) { .cs-facts { grid-template-columns: minmax(0, 1fr); } .cs-count { display: none; } .cs-nav { margin-left: auto; } }
+
 @media (min-width: 901px) and (max-height: 860px) {
   .slide { padding-block: 80px 96px; }
   .copy { gap: 10px; }
@@ -535,6 +611,8 @@ button { font-family: inherit; }
   </div>
 </section>
 
+<div class="case" id="case" hidden data-lenis-prevent role="dialog" aria-modal="true" aria-label="Case study"><div class="case-in" id="case-body"></div></div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Image viewer"><img id="lb-img" alt=""><p id="lb-cap"></p><span class="lb-x">Close ✕</span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -594,7 +672,7 @@ button { font-family: inherit; }
       swatches: true, tools: ['Swift', 'Swift Playgrounds'], note: 'Try it: finish today\'s chores' }
   ];
 
-  var LOGOS = { 'iPad': 'apple', 'Unity': 'unity', 'C#': 'csharp', 'Core Motion': 'apple', 'iPhone': 'apple', 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
+  var LOGOS = { 'SwiftUI': 'swift', 'AVFoundation': 'apple', 'iOS': 'apple', 'iPad': 'apple', 'Unity': 'unity', 'C#': 'csharp', 'Core Motion': 'apple', 'iPhone': 'apple', 'Lua': 'lua', 'Roblox Studio': 'robloxstudio', 'Swift': 'swift', 'watchOS': 'apple', 'SpriteKit': 'apple', 'Vision': 'apple', 'Swift Playgrounds': 'swift', 'Godot': 'godotengine', 'Digital Crown': 'apple' };
   function tagHtml(t) { var sl = LOGOS[t]; return '<span class="tag">' + (sl ? '<img class="logo-ic" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/' + sl + '.svg" alt="" loading="lazy">' : '') + esc(t) + '</span>'; }
   var SCREENS = {
     'pu-map': '<div class="stack"><div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Roblox — President University Official</span></div><img src="' + IMG1 + '" alt="President University map on Roblox, title screen" onerror="this.remove()"></div><div class="window back"><div class="titlebar"><i></i><i></i><i></i><span>In game</span></div><img src="' + IMG2 + '" alt="President University map on Roblox, in game" onerror="this.parentNode.remove()"></div></div>',
@@ -622,7 +700,7 @@ button { font-family: inherit; }
       '<p class="about-g">' + esc(g.about) + '</p>' +
       '<h4>What I did</h4><ul>' + g.work.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' + lessons + sw +
       '<div class="tags">' + g.tools.map(tagHtml).join('') + '</div>' +
-      (g.link ? '<div class="row"><a class="btn" href="' + g.link[1] + '" target="_blank" rel="noopener">' + esc(g.link[0]) + '</a></div>' : '') +
+      '<div class="row"><button class="btn" type="button" data-case="' + g.id + '">View case study →</button>' + (g.link ? '<a class="btn ghost" href="' + g.link[1] + '" target="_blank" rel="noopener">' + esc(g.link[0]) + '</a>' : '') + '</div>' +
       '</div><div class="device">' + SCREENS[g.id] + '<p class="device-note">' + esc(g.note) + '</p></div></div>';
     track.appendChild(s);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = g.short; b.dataset.i = i + 1; names.appendChild(b);
@@ -723,6 +801,199 @@ button { font-family: inherit; }
     G.from('#contact .wrap > *:not(h2)', { y: 40, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#contact', start: 'top 75%' } });
     addEventListener('load', function () { ST.refresh(); });
   }
+
+  /* ---------- Case studies (all 11 points per game) ---------- */
+  var CASES = {
+    'pointe': {
+      line: 'A 3D photography puzzle game: snap Polaroids of the world, then piece the prints together to rebuild a memory.',
+      role: 'Developer (main programmer)', team: 'TeamSwing · 238 of 379 commits by me', timeline: 'Oct – Nov 2026 · about 6 weeks', status: 'Playable iPhone build · 2 stages',
+      tools: ['Unity', 'C#', 'Core Motion', 'iPhone'],
+      media: [['img/pointe-menu-none.jpg', 'Title screen: Tap to Play'], ['img/pointe-menu-good.jpg', 'Ending screen: Till we meet again'], ['img/pointe-stage-2-completed.jpg', 'Photo album with collected Polaroids'], ['img/pointe-stage-0-completed.jpg', 'Album after the first stage']],
+      links: [], noLink: 'No public build yet. Ask me for a TestFlight invite.',
+      goal: 'Make photography the only verb. Instead of picking up keys, you photograph clues around the world and solve each puzzle with the pictures you actually took, so framing a shot feels like part of the story.',
+      features: [['Real camera', 'Frame and capture with a camera assist. The game keeps the real in-game pixels of every shot.'], ['Photo bag puzzle', 'Drag, move and rotate prints on an assembly board until the joins line up into a ballet pointe shoe.'], ['iPhone controls', 'Touch to walk and look, plus Core Motion tilt for a calm, camera-framed bed scene.'], ['Album and stages', 'A photo album, tutorial book and smooth fade transitions between stages.']],
+      challenges: [['Photos had to stay honest: no auto-snapping or fake replacement image, but players still needed a fair chance.', 'Numbered capture spots, a camera assist and tolerance-based join checks (18 board units, 25°). Retakes replace an old shot without losing it.'], ['Unity has no direct access to the iPhone motion sensors I wanted.', 'Wrote a small Swift Core Motion plugin that is injected automatically when Unity exports the iOS project.']],
+      iteration: 'I wrote an automated play-through that checks capture rules, the bag tabs, valid and invalid puzzle layouts, the handover, doors, stairs and stage fades on every build. Playtests then led to a tutorial book, clearer standing circles, a flipped-tutorial fix and album bug fixes.',
+      impact: [['238', 'commits by me'], ['2', 'playable stages'], ['1', 'automated play-through test']],
+      takeaway: 'A mechanic feels strongest when it is also the story.'
+    },
+    'pu-map': {
+      line: 'The official virtual campus of President University on Roblox, built from the real buildings.',
+      role: 'Roblox Developer & Scripter', team: 'OnBlox Studios team', timeline: '2025', status: 'Live on Roblox (beta)',
+      tools: ['Lua', 'Roblox Studio', 'Team project'],
+      media: [[IMG1, 'Title screen of the President University map'], [IMG2, 'The campus in game']],
+      links: [['Play on Roblox', 'https://www.roblox.com/games/116535415852343'], ['Launch post on Instagram', 'https://www.instagram.com/p/DOqKz-pEkt3/']],
+      goal: 'Let students and visitors explore President University from anywhere, and support the university\'s plan to use Roblox for learning and events.',
+      features: [['Player mechanics', 'Movement, interactions with the world and event systems, scripted in Lua.'], ['Real campus', 'Buildings built from architectural plans so the map feels like the real place.'], ['Events', 'Systems that let the campus host activities like virtual concerts and festivals.'], ['Performance', 'Scripts debugged and optimized so the large map stays smooth.']],
+      challenges: [['Turning real architectural plans into a map that is fun to walk around, not only accurate.', 'Worked closely with the project leads to translate plans and concepts into playable spaces.'], ['A big, detailed map can lag on low-end devices.', 'Debugged and optimized scripts before release to keep it stable.']],
+      iteration: 'Released as a public beta and kept updating it. I presented the campus to the Rector before launch, and it was shown to guests like the Mayor of Surakarta and Roblox\'s Adam Seldow.',
+      impact: [['23,968', 'visits on Roblox'], ['2.5K', 'likes on the launch post']],
+      takeaway: 'A familiar place makes a virtual world feel instantly meaningful.'
+    },
+    'ecoblox': {
+      line: 'An educational Roblox game where you clean up the President University campus by sorting trash into the right bins.',
+      role: 'Developer', team: 'Third-semester final project', timeline: '2025 · one semester', status: 'Published on Roblox · featured July 2025',
+      tools: ['Lua', 'Roblox Studio', 'Education'],
+      media: [['img/ecoblox-logo.jpg', 'EcoBlox Adventure logo']], reel: 'https://www.instagram.com/reel/DMfWBVkPJBO/embed',
+      links: [['Watch the feature', 'https://www.instagram.com/reel/DMfWBVkPJBO/']],
+      goal: 'Teach waste sorting through play instead of a lecture: players should learn which bin is right by doing it, and want to keep going.',
+      features: [['Trash sorting', 'Find trash around campus and drop it into the right bin.'], ['Eco quests', 'Quests that guide players around the map.'], ['Rewards', 'In-game money for every correct sort.'], ['UI', 'Clear on-screen guidance and a reward display.']],
+      challenges: [['Players lose interest fast in learning games.', 'A reward loop: every correct sort pays out, so learning and progress feel the same.'], ['Sorting rules can be confusing.', 'Distinct, color-coded bins and instant feedback on each drop.']],
+      iteration: 'Built and tested over the semester as my final project, then published. Roblox Topic Indonesia featured it, which brought real player feedback.',
+      impact: [['29.8K', 'views on the feature'], ['1.2K', 'likes']],
+      takeaway: 'Small rewards keep players learning.'
+    },
+    'twbp': {
+      line: 'A cozy iPad puzzle adventure: help Arthur find the edge of his world. Move one piece, change everything.',
+      role: 'Coder', team: 'Team of 5 · Alief, Daffa, Klery (code), Hano (art), Royyan (design)', timeline: '4-day game jam', status: 'Jam build · shown at a public playtest',
+      tools: ['Swift', 'SpriteKit', 'iPad'],
+      media: [['img/twbp-01-title.jpg', 'Title screen'], ['img/twbp-02-map-tutorial.jpg', 'Map tutorial'], ['img/twbp-03-rotate-tile.jpg', 'Rotating a tile'], ['img/twbp-04-edge-matching.jpg', 'Edge matching'], ['img/twbp-05-world-arthur.jpg', 'Arthur in his world'], ['img/twbp-06-building-placement.jpg', 'Placing buildings'], ['img/twbp-poster.jpg', 'Showcase poster']],
+      links: [], noLink: 'Jam build only. Shown at the public playtest.',
+      goal: 'A relaxing puzzle where one move reshapes the whole world: tetromino map tiles that you rotate and connect to grow Arthur\'s village.',
+      features: [['Tile rotation', 'Rotate tetromino map pieces before placing them.'], ['Edge matching', 'Pieces only fit when their edges match, like a jigsaw.'], ['Village building', 'Place buildings and complete cozy village quests.'], ['Exploration', 'Walk Arthur through the world you build.']],
+      challenges: [['Our team kept pivoting and losing days of work.', 'We rolled back to a stable version and built the whole final game in the last 24 hours.'], ['I could not lock the game design.', 'A teammate built a complete design framework, and we went with his version.']],
+      iteration: 'At the playtest, people found collision glitches and a confusing tutorial, but they loved the core puzzle. We ran a tournament on the spot, and players kept coming back.',
+      impact: [['4 days', 'from idea to jam build'], ['5', 'people on the team'], ['1', 'showcase tournament']],
+      takeaway: 'Agree on one direction early, and let the best idea win.'
+    },
+    'galoon': {
+      line: 'A water-refill game for Apple Watch: turn the Digital Crown to pour, stop at the line, and deliver galons through the kampung.',
+      role: 'Solo developer', team: 'Solo', timeline: 'November 2026', status: 'Playable Apple Watch build',
+      tools: ['Swift', 'watchOS', 'Digital Crown'],
+      media: [['img/galoon-1.jpg', 'Opening screen, inspired by Root Bear'], ['img/galoon-2.jpg', 'Pouring an order for Mbak Rina'], ['img/galoon-3.jpg', 'Filters refilling'], ['img/galoon-4.jpg', 'Delivery map through the kampung'], ['img/galoon-appicon.jpg', 'App icon']],
+      links: [], noLink: 'Not on the App Store yet.',
+      goal: 'A simple but fun game I can play anywhere on my wrist, on long rides home. The Digital Crown should feel like a real tap.',
+      features: [['Crown pouring', 'Turn the crown to pour and stop exactly at the line without spilling.'], ['Customer orders', 'Customers order a size and price, with a patience bar.'], ['Filter refills', 'Filters drain and refill between pours.'], ['Deliveries', 'Every five galons, ride through a kampung map to deliver them.']],
+      challenges: [['Precise input on a tiny screen.', 'A bold fill line and the crown as the only control, so the whole game is one clear action.'], ['Keeping the code tidy on a small platform.', 'SwiftUI with an MVVM structure (views, view models and services).']],
+      iteration: 'I played it on my own rides home and tuned the pour speed and patience until it felt fair. The crank idea came from the Playdate game Root Bear, which is credited on the opening screen.',
+      impact: [['1', 'input: the crown'], ['4', 'game screens']],
+      takeaway: 'Limits spark ideas, and the best stories are close to home. Udin, the hero, is based on someone who works at my family\'s shop.'
+    },
+    'pechevre': {
+      line: 'A fishing RPG from a game jam themed “CAP”: catch fish, upgrade your rod and laugh at the Messi fish.',
+      role: 'Programmer', team: 'Game jam team', timeline: 'Game jam · June 2026', status: 'Jam build',
+      tools: ['Swift', 'SpriteKit', 'iOS'],
+      media: [['img/pechevre-icon.jpg', 'App icon and title'], ['img/pechevre-port.jpg', 'Pechevre Port map'], ['img/pechevre-map1.jpg', 'Lake map 1'], ['img/pechevre-map2.jpg', 'Lake map 2']],
+      links: [], noLink: 'Jam build only.',
+      goal: 'Turn “capture” and “capek” (tired) into the relaxing but tiring grind of fishing, like classic Pokémon and Fisch, and keep it funny.',
+      features: [['Fishing', 'Cast, wait for a bite and reel in, with rods that upgrade per map.'], ['Fish index', 'A collection of every species, including secret fish.'], ['Backpack and store', 'Carry your catch, sell it, and buy snacks and drinks.'], ['Aquarium and maps', 'Aquarium buffs and several maps to unlock.']],
+      challenges: [['My first time using SpriteKit, with errors everywhere.', 'Split the game into scenes and overlays (store, backpack, fish index) so features could be added separately.'], ['We added every fun idea, and the game got crowded.', 'Learned to filter: keep the ideas that support the fishing loop.']],
+      iteration: 'We playtested inside the team as we built, and kept whatever made us laugh. Judges placed it last, but players enjoyed the jokes.',
+      impact: [['6+', 'systems: fishing, index, backpack, store, aquarium, maps'], ['Last', 'place, and the most fun']],
+      takeaway: 'Plan the architecture first. When the team has fun, it shows in the game.'
+    },
+    'bittersweet': {
+      line: 'A pixel-art story puzzle game: match candies in chains to save Ditta\'s candy stand from a grim stranger.',
+      role: 'Programmer, game designer, writer & artist', team: 'Team of 2 · with Muhammad Alief Rahman Fardillah', timeline: 'Game jam · June 2026 · 3 days', status: 'Jam build with a web export',
+      tools: ['Godot', 'Pixel art', 'Story'],
+      media: [['img/bittersweet-ditta.png', 'Ditta, the main character'], ['img/bittersweet-cakehouse.png', 'Cake house art']],
+      links: [], noLink: 'Jam build only.',
+      goal: 'Make the player feel the weight of the story while playing: matching candies should feel like scrambling to keep your head above water.',
+      features: [['Chain matching', 'A candy board where chains of matching candies clear and score.'], ['Special candies', 'Bombs, magic candy, rainbow stripes and sea mines.'], ['Boss encounters', 'Bosses that react as you clear the board.'], ['Story scenes', 'Cutscenes that tell Ditta\'s story, plus win and lose screens.']],
+      challenges: [['My first time in Godot, and we tried to build too much.', 'We stopped, cut the extra features and went back to a simple core.'], ['Keeping the story emotional inside a puzzle game.', 'Tied the money you earn on the board directly to Ditta\'s debt.']],
+      iteration: 'Once we simplified, the engine stopped fighting us, the art fell into place, and the game came together in time.',
+      impact: [['3', 'days to finish'], ['1st', 'game jam I joined']],
+      takeaway: 'Simplify when things get messy.'
+    },
+    'emotipet': {
+      line: 'A virtual pet that reacts to your real emotions, made to help people notice and look after how they feel.',
+      role: 'Solo developer', team: 'Solo', timeline: 'January – March 2026', status: 'Swift Student Challenge 2026 submission',
+      tools: ['Swift', 'SwiftUI', 'Vision', 'AVFoundation'],
+      media: [['img/emotipet-kitchen.jpg', 'Kitchen: Bobby is ready to play'], ['img/emotipet-welcome.jpg', 'Welcome screen'], ['img/emotipet-bath.jpg', 'Bath: open your mouth on camera'], ['img/emotipet-bedroom.jpg', 'Bedroom: sing to fill the sleep bar'], ['img/emotipet-shop.jpg', 'Bobby\'s Boutique']],
+      links: [], noLink: 'A Swift Playgrounds app. Available on request.',
+      goal: 'Turn emotional awareness into care: the way you feel becomes food and attention for a pet, so checking in with yourself is part of the game.',
+      features: [['Emotion detection', 'The Vision framework tracks facial landmarks to detect 7 emotions in real time.'], ['Face and voice play', 'Open your mouth to wash Bobby, or sing to fill his sleep bar.'], ['Rooms and mini-games', 'Kitchen, bath, bedroom, voice room, fetch and face-mimic games.'], ['Shop', 'Bobby\'s Boutique: hats, glasses, neckwear and room themes.']],
+      challenges: [['Turning raw face data into moods the pet can react to.', 'Used Vision face landmarks: compared the mouth corners with the center of the lips, and tuned an open-mouth threshold (0.03 to 0.05) through testing.'], ['Using the camera and microphone without it feeling like a test.', 'Each room has one simple action: open your mouth to wash Bobby, or sing (read through the microphone level) to fill his sleep bar.']],
+      iteration: 'I went through 11 versions of the playground between January and March 2026, adding the fetch game, face mimic, custom pet creator and shop along the way.',
+      impact: [['7', 'emotions detected live'], ['11', 'versions before submitting']],
+      takeaway: 'A cute character makes self-care feel like play.'
+    },
+    'momsaidso': {
+      line: 'A short game for my mother, based on the chores she gave me as a kid.',
+      role: 'Solo developer', team: 'Solo', timeline: '2025', status: 'Swift Student Challenge 2025 submission',
+      tools: ['Swift', 'Swift Playgrounds'],
+      media: [['img/momsaidso-logo.svg', 'Mom Said So app icon']],
+      links: [], noLink: 'A Swift Playgrounds app. Available on request.',
+      goal: 'Turn a personal memory into something playful: everyday chores become levels, and the whole game feels like a thank-you note.',
+      features: [['Chore levels', 'Mopping, washing dishes and watering plants.'], ['Personal palette', 'Colors from a photo of us: her favorite green, with my black and white.'], ['Simple controls', 'Easy to pick up for anyone, including my mom.']],
+      challenges: [['Making chores fun without losing the meaning.', 'Kept each level short, with a clear goal and a warm message at the end.'], ['A small scope for a first submission.', 'Three polished levels instead of many rough ones.']],
+      iteration: 'I tried it with family and kept only the chores that felt like real memories.',
+      impact: [['3', 'chore levels'], ['1st', 'Swift Student Challenge entry']],
+      takeaway: 'Personal stories make games memorable.'
+    }
+  };
+
+  function caseHTML(id) {
+    var g = GAMES.filter(function (x) { return x.id === id; })[0], c = CASES[id], i = GAMES.indexOf(g), n = GAMES.length;
+    var prev = GAMES[(i - 1 + n) % n], next = GAMES[(i + 1) % n];
+    var hero = c.media[0] ? c.media[0][0] : '';
+    var media = (c.reel ? '<figure class="cs-reel rv"><div class="phone reel"><div class="scr"><iframe src="' + c.reel + '" title="' + esc(g.name) + ' gameplay" loading="lazy" allowfullscreen scrolling="no"></iframe></div></div><figcaption>Gameplay video</figcaption></figure>' : '') +
+      c.media.map(function (m, k) { return '<figure class="rv"><button type="button" class="cs-shot" data-lb="' + k + '"><img src="' + m[0] + '" alt="' + esc(m[1]) + '" loading="lazy"></button><figcaption>' + esc(m[1]) + '</figcaption></figure>'; }).join('');
+    var links = c.links.length ? c.links.map(function (l, k) { return '<a class="btn' + (k ? ' ghost' : '') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') : '<span class="cs-nolink">' + esc(c.noLink || 'No public link yet.') + '</span>';
+    return '<div class="cs-top"><button type="button" class="cs-back" data-close>← All games</button><span class="cs-count">' + String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') + '</span><div class="cs-nav"><button type="button" class="cs-arrow" data-open="' + prev.id + '" aria-label="Previous: ' + esc(prev.name) + '">←</button><button type="button" class="cs-arrow" data-open="' + next.id + '" aria-label="Next: ' + esc(next.name) + '">→</button></div></div>' +
+      '<header class="cs-hero"><div class="cs-hero-copy"><span class="eyebrow rv">' + esc(g.kind) + '</span><div class="cs-title rv">' + (g.icon ? '<img class="app-ic' + (g.round ? ' round' : '') + '" src="' + g.icon + '" alt="">' : '') + '<h1>' + esc(g.name) + '</h1></div><p class="cs-line rv">' + esc(c.line) + '</p><div class="row rv">' + links + '</div></div>' +
+      (hero ? '<button type="button" class="cs-hero-img rv" data-lb="0"><img src="' + hero + '" alt="' + esc(c.media[0][1]) + '"></button>' : '') + '</header>' +
+      '<section class="cs-facts rv"><div><span>Role</span><b>' + esc(c.role) + '</b></div><div><span>Team</span><b>' + esc(c.team) + '</b></div><div><span>Timeline</span><b>' + esc(c.timeline) + '</b></div><div><span>Status</span><b>' + esc(c.status) + '</b></div><div class="cs-tools"><span>Tools & tech</span><div class="tags">' + c.tools.map(tagHtml).join('') + '</div></div></section>' +
+      '<section class="cs-sec"><h2 class="rv"><i>01</i>Visuals</h2><div class="cs-media">' + media + '</div></section>' +
+      '<section class="cs-sec cs-two"><h2 class="rv"><i>02</i>The design goal</h2><p class="cs-big rv">' + esc(c.goal) + '</p></section>' +
+      '<section class="cs-sec"><h2 class="rv"><i>03</i>Key features</h2><div class="cs-feats">' + c.features.map(function (f, k) { return '<div class="cs-feat rv"><span>' + String(k + 1).padStart(2, '0') + '</span><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>'; }).join('') + '</div></section>' +
+      '<section class="cs-sec"><h2 class="rv"><i>04</i>Challenges & solutions</h2><div class="cs-chal">' + c.challenges.map(function (ch) { return '<div class="cs-pair rv"><div><span class="cs-k">Challenge</span><p>' + esc(ch[0]) + '</p></div><div class="cs-arrowdown" aria-hidden="true">→</div><div><span class="cs-k sage">Solution</span><p>' + esc(ch[1]) + '</p></div></div>'; }).join('') + '</div></section>' +
+      '<section class="cs-sec cs-two"><h2 class="rv"><i>05</i>Iteration & testing</h2><p class="cs-big rv">' + esc(c.iteration) + '</p></section>' +
+      '<section class="cs-sec"><h2 class="rv"><i>06</i>Outcome & impact</h2><div class="cs-impact">' + c.impact.map(function (m) { return '<div class="rv"><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div>'; }).join('') + '</div><blockquote class="cs-quote rv">“' + esc(c.takeaway) + '”</blockquote></section>' +
+      '<button type="button" class="cs-next rv" data-open="' + next.id + '"><span>Next game</span><b>' + esc(next.name) + ' →</b></button>';
+  }
+
+  (function () {
+    var box = $('case'), body = $('case-body'), lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap'), openId = null, lastFocus = null;
+    function reveal() {
+      var els = all('.rv', body);
+      if (!anim) return;
+      els.forEach(function (el) { el.style.transform = 'translateY(28px)'; });
+      if (M.inView) M.inView(els, function (info) { M.animate(info.target, { transform: ['translateY(28px)', 'translateY(0)'], opacity: [0.35, 1] }, { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }); }, { root: box, margin: '0px 0px -8% 0px' });
+      setTimeout(function () { els.forEach(function (el) { if (el.style.transform === 'translateY(28px)') el.style.transform = ''; }); }, 2500);
+    }
+    function render(id) { body.innerHTML = caseHTML(id); box.scrollTop = 0; reveal(); }
+    function open(id, push) {
+      if (!CASES[id]) return;
+      var swapping = openId && openId !== id;
+      openId = id;
+      if (push) history.pushState(null, '', '#case-' + id);
+      document.title = GAMES.filter(function (g) { return g.id === id; })[0].name + ' · Klery';
+      if (swapping) {
+        if (anim) M.animate(body, { opacity: [1, 0], transform: ['translateX(0)', 'translateX(-30px)'] }, { duration: 0.22 }).then(function () { render(id); M.animate(body, { opacity: [0, 1], transform: ['translateX(30px)', 'translateX(0)'] }, { duration: 0.35 }); });
+        else render(id);
+        return;
+      }
+      lastFocus = document.activeElement;
+      render(id);
+      box.hidden = false; document.documentElement.classList.add('case-open');
+      if (lenis) lenis.stop();
+      if (anim) M.animate(box, { clipPath: ['inset(100% 0% 0% 0% round 32px)', 'inset(0% 0% 0% 0% round 0px)'] }, { duration: 0.75, ease: [0.7, 0, 0.2, 1] });
+      setTimeout(function () { var b = body.querySelector('.cs-back'); if (b) b.focus({ preventScroll: true }); }, 50);
+    }
+    function close(push) {
+      if (!openId) return;
+      openId = null;
+      if (push) history.pushState(null, '', location.pathname);
+      document.title = "Klery's Games";
+      function done() { box.hidden = true; document.documentElement.classList.remove('case-open'); body.innerHTML = ''; if (lenis) lenis.start(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+      if (anim) M.animate(box, { clipPath: ['inset(0% 0% 0% 0% round 0px)', 'inset(100% 0% 0% 0% round 32px)'] }, { duration: 0.55, ease: [0.7, 0, 0.2, 1] }).then(done); else done();
+    }
+    function sync() { var m = location.hash.match(/^#case-([a-z0-9-]+)$/); if (m && CASES[m[1]]) open(m[1], false); else close(false); }
+    addEventListener('popstate', sync); addEventListener('hashchange', sync);
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-case], [data-open]'); if (o) { e.preventDefault(); open(o.getAttribute('data-case') || o.getAttribute('data-open'), true); return; }
+      if (e.target.closest('[data-close]')) { close(true); return; }
+      var s = e.target.closest('[data-lb]'); if (s && openId) { var m = CASES[openId].media[+s.getAttribute('data-lb')]; lbImg.src = m[0]; lbImg.alt = m[1]; lbCap.textContent = m[1]; lb.hidden = false; if (anim) M.animate(lbImg, { transform: ['scale(.92)', 'scale(1)'], opacity: [0, 1] }, { duration: 0.3 }); return; }
+      if (e.target.closest('#lightbox')) lb.hidden = true;
+    });
+    addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!lb.hidden) { lb.hidden = true; return; }
+      if (openId) close(true);
+    });
+    sync();
+  })();
 
   /* ---------- Loader ---------- */
   (function () {
